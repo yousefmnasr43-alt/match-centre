@@ -147,10 +147,7 @@ const LEAGUES=[
 ['uefa.nations','Nations League'],['fifa.worldq.uefa','World Cup qualifying, Europe'],['fifa.worldq.caf','World Cup qualifying, Africa'],['fifa.worldq.afc','World Cup qualifying, Asia'],
 ['uefa.euroq','Euro qualifying'],['caf.nations_qual','AFCON qualifying'],['afc.cupq','Asian Cup qualifying'],['fifa.friendly','Internationals, friendlies']];
 // Claude's researched picks, by Cairo date. A leg names a team in the match and a market.
-const RESEARCH={
-'2026-12-20':[{name:"Claude's researched double",legs:[
- {team:'Brighton',m:'1',why:'Brighton have conceded 11 in 15; Ipswich are 18th and lost 4 of their last 5. Brighton miss Mitoma, Ferguson and Dunk.'},
- {team:'Arsenal',m:'1',why:'Arsenal are top, United 19th and conceding 2 a game. Saka is out and Arsenal drew 4 of their last 5.'}]}]};
+const RESEARCH={}; // filled from tips.json
 const TZ='Africa/Cairo',API='https://site.api.espn.com/apis/site/v2/sports/soccer/';
 // ============ Helpers ============
 const $=i=>document.getElementById(i);
@@ -234,10 +231,20 @@ async function refresh(full){
     const rs=await Promise.all(days.map(d=>loadDay(d,full)));
     await loadBetEvents();
     await loadLiveStats();
+    await loadTips();
     const ok=rs.reduce((s,r)=>s+r.ok,0);
     if(ok){lastOk=Date.now();failing=0}else failing++;
   }catch{failing++}
   loading=false;render();
+}
+// ============ Claude's tips (tips.json in this site, written by Claude's scheduled research) ============
+let tips={days:{}};
+async function loadTips(){try{const r=await fetch('tips.json?'+Date.now(),{cache:'no-store'});if(r.ok){tips=await r.json();for(const [d,v] of Object.entries(tips.days||{}))if(Array.isArray(v.slips))RESEARCH[d]=v.slips}}catch{}}
+const matchTips=e=>(tips.days?.[e.day]?.live||[]).filter(t=>t.eid?String(t.eid)===e.id:(t.match||'').toLowerCase().includes(e.home.short.toLowerCase())||(t.match||'').toLowerCase().includes(e.home.name.toLowerCase()));
+function tipsBox(){
+  const d=tips.days?.[sel];const list=(d?.live||[]).slice().sort((a,b)=>String(b.at).localeCompare(String(a.at)));
+  if(!list.length&&!d?.notes)return '';
+  return `<section class="card"><div class="ch" style="grid-template-columns:minmax(0,1fr)"><h3>Claude's live tips</h3><p class="dim">From web research on live commentary, stats and analysts. Updated ${tips.updated?esc(hm.format(new Date(tips.updated))):''}.${d?.notes?' '+esc(d.notes):''}</p></div>${list.slice(0,12).map(t=>`<div class="leg"><div><strong>${esc(t.bet)}</strong>${t.minOdds?` <span class="dim">· take at ${esc(t.minOdds)} or better</span>`:''}<p class="dim">${esc(t.match||'')}${t.at?' · '+esc(t.at):''}</p></div><div class="s">${esc(t.tag||'Tip')}</div>${t.why?`<p class="why">${esc(t.why)}</p>`:''}</div>`).join('')}</section>`;
 }
 // ============ Live stats and in-play angles ============
 const live={}; // id -> {at, st:{home:{},away:{}}}
@@ -327,18 +334,24 @@ function buildSlips(day){
     for(const l of legs)used[l.eid]=(used[l.eid]||0)+1;
     out.push({name:pl.name+(legs.length<pl.n?` (${legs.length} legs)`:''),legs:legs.map(l=>legOf(l))});
   }
-  for(const r of RESEARCH[day]||[]){
-    const legs=r.legs.map(x=>{const e=[...events.values()].find(e=>e.day===day&&(e.home.name+e.away.name+e.home.short+e.away.short).toLowerCase().includes(x.team.toLowerCase()));if(!e)return null;const c=markets(e).find(c=>c.m===x.m);return c?{...legOf(c),why:x.why}:{eid:e.id,slug:e.slug,m:x.m,label:mLabel(e,x.m),price:null,p:null,why:x.why}}).filter(Boolean);
-    if(legs.length)out.unshift({name:r.name,research:1,legs});
-  }
   return {at:Date.now(),slips:out};
+}
+function researchSlips(day){
+  const out=[];
+  for(const r of RESEARCH[day]||[]){
+    const legs=(r.legs||[]).map(x=>{const e=[...events.values()].find(e=>e.day===day&&(e.home.name+e.away.name+e.home.short+e.away.short).toLowerCase().includes(x.team.toLowerCase()));if(!e)return null;const isH=(e.home.name+e.home.short).toLowerCase().includes(x.team.toLowerCase());if(x.m==='win')x={...x,m:isH?'1':'2'};if(x.m==='win-or-draw')x={...x,m:isH?'1X':'X2'};const c=markets(e).find(c=>c.m===x.m);return c?{...legOf(c),why:x.why}:{eid:e.id,slug:e.slug,m:x.m,label:mLabel(e,x.m),price:null,p:null,why:x.why}}).filter(Boolean);
+    if(legs.length)out.push({name:r.name,research:1,legs,note:r.note});
+  }
+  return out;
 }
 function legOf(c){const e=events.get(c.eid);return {eid:c.eid,slug:e.slug,m:c.m,label:c.label,price:c.price,p:c.p,est:c.est,home:e.home.short,away:e.away.short,league:e.league,ts:e.ts}}
 function slipsFor(day){
   let s=ls.get('mc-slips-'+day,null);
   const hasPool=[...events.values()].some(e=>e.day===day&&e.odds&&e.state==='pre');
   if((!s||!s.slips?.length)&&hasPool){s=buildSlips(day);if(s.slips.length)ls.set('mc-slips-'+day,s)}
-  return s;
+  const rs=researchSlips(day);
+  if(!rs.length)return s;
+  return {at:s?.at||Date.now(),slips:[...rs,...(s?.slips||[])]};
 }
 // ============ Rendering ============
 function kpis(){
@@ -366,12 +379,12 @@ function renderMatches(){
   if(!ds?.loaded){$('list').innerHTML='<p class="note">Loading every match in your leagues…</p>';return}
   if(!list.length){$('list').innerHTML=`<p class="note">${all.length?'No matches in this filter.':'No matches in your leagues on this day.'}</p>`;return}
   const groups={};for(const e of list)(groups[e.slug]||(groups[e.slug]=[])).push(e);
-  $('list').innerHTML=Object.keys(groups).sort((a,b)=>(LORDER[a]??99)-(LORDER[b]??99)).map(s=>{
+  $('list').innerHTML=tipsBox()+Object.keys(groups).sort((a,b)=>(LORDER[a]??99)-(LORDER[b]??99)).map(s=>{
     const g=groups[s].sort((x,y)=>(x.state==='in'?-1:0)-(y.state==='in'?-1:0)||x.ts-y.ts);
     return `<section class="lg"><h3>${esc(LNAME[s]||s)}<small>${g.length} match${g.length>1?'es':''}${g.some(e=>e.state==='in')?' · '+g.filter(e=>e.state==='in').length+' live':''}</small></h3>${g.map(e=>`<div class="m ${e.state}">
 <div class="k">${esc(e.clock)}</div>
 <div class="tm">${e.home.logo?`<img src="${esc(e.home.logo)}" alt="" loading="lazy">`:'<span></span>'}<span>${esc(e.home.name)}</span><b>${e.state==='pre'?'':e.h}</b>${e.away.logo?`<img src="${esc(e.away.logo)}" alt="" loading="lazy">`:'<span></span>'}<span>${esc(e.away.name)}</span><b>${e.state==='pre'?'':e.a}</b>${mine.has(e.id)?'<span></span><span class="flag">In your bets</span>':''}</div>
-<div class="od">${oddsBtns(e)}</div>${liveBox(e)}</div>`).join('')}</section>`}).join('');
+<div class="od">${oddsBtns(e)}</div>${liveBox(e)}${matchTips(e).length?`<div class="angles">${matchTips(e).slice(-2).map(t=>`<div><b>Claude: ${esc(t.bet)}</b>${t.minOdds?' · take at '+esc(t.minOdds)+' or better':''}<br><span class="dim">${esc(t.why||'')}</span></div>`).join('')}</div>`:''}</div>`).join('')}</section>`}).join('');
 }
 function liveBox(e){
   const L=live[e.id];if(!L||e.state!=='in')return '';const H=L.st.home,A=L.st.away,v=x=>isFinite(x)?x:'–';
