@@ -80,9 +80,13 @@ def main(hours=54):
     t0 = time.time()
     champs = [c for c in get('GetChampsZip?sport=1') or [] if any(re.search(w, c.get('L') or '') for w in WANT) and not SKIP.search(c.get('L') or '')]
     print(len(champs), 'competitions', [c.get('L') for c in champs])
-    for v in ('Get1x2_VZip?sports=1&champs=%d&count=50&mode=4&getEmpty=true', 'Get1x2_VZip?sports=1&champs=%d&count=50&mode=4&getEmpty=true&partner=1'):
-        try: print('check', v, len(get(v % champs[0]['LI']) or []))
-        except Exception as e: print('check', v, e)
+    import subprocess
+    u = B + 'Get1x2_VZip?sports=1&champs=%d&count=50&mode=4&getEmpty=true' % champs[0]['LI'] + Q
+    for name, hdr in (('urllib default', {}), ('app UA', {'User-Agent': UA})):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(u, headers=hdr), timeout=20) as r: print('check', name, r.status)
+        except Exception as e: print('check', name, e)
+    print('check curl default', subprocess.run(['curl', '-s', '-o', '/dev/null', '-w', '%{http_code}', u], capture_output=True, text=True).stdout)
     now, todo = time.time(), []
     def lst(c):
         try:
