@@ -141,6 +141,7 @@ label{display:grid;gap:4px;font-size:13px;font-weight:600}
 .seg .n.hot{background:var(--live);color:#fff}
 .sub{margin-top:22px;font-size:24px}
 .srct{align-self:center;font-size:10px;font-weight:700;border-radius:4px;padding:2px 5px;background:var(--line);color:var(--dim)}.srct.xbt{background:#1a5fb4;color:#fff}
+.na{font-size:11px!important;font-weight:800;letter-spacing:.02em;color:var(--lose,#ff4d5e);align-self:center}
 .xb{font-size:12px;color:var(--dim);margin-top:2px}.xb b{color:var(--ink)}
 #lp{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--bg);border-top:2px solid var(--ink);box-shadow:0 -10px 30px rgba(0,0,0,.35);padding:14px 0 22px}
 #lp .v{font-size:22px;font-weight:700;margin-top:8px}
@@ -246,13 +247,13 @@ input,select,textarea{background:var(--surface);border-color:var(--line);border-
 <div class="chips" id="days" aria-label="Day"></div>
 <section id="v-matches">
 <div class="bar"><div class="chips" id="filters" style="padding:0"></div><input id="q" type="search" placeholder="Find a team" style="max-width:220px" aria-label="Find a team"></div>
-<p class="dim" style="margin-top:6px">Odds marked 1xBet are 1xBet's own pre-match prices, refreshed every few minutes. If 1xBet hasn't priced a match yet you'll see DK (DraftKings) instead. Once a match starts, live matches show the model's fair price, plus 1xBet's own live price when the 1xBet live bookmark is on (My bets). Tap "Show live picks" on a live match, or open Slips → Live picks for all of them.</p>
+<p class="dim" style="margin-top:6px">Every price shown is 1xBet's own, read from eg1xbet.com by the Match centre extension (My bets), with its time, 1xBet match id and market id on hover. Where 1xBet has no price you'll see ODDS UNAVAILABLE: no estimates, no other bookmaker. The model's fair price is always labelled "fair". Tap "Show live picks" on a live match, or open Slips → Live picks for all of them.</p>
 <div id="list"></div>
 </section>
 <section id="v-slips" hidden>
 <div class="seg" id="slipview"></div>
 <div class="bar" id="prebar"><p class="dim" id="slipinfo"></p><button class="sm" id="rebuild">Rebuild with latest odds</button></div>
-<p class="dim" style="margin-top:10px" id="prenote">Pre-match only: matches that haven't kicked off. Prices are 1xBet's own pre-match odds, refreshed every few minutes (DraftKings is used and labelled only where 1xBet has no price yet), and every leg says why it's there. Once a match kicks off, its slips move to In-play.</p>
+<p class="dim" style="margin-top:10px" id="prenote">Pre-match only: matches that haven't kicked off. Prices are 1xBet's own pre-match odds, refreshed every few minutes (ODDS UNAVAILABLE where 1xBet has no price), and every leg says why it's there. Once a match kicks off, its slips move to In-play.</p>
 <div id="slips"></div>
 </section>
 <section id="v-bets" hidden>
@@ -419,12 +420,13 @@ const OA='https://api.the-odds-api.com/v4/sports';
 const OAMAP={'eng.1':'soccer_epl','esp.1':'soccer_spain_la_liga','ita.1':'soccer_italy_serie_a','ger.1':'soccer_germany_bundesliga','fra.1':'soccer_france_ligue_one','uefa.champions':'soccer_uefa_champs_league','uefa.europa':'soccer_uefa_europa_league','uefa.europa.conf':'soccer_uefa_europa_conference_league','eng.fa':'soccer_fa_cup','eng.league_cup':'soccer_england_efl_cup','esp.copa_del_rey':'soccer_spain_copa_del_rey','ita.coppa_italia':'soccer_italy_coppa_italia','ger.dfb_pokal':'soccer_germany_dfb_pokal','fra.coupe_de_france':'soccer_france_coupe_de_france','ksa.1':'soccer_saudi_arabia_pro_league','caf.nations':'soccer_africa_cup_of_nations','fifa.world':'soccer_fifa_world_cup','uefa.nations':'soccer_uefa_nations_league','uefa.euro':'soccer_uefa_european_championship','fifa.worldq.uefa':'soccer_fifa_world_cup_qualifiers_europe'};
 function oaSportFor(slug){if(!oaSports)return null;const k=OAMAP[slug];if(k&&oaSports.some(x=>x.key===k))return k;
   const want=ntok(LNAME[slug]||slug);let best=null,bs=1;for(const x of oaSports){const t=ntok(x.title+' '+(x.description||''));let n=0;for(const w of want)if(t.has(w))n++;if(n>bs){bs=n;best=x.key}}return best}
-function oaParse(ev){const b=(ev.bookmakers||[]).find(x=>x.key==='onexbet');if(!b)return null;const m={},H=ev.home_team,A=ev.away_team,f=x=>String(+x);
-  for(const mk of b.markets||[])for(const o of mk.outcomes||[]){
-    if(mk.key==='h2h')m[o.name===H?'1':o.name===A?'2':'X']=o.price;
-    else if(mk.key==='totals')m[(o.name==='Over'?'O':'U')+f(o.point)]=o.price;
-    else if(mk.key==='spreads'){const k=(o.name===H?'AH1:':'AH2:')+f(o.point);m[k]=o.price;if(+o.point===0)m[o.name===H?'DNB1':'DNB2']=o.price}}
-  return {home:H,away:A,start:Date.parse(ev.commence_time)/1000,m,at:b.last_update}}
+function oaParse(ev){const b=(ev.bookmakers||[]).find(x=>x.key==='onexbet');if(!b)return null;const m={},k={},t={},H=ev.home_team,A=ev.away_team,f=x=>String(+x);
+  for(const mk of b.markets||[]){const at=Date.parse(mk.last_update||b.last_update)||0;for(const o of mk.outcomes||[]){let c=null;
+    if(mk.key==='h2h')c=o.name===H?'1':o.name===A?'2':'X';
+    else if(mk.key==='totals')c=(o.name==='Over'?'O':'U')+f(o.point);
+    else if(mk.key==='spreads')c=(o.name===H?'AH1:':'AH2:')+f(o.point);
+    if(c){m[c]=o.price;k[c]=mk.key+(o.point!=null?':'+f(o.point):'');t[c]=at}}}
+  return {home:H,away:A,start:Date.parse(ev.commence_time)/1000,m,k,t,id:ev.id,src:'The Odds API (1xBet)',at:Date.parse(b.last_update)||0}}
 async function loadXB(){
   if(!oaKey)return;
   try{
@@ -437,7 +439,7 @@ async function loadXB(){
     await Promise.allSettled(Object.entries(need).filter(([k,every])=>now-(oaAt[k]||0)>=every).map(async([k])=>{
       const r=await fetch(`${OA}/${k}/odds?apiKey=${encodeURIComponent(oaKey)}&bookmakers=onexbet&markets=h2h,totals,spreads&oddsFormat=decimal`,{cache:'no-store'});
       const left=r.headers.get('x-requests-remaining'),used=r.headers.get('x-requests-used');if(left!=null)oaLeft=+left;if(used!=null)oaUsed=+used;
-      if(r.status===401||r.status===429){oaErr=r.status===429?'Out of Odds API requests for this month. Prices fall back to DraftKings until it resets or you upgrade.':'The Odds API refused this key.';return}
+      if(r.status===401||r.status===429){oaErr=r.status===429?'Out of Odds API requests for this month. Without the extension, matches show ODDS UNAVAILABLE until it resets.':'The Odds API refused this key.';return}
       if(!r.ok)return;oaErr='';oaAt[k]=Date.now();oaGames[k]=(await r.json()).map(oaParse).filter(Boolean);
     }));
     ls.set('mc-oa',{at:Date.now(),g:oaGames,t:oaAt});if(oaLeft!=null)ls.set('mc-oaleft',oaLeft);
@@ -452,99 +454,93 @@ const ntok=s=>new Set(String(s).toLowerCase().normalize('NFD').replace(/[\u0300-
 const tsim=(a,b)=>{const A=ntok(a),B=ntok(b);let n=0;for(const w of A)if(B.has(w)||[...B].some(x=>x.startsWith(w)||w.startsWith(x)||(w.length>=5&&x.length>=5&&w.slice(0,5)===x.slice(0,5))))n++;return n};
 function applyXB(){
   const pg=xblFresh()?xbl.games:[];
-  const pool=[...(xbl?.pre?.length&&Date.now()-xbl.preAt<3*3600e3?xbl.pre.map(g=>({...g,bk:1})):[]),...xbGames]; // 1xBet's own page first, then The Odds API
+  const pool=[...(xbl?.pre?.length&&Date.now()-xbl.preAt<3*3600e3?xbl.pre.map(g=>({...g,bk:1,src:g.src||xbl.src})):[]),...xbGames]; // 1xBet's own feed first, then The Odds API
   for(const e of events.values()){
-    delete e.xb;delete e.xbLive;delete e.xbSrc;
+    delete e.xb;delete e.xbLive;delete e.xbSrc;delete e.xbM;delete e.xbLiveM;
     if(e.state==='in'&&pg.length){let best=null,bs=0;for(const g of pg){if(g.start&&Math.abs(g.start*1000-e.ts)>3*3600e3)continue;const a=tsim(e.home.name,g.home),b=tsim(e.away.name,g.away);if(!a||!b)continue;if(a+b>bs){bs=a+b;best=g}}
-      if(best&&(!best.sc||best.sc[0]+best.sc[1]===(+e.h)+(+e.a))){e.xbLive=best.m;e.xbSrc='page';if(xbPre[e.id]?.['1'])e.odds=xbOdds(xbPre[e.id]);continue}}
+      if(best&&(!best.sc||best.sc[0]+best.sc[1]===(+e.h)+(+e.a))){e.xbLive=xbDNB(best.m,best.k,best.t);e.xbLiveM=xbMeta(best,xbl.src);e.xbSrc='page';if(xbPre[e.id]?.['1'])e.odds=xbOdds(xbPre[e.id]);continue}}
     if(e.state==='in'&&xbPre[e.id]?.['1'])e.odds=xbOdds(xbPre[e.id]);
     if(!pool.length||(e.state!=='pre'&&e.state!=='in'))continue;
     let best=null,bs=0;
     for(const g of pool){if(g.start&&Math.abs(g.start*1000-e.ts)>3*3600e3)continue;const a=tsim(e.home.name,g.home),b=tsim(e.away.name,g.away);if(!a||!b)continue;const sc=a+b+(Math.abs(g.start*1000-e.ts)<20*60e3?1:0);if(sc>bs){bs=sc;best=g}}
-    if(!best)continue;const x=best.m;
-    if(x['1']&&x.X&&x['2']){if(!x.DNB1)x.DNB1=+(x['1']*(1-1/x.X)).toFixed(2);if(!x.DNB2)x.DNB2=+(x['2']*(1-1/x.X)).toFixed(2)} // draw no bet from 1xBet's own 1X2 when the feed doesn't list it
-    if(e.state==='pre'&&(!best.start||best.start*1000>Date.now()-60e3)){e.xb=x;xbPre[e.id]=x;if(x['1']&&x.X&&x['2'])e.odds=xbOdds(x)}
-    else if(e.state==='in'&&!best.bk)e.xbLive=x;
+    if(!best)continue;const x=xbDNB(best.m,best.k,best.t);
+    if(e.state==='pre'&&(!best.start||best.start*1000>Date.now()-60e3)){e.xb=x;e.xbM=xbMeta(best,best.src);xbPre[e.id]=x;if(x['1']&&x.X&&x['2'])e.odds=xbOdds(x)}
+    else if(e.state==='in'&&!best.bk){e.xbLive=x;e.xbLiveM=xbMeta(best,best.src)}
   }
 }
+// Draw no bet is 1xBet's handicap 0 (stake back on a draw): the same bet, so it takes that price and market id. Never computed.
+function xbDNB(m,k,t){const x={...m};if(k){for(const s of ['1','2'])if(x['AH'+s+':0']&&!x['DNB'+s]){x['DNB'+s]=x['AH'+s+':0'];k['DNB'+s]=k['AH'+s+':0'];if(t)t['DNB'+s]=t['AH'+s+':0']}}return x}
+// Where one match's 1xBet prices came from: source, 1xBet match id, when, and each price's 1xBet market id.
+function xbMeta(g,src){return {src:String(src||g.src||'1xBet').slice(0,60),gid:g.id||null,at:+g.at||0,k:g.k||{},t:g.t||{},url:g.url||''}}
+// One real 1xBet price with its provenance, or null (the app then shows ODDS UNAVAILABLE).
+function xbPrice(e,m){const live=e.state==='in',x=live?e.xbLive:e.state==='pre'?e.xb:null,M=live?e.xbLiveM:e.xbM;const v=x&&+x[m];if(!(v>1))return null;
+  return {price:v,src:M?.src||'1xBet',gid:M?.gid??null,mk:M?.k?.[m]||null,at:M?.t?.[m]||M?.at||0}}
+const NA='ODDS UNAVAILABLE';
+const xbF=v=>String(+(+v).toFixed(3)); // 1xBet's own number, as its page shows it (up to 3 decimals)
+const xbWhen=at=>at?new Date(at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}):'time unknown';
+const xbTip=q=>q?`1xBet ${q.price} · source ${q.src} · ${xbWhen(q.at)} · 1xBet match ${q.gid??'?'} · market ${q.mk??'?'}`:NA+': 1xBet has no price for this market right now';
 
 // ============ Live 1xBet odds from Yousef's own browser: a bookmark he taps on 1xBet's website ============
 // It reads the same public live feed the 1xBet page itself uses (no login, nothing placed) and sends the prices here.
 function XBL(APP){
   if(location.origin===new URL(APP).origin){alert('Tap this bookmark on the 1xBet website, not on Match centre.');return}
   if(window.__mcx){window.__mcx();return}
-  const Q='&lng=en&country=1',AO=new URL(APP).origin,f=x=>String(+x);
-  const WANT=/Premier League|La Liga|Serie A|Bundesliga|Ligue 1|Champions League|Europa|Conference League|Saudi|FA Cup|EFL Cup|League Cup|Copa del Rey|Coppa Italia|DFB|Coupe de France|Super Cup|Confederation Cup|CAF|AFC|Nations|World Cup|Africa Cup|Asian Cup|Friendl|Qualif/i;
-  const BAD=/Alternative|Statistic|Team vs Player|Corners|Cards|Bookings|Esport|eSport|Cyber|FIFA\.|eFootball|Fantasy|Special|Short|Penalt|Women|U1\d|U2\d|Reserve|Youth/i;
-  const codes=(ge,o={},ah)=>{const put=(k,c)=>{if(c>1)o[k]=Math.round(c*1000)/1000};
-    for(const g of ge||[])for(const col of g.E||[])for(const e of col){const t=e.T,v=e.P==null?0:e.P,c=e.C;
-      if(t>=1&&t<=3)put(['1','X','2'][t-1],c);else if(t===4)put('1X',c);else if(t===5)put('12',c);else if(t===6)put('X2',c);
-      else if(t===180)put('BTTS-Y',c);else if(t===181)put('BTTS-N',c);else if(t===9||t===3827)put('O'+f(v),c);else if(t===10||t===3828)put('U'+f(v),c);
-      else if(t===7||t===3829){if(!v)put('DNB1',c);if(ah)put('AH1:'+f(v),c)}else if(t===8||t===3830){if(!v)put('DNB2',c);if(ah)put('AH2:'+f(v),c)}
-      else if(t===11)put('HO:'+f(v),c);else if(t===12)put('HU:'+f(v),c);else if(t===13)put('AO:'+f(v),c);else if(t===14)put('AU:'+f(v),c)}return o};
-  const good={};const SEEN=window.__mcxSeen||(window.__mcxSeen=new Set());try{performance.setResourceTimingBufferSize(5000)}catch{}
-  try{if(!window.__mcxHook){window.__mcxHook=1;const of=window.fetch;window.fetch=function(u,...a){try{SEEN.add(String(u&&u.url||u))}catch{}return of.call(this,u,...a)};const OW=window.WebSocket;window.__mcxWS=window.__mcxWS||new Set();window.WebSocket=function(u,...a){try{window.__mcxWS.add(String(u))}catch{}return new OW(u,...a)};window.WebSocket.prototype=OW.prototype;const oo=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u,...a){try{SEEN.add(String(u))}catch{}return oo.call(this,m,u,...a)}}}catch{}
-  const disc=()=>{const abs=u=>{try{return new URL(u,location.href).href}catch{return ''}};const all=[...new Set([...performance.getEntriesByType('resource').map(e=>e.name),...[...SEEN].map(abs)])].filter(Boolean);
-    let pre=null,extra='';for(const u of all){const m=u.match(/^(.*\/)(LiveFeed|LineFeed)\/[^/?]+\?(.*)$/i);if(m){pre=m[1];const q=new URLSearchParams(m[3]);const keep=['partner','gr','country','lng','ref','tz','virtualSports','noFilterBlockEvent'];extra=keep.filter(k=>q.has(k)).map(k=>'&'+k+'='+encodeURIComponent(q.get(k))).join('');break}}
-    const api=all.filter(u=>!/\.(js|css|png|jpe?g|svg|gif|webp|woff2?|ico)(\?|$)/i.test(u)&&/api|feed|line|live|zip|odds|event|game|champ|sport/i.test(u)).map(u=>u.replace(/^https?:\/\//,'').slice(0,90));
-    return {pre,extra,seen:[...new Set(api)].slice(0,6)}};
-  const get=async(feed,p)=>{let err;const d=disc(),q2=d.extra?d.extra.replace(/&lng=[^&]*/,'')+'&lng=en':Q;for(const b of good[feed]?[good[feed]]:[...(d.pre?[d.pre+feed+'/']:[]),location.origin+'/service-api/'+feed+'/',location.origin+'/'+feed+'/']){try{const r=await fetch(b+p+(good[feed]?good.q:q2),{headers:{accept:'application/json'}});if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();good[feed]=b;good.q=q2;return j.Value}catch(e){err=e}}const dd=disc();throw new Error((err&&err.message||err)+(dd.seen.length?'; page uses '+dd.seen.join(' , '):'; no feed calls seen on this page, open live football first'))};
+  // Reads 1xBet's own football feed (/service-api/main-line-feed/v3 and main-live-feed/v3, the calls the page makes; no login, nothing placed).
+  // Every price keeps 1xBet's game id, market id ("group-type-line") and the time it was read.
+  const AO=new URL(APP).origin,f=x=>String(+x);
+  const BAD=/Alternative|Statistic|Team vs Player|Corners|Cards|Bookings|Esport|eSport|Cyber|FIFA\.|eFootball|Fantasy|Special|Short|Penalt|Women|U1\d|U2\d|Reserve|Youth|Amateur/i;
+  const TOP=[/England\. Premier League$/,/Spain\. La ?Liga$/,/Italy\. Serie A$/,/Germany\. Bundesliga$/,/France\. Ligue 1$/,/Champions League/,/Europa League/,/Conference League/,/England\. (FA Cup|EFL Cup|League Cup|Carabao|Championship|Community Shield)/,/Spain\. (Copa del Rey|Super ?Cup)/,/Italy\. (Coppa Italia|Super ?Cup|Cup)/,/Germany\. (DFB|Cup|Super ?Cup)/,/France\. (Coupe de France|Cup|Super ?Cup)/,/Saudi Arabia\./,/Egypt\./,/CAF|Confederation Cup/,/Africa(n)? Cup of Nations|AFCON/,/World Cup/,/Asian Cup/,/Nations League/,/European Championship|EURO \d|Euro \d/,/Netherlands\. Eredivisie$/,/Portugal\. Primeira/,/Turkey\. Super/,/Club Friendlies|International|National Teams/];
+  const rank=n=>{if(BAD.test(n||''))return 99;const i=TOP.findIndex(r=>r.test(n||''));return i<0?99:i};
+  const code=(t,p)=>{p=p==null?0:+p;return {1:'1',2:'X',3:'2',4:'1X',5:'12',6:'X2',7:'AH1:'+f(p),3829:'AH1:'+f(p),8:'AH2:'+f(p),3830:'AH2:'+f(p),9:'O'+f(p),3827:'O'+f(p),10:'U'+f(p),3828:'U'+f(p),11:'HO:'+f(p),12:'HU:'+f(p),13:'AO:'+f(p),14:'AU:'+f(p),180:'BTTS-Y',181:'BTTS-N'}[t]||null};
+  const prices=(gs,o,at)=>{for(const g of gs||[])for(const col of g.events||[])for(const e of col){const c=code(e.type,e.parameter);if(!c||!(e.cf>1)||o.m[c]!=null)continue;o.m[c]=Math.round(e.cf*1000)/1000;o.k[c]=g.groupId+'-'+e.type+(e.parameter!=null?'-'+f(e.parameter):'');o.t[c]=at}return o};
+  const path=u=>u.replace(/^https?:\/\/[^/]+/,'').split('?')[0];
+  const game=(g,live,url,at)=>{if(!g||!g.opponent1||!g.opponent2||(g.sport&&g.sport.id!==1))return null;const h=g.opponent1.fullName||'',a=g.opponent2.fullName||'',l=(g.liga&&g.liga.name)||'';if(!h||!a||/[()]/.test(h+a)||BAD.test(l))return null;
+    const o=prices(g.centralBlockEventGroups,prices(g.eventGroups,{m:{},k:{},t:{}},at),at),sc=g.scores||{};
+    return {id:g.id,cid:g.constId,h,a,s:g.startTs,l,live,sc:live?[+sc.scoreOpp1||0,+sc.scoreOpp2||0]:null,at,url:path(url),...o}};
+  const q={fcountry:'66',gr:'1557',ref:'1'};
+  try{for(const e of performance.getEntriesByType('resource')){const m=e.name.match(/\/service-api\/main-l(ine|ive)-feed\/v3\/[^?]+\?(.*)$/);if(m){const u=new URLSearchParams(m[2]);for(const k of Object.keys(q))if(u.get(k))q[k]=u.get(k);break}}}catch{}
+  const qs=o=>Object.keys(o).sort((x,y)=>x.toLowerCase()<y.toLowerCase()?-1:1).map(k=>k+'='+o[k]).join('&'); // the feed wants its parameters in alphabetical order
+  const get=async(p,o)=>{const url=location.origin+'/service-api/'+p+'?'+qs({...q,lng:'en',...o});const r=await fetch(url,{headers:{accept:'application/json'}});if(!r.ok)throw new Error(p.split('/').pop()+' HTTP '+r.status);return {url,j:await r.json()}};
+  const MS=l=>l?`1.1.${l},2.1.${l},10.1.${l}`:'1.1,2.1,10.1';
   const bx=document.createElement('div');bx.style.cssText='position:fixed;left:10px;bottom:10px;z-index:2147483647;background:#111827;color:#fff;font:14px/1.35 system-ui,sans-serif;padding:10px 12px;border-radius:10px;max-width:320px;box-shadow:0 4px 18px rgba(0,0,0,.4)';
-  const say=(t,warn)=>{bx.innerHTML='<b style="color:'+(warn?'#fca5a5':'#86efac')+'">Match centre v6</b> '+t+' <button data-s style="margin-left:6px;background:#374151;color:#fff;border:0;border-radius:6px;padding:3px 8px">Stop</button>'+(warn?' <button data-r style="margin-left:6px;background:#c8ff3e;color:#000;border:0;border-radius:6px;padding:3px 8px">Copy report for Claude</button>':'');bx.querySelector('[data-s]').onclick=stop;const rb=bx.querySelector('[data-r]');if(rb)rb.onclick=()=>{const o=[...document.querySelectorAll('body *')].find(e=>!e.children.length&&/^\d{1,3}[.,]\d{2,3}$/.test(e.textContent.trim()));let a=o;for(let i=0;i<6&&a&&a.parentElement;i++)a=a.parentElement;const rep=JSON.stringify({u:location.href,res:[...new Set(performance.getEntriesByType('resource').map(e=>e.name.split('?')[0]))].filter(u=>!/\.(js|css|png|jpe?g|svg|gif|webp|woff2?|ico)$/i.test(u)).slice(-40),ws:[...(window.__mcxWS||[])],row:a?a.outerHTML.replace(/\s(style|src|srcset|d)="[^"]*"/g,'').slice(0,4000):null});navigator.clipboard.writeText(rep).then(()=>{rb.textContent='Copied: paste it to Claude'},()=>{prompt('Copy this and send it to Claude',rep)})}};
-  document.body.appendChild(bx);say('reading live odds…');
-  const domScrape=()=>{const isOdd=t=>/^\d{1,3}[.,]\d{2,3}$/.test(t),isLine=t=>/^[+-]?\d{1,2}([.,](5|25|75|0))?$/.test(t);
-    const vis=el=>{const r=el.getBoundingClientRect();return r.width>0&&r.height>0};
-    const NOTNAME=/^(total|handicap|over|under|draw|more|less|live|1x2|double chance|both teams|bet|odds|markets?|\+\d+|[0-9:'’ +.-]+|half|time|corner|card|w1|w2|x|1x|12|x2)$/i;
-    const leaves=[...document.querySelectorAll('body *')].filter(el=>!el.children.length&&el.textContent.trim()&&vis(el));
-    const oddEls=leaves.filter(el=>isOdd(el.textContent.trim()));const rows=new Set();
-    for(const o of oddEls){let a=o.parentElement;for(let d=0;d<12&&a&&a!==document.body;d++,a=a.parentElement){const ls=[...a.querySelectorAll('*')].filter(e=>!e.children.length);const n=ls.filter(e=>isOdd(e.textContent.trim())).length;if(n<3)continue;const names=ls.filter(e=>{const t=e.textContent.trim();return t.length>=3&&t.length<=40&&/\p{L}{3}/u.test(t)&&!NOTNAME.test(t)});if(names.length>=2){rows.add(a);break}}}
-    const small=[...rows].filter(r=>![...rows].some(x=>x!==r&&r.contains(x)));const out=[];
-    for(const r of small){const ls=[...r.querySelectorAll('*')].filter(e=>!e.children.length&&e.textContent.trim());const names=[];for(const e of ls){const t=e.textContent.trim();if(t.length>=3&&t.length<=40&&/\p{L}{3}/u.test(t)&&!NOTNAME.test(t)&&!names.includes(t))names.push(t);if(names.length===2)break}
-      if(names.length<2)continue;const toks=ls.map(e=>e.textContent.trim().replace(',','.')).filter(t=>isOdd(t)||isLine(t));const od=toks.filter(isOdd).map(Number);if(od.length<3||!((1/od[0]+1/od[1]+1/od[2])>.98&&(1/od[0]+1/od[1]+1/od[2])<1.2))continue;
-      const m={'1':od[0],X:od[1],'2':od[2]};if(od.length>=6&&od[3]<od[0]+.01&&od[5]<od[2]+.01){m['1X']=od[3];m['12']=od[4];m['X2']=od[5]}
-      for(let i=1;i+1<toks.length;i++)if(isLine(toks[i])&&!isOdd(toks[i])&&isOdd(toks[i-1])&&isOdd(toks[i+1])&&/\.5$/.test(toks[i])){m['O'+(+toks[i])]=+toks[i-1];m['U'+(+toks[i])]=+toks[i+1];break}
-      out.push({h:names[0],a:names[1],s:0,sc:null,m})}
-    return out};
-  let w=null,last=null,busy=0,pre=[],preAt=0,liveErr='',preErr='',fails=0;
+  const say=(t,warn)=>{bx.innerHTML='<b style="color:'+(warn?'#fca5a5':'#86efac')+'">Match centre v7</b> '+t+' <button data-s style="margin-left:6px;background:#374151;color:#fff;border:0;border-radius:6px;padding:3px 8px">Stop</button>';bx.querySelector('[data-s]').onclick=stop};
+  document.body.appendChild(bx);say('reading 1xBet odds…');
+  let w=null,last=null,busy=0,pre=[],preAt=0,preErr='';
   const open=()=>{try{w=window.open(APP+'#xbl=wait','matchcentre')}catch{w=null}};
   const post=()=>{if(w&&!w.closed&&last){try{w.postMessage({mcx:last},AO);return true}catch{}}return false};
   const onmsg=ev=>{if(ev.origin===AO&&ev.data&&ev.data.mcxReady)post()};window.addEventListener('message',onmsg);
-  async function prematch(){
-    const TOP=[/England\. Premier League$/,/Spain\. La ?Liga$/,/Italy\. Serie A$/,/Germany\. Bundesliga$/,/France\. Ligue 1$/,/Champions League/,/Europa League/,/Conference League/,/England\. (FA Cup|EFL Cup|League Cup|Carabao|Community Shield)/,/Spain\. (Copa del Rey|Super ?Cup)/,/Italy\. (Coppa Italia|Super ?Cup|Cup)/,/Germany\. (DFB|Cup|Super ?Cup)/,/France\. (Coupe de France|Cup|Super ?Cup)/,/Saudi Arabia\./,/CAF|Confederation Cup/,/Africa(n)? Cup of Nations|AFCON/,/World Cup/,/Asian Cup/,/Nations League/,/European Championship|EURO \d|Euro \d/,/International|Friendl|National Teams/];
-    const rank=c=>{const L=c.L||'';if(BAD.test(L))return 99;const i=TOP.findIndex(r=>r.test(L));return i<0?99:i};
-    const champs=((await get('LineFeed','GetChampsZip?sport=1'))||[]).map(c=>[rank(c),c]).filter(x=>x[0]<99).sort((a,b)=>a[0]-b[0]).map(x=>x[1]).slice(0,90),now=Date.now()/1000,out=[];
-    for(let k=0;k<champs.length;k+=6)await Promise.all(champs.slice(k,k+6).map(async c=>{try{for(const g of (await get('LineFeed','Get1x2_VZip?sports=1&champs='+c.LI+'&count=50&mode=4&getEmpty=true'))||[]){if(!g.O1||!g.O2||/[()]/.test(g.O1+g.O2)||!(g.S>now-600&&g.S<now+56*3600))continue;const m=codes([{E:(g.E||[]).map(x=>[x])}],{},1);if(m['1'])out.push({h:g.O1,a:g.O2,s:g.S,l:c.L,m})}}catch{}}));
-    pre=out;preAt=Date.now()}
+  async function prematch(){const now=Date.now(),out={};const add=(arr,url)=>{for(const g of Array.isArray(arr)?arr:[]){const x=game(g,false,url,now);if(x&&x.s*1000>now-60e3&&x.s*1000<now+8*864e5)out[x.id]=x}};
+    const t=await get('main-line-feed/v3/games1x2',{cfView:3,count:50,grMode:4,selectedMs:MS()});add(t.j,t.url);
+    let ligas=[];try{const m=await get('main-line-feed/v3/leftMenuSports',{selectedMs:MS()});const seen=new Map();for(const sec of m.j||[])for(const sp of sec.sports||[])if(sp.id===1)for(const l of sp.ligas||[])for(const x of (l.subLigas||[l]))if(x.id&&!seen.has(x.id))seen.set(x.id,x);ligas=[...seen.values()].filter(l=>rank(l.name)<99).sort((a,b)=>rank(a.name)-rank(b.name)).slice(0,45)}catch{}
+    for(let i=0;i<ligas.length;i+=5)await Promise.all(ligas.slice(i,i+5).map(async l=>{try{const r=await get('main-line-feed/v3/games1x2',{cfView:3,count:50,grMode:4,selectedMs:MS(l.id)});add(r.j,r.url)}catch{}}));
+    pre=Object.values(out);preAt=now}
   async function run(){if(busy)return;busy=1;try{
-    if(fails<2&&Date.now()-preAt>8*60e3){try{await prematch();preErr=''}catch(e){preErr=e.message||String(e)}}
-    let all=[];if(fails<2){try{all=(await get('LiveFeed','Get1x2_VZip?sports=1&count=100&mode=4&getEmpty=true'))||[];liveErr='';fails=0}catch(e){liveErr=e.message||String(e);if(!pre.length)fails++}}
-    if((liveErr||fails>=2)&&!pre.length){const d=domScrape();if(d.length){const lv=/live/i.test(location.pathname);last={v:1,at:Date.now(),src:location.host+' (screen)',games:lv?d:[],pre:lv?[]:d,preAt:Date.now()};
-      if(!post()){if(w&&w.closed||!w){stop();location.href=APP+'#xbl='+encodeURIComponent(JSON.stringify(last));return}}
-      say('reading odds off this page: '+d.length+(lv?' live':' upcoming')+' matches · '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+'. Keep this tab open'+(lv?'':' (open Live → Football for live odds)')+'.');busy=0;return}
-      const on=[...document.querySelectorAll('body *')].filter(e=>!e.children.length&&/^\d{1,3}[.,]\d{2,3}$/.test(e.textContent.trim())).length;throw new Error((liveErr||'feed not found')+' | page scan v6: '+on+' odds-like numbers on screen, 0 match rows recognised')}
-    const gs=all.filter(g=>g.O1&&g.O2&&!/[()]/.test(g.O1+g.O2)&&!BAD.test(g.L||'')).sort((a,b)=>WANT.test(b.L||'')-WANT.test(a.L||'')).slice(0,80);
-    const games=[];let i=0;
-    const one=async g=>{let m={};if(WANT.test(g.L||'')&&i++<30){try{const d=await get('LiveFeed','GetGameZip?id='+g.I+'&isSubGames=true&GroupEvents=true&countevents=250&grMode=4');m=codes(d&&d.GE)}catch{}}
-      if(!m['1'])codes([{E:(g.E||[]).map(x=>[x])}],m);
-      const fs=(g.SC&&g.SC.FS)||{};games.push({h:g.O1,a:g.O2,s:g.S,l:g.L,sc:[fs.S1||0,fs.S2||0],m})};
-    for(let k=0;k<gs.length;k+=6)await Promise.all(gs.slice(k,k+6).map(one));
-    last={v:1,at:Date.now(),src:location.host,games:games.filter(g=>Object.keys(g.m).length),pre,preAt};
-    if(!post()){if(w&&w.closed||!w){stop();location.href=APP+'#xbl='+encodeURIComponent(JSON.stringify(last));return}}
-    say('sending 1xBet odds: '+last.games.length+' live, '+pre.length+' upcoming'+(liveErr?' (live feed: '+liveErr+')':'')+(preErr?' (upcoming feed: '+preErr+')':'')+' · '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+'. Keep this tab open.');
-  }catch(err){last=null;if(w&&!w.closed){try{w.postMessage({mcx:{v:1,at:Date.now(),src:location.host,games:[],err:String(err.message||err)}},AO)}catch{}}say('could not read 1xBet live odds ('+(err.message||err)+'). Use the 1xBet website in your browser, not the 1xBet app, and tap the bookmark again.',1)}busy=0}
+    if(Date.now()-preAt>5*60e3){try{await prematch();preErr=''}catch(e){preErr=e.message||String(e)}}
+    const now=Date.now(),r=await get('main-live-feed/v3/games1x2',{cfView:3,count:50,grMode:4,selectedMs:MS()});
+    const games=(Array.isArray(r.j)?r.j:[]).map(g=>game(g,true,r.url,now)).filter(Boolean);
+    const deep=games.filter(x=>rank(x.l)<99).sort((a,b)=>rank(a.l)-rank(b.l)).slice(0,20);
+    for(let i=0;i<deep.length;i+=5)await Promise.all(deep.slice(i,i+5).map(async x=>{try{const d=await get('main-live-feed/v3/gameEvents',{cfView:3,countEvents:250,gameId:x.id,grMode:4,marketType:1,supportedSpecialType:1});const at=Date.now(),o=prices(d.j.eventGroups,{m:{},k:{},t:{}},at);if(Object.keys(o.m).length){Object.assign(x,o,{at,url:path(d.url)});const sc=d.j.scores||{};if(d.j.scores)x.sc=[+sc.scoreOpp1||0,+sc.scoreOpp2||0]}}catch{}}));
+    last={v:2,at:Date.now(),src:location.host+' feed',games,pre,preAt,err:preErr?'upcoming: '+preErr:''};
+    if(!post()){if(w&&w.closed||!w){stop();location.href=APP+'#xbl='+encodeURIComponent(JSON.stringify({...last,pre:pre.slice(0,120)}));return}}
+    say('sending 1xBet odds: '+games.length+' live, '+pre.length+' upcoming'+(preErr?' (upcoming feed: '+preErr+')':'')+' · '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+'. Keep this tab open.');
+  }catch(err){last=null;if(w&&!w.closed){try{w.postMessage({mcx:{v:2,at:Date.now(),src:location.host,games:[],err:String(err.message||err)}},AO)}catch{}}say('could not read 1xBet odds ('+(err.message||err)+'). Use the 1xBet website (eg1xbet.com) in your browser, not the 1xBet app, and tap the bookmark again.',1)}busy=0}
   const t=setInterval(()=>{if(w&&w.closed){stop();return}run()},30000);
   function stop(){clearInterval(t);window.removeEventListener('message',onmsg);bx.remove();window.__mcx=null}
   window.__mcx=()=>{if(!w||w.closed)open();else try{w.focus()}catch{}run()};
-  open();if(disc().pre)run();else{say('learning how this 1xBet page loads odds…');setTimeout(run,6000)}
+  open();run();
 }
 let xbl=ls.get('mc-xbl',null); // {at,src,games:[{home,away,start,sc,m}]}
 const xblFresh=()=>xbl&&Date.now()-xbl.at<3*60e3;
 let xblErr=null;
 function takeXBL(o,quiet){
-  if(o&&o.err){xblErr={at:Date.now(),msg:String(o.err).slice(0,120),src:String(o.src||'').slice(0,60)};render();return}
+  if(o&&o.err&&!(o.games?.length||o.pre?.length)){xblErr={at:Date.now(),msg:String(o.err).slice(0,120),src:String(o.src||'').slice(0,60)};render();return}
   if(!o||!Array.isArray(o.games))return;xblErr=null;
-  const clean=m=>{const r={};for(const [k,v] of Object.entries(m||{}))if(/^[0-9A-Za-z:.\-]{1,14}$/.test(k)&&+v>1&&+v<1000)r[k]=+v;return r};
-  const G=g=>({home:String(g.h||'').slice(0,80),away:String(g.a||'').slice(0,80),start:+g.s||0,sc:Array.isArray(g.sc)?g.sc.map(Number):null,m:clean(g.m)});
+  const okc=k=>/^[0-9A-Za-z:.\-]{1,14}$/.test(k);
+  const clean=m=>{const r={};for(const [k,v] of Object.entries(m||{}))if(okc(k)&&+v>1&&+v<1000)r[k]=+v;return r};
+  const ids=(o,m)=>{const r={};for(const [k,v] of Object.entries(o||{}))if(m[k]&&okc(k)&&/^[0-9A-Za-z:._\-]{1,30}$/.test(String(v)))r[k]=String(v);return r};
+  const tms=(o,m)=>{const r={};for(const [k,v] of Object.entries(o||{}))if(m[k]&&+v>0)r[k]=Math.min(+v,Date.now());return r};
+  const G=g=>{const m=clean(g.m);return {home:String(g.h||'').slice(0,80),away:String(g.a||'').slice(0,80),start:+g.s||0,sc:Array.isArray(g.sc)?g.sc.map(Number):null,m,
+    id:/^\d{1,15}$/.test(String(g.id))?+g.id:null,at:Math.min(+g.at||+o.at||Date.now(),Date.now()),k:ids(g.k,m),t:tms(g.t,m),url:String(g.url||'').slice(0,80),src:String(o.src||'1xBet').slice(0,60)}};
   const pre=Array.isArray(o.pre)&&o.pre.length?o.pre.slice(0,800).map(G).filter(g=>g.home&&g.away):xbl?.pre||[];
   xbl={at:Math.min(+o.at||Date.now(),Date.now()),src:String(o.src||'1xBet').slice(0,60),games:o.games.slice(0,150).map(G).filter(g=>g.home&&g.away),pre,preAt:Array.isArray(o.pre)&&o.pre.length?Math.min(+o.preAt||Date.now(),Date.now()):xbl?.preAt||0};
   ls.set('mc-xbl',xbl);applyXB();render();
@@ -554,10 +550,10 @@ const xblHref=()=>'javascript:'+encodeURIComponent('('+XBL.toString()+')('+JSON.
 function renderXBLcard(){
   const el=$('xblcard');if(!el)return;const n=[...events.values()].filter(e=>e.xbSrc==='page').length,ago=xbl?Math.round((Date.now()-xbl.at)/1000):null;
   const pn=[...events.values()].filter(e=>e.state==='pre'&&e.xb).length,pago=xbl?.preAt?Math.round((Date.now()-xbl.preAt)/60000):null;
-  el.innerHTML=`<h3>Live 1xBet odds <span class="chip">bookmark v6</span></h3>${xbl?.pre?.length&&pago<180?`<p class="dim" style="margin-top:4px">Upcoming: 1xBet prices for ${pn} of your upcoming matches, read from 1xBet ${pago<1?'just now':pago+' min ago'}.</p>`:''}<p class="dim" style="margin-top:4px">${xblFresh()?`<b style="color:var(--win)">On.</b> 1xBet live prices showing on ${n} of your live matches, updated ${ago<60?ago+'s':Math.round(ago/60)+' min'} ago.`:`Off right now${xbl?` (last prices ${ago<3600?Math.round(ago/60)+' min':Math.round(ago/3600)+' h'} ago)`:''}. Turn it on with the bookmark below: it reads the live prices on 1xBet's website and sends them here, so live picks and "Check 1xBet price" use 1xBet's real live odds.`}</p>
+  el.innerHTML=`<h3>Live 1xBet odds <span class="chip">extension v2 · bookmark v7</span></h3>${xbl?.pre?.length&&pago<180?`<p class="dim" style="margin-top:4px">Upcoming: 1xBet prices for ${pn} of your upcoming matches, read from 1xBet ${pago<1?'just now':pago+' min ago'}.</p>`:''}<p class="dim" style="margin-top:4px">${xblFresh()?`<b style="color:var(--win)">On.</b> 1xBet live prices showing on ${n} of your live matches, updated ${ago<60?ago+'s':Math.round(ago/60)+' min'} ago.`:`Off right now${xbl?` (last prices ${ago<3600?Math.round(ago/60)+' min':Math.round(ago/3600)+' h'} ago)`:''}. Turn it on with the bookmark below: it reads the live prices on 1xBet's website and sends them here, so live picks and "Check 1xBet price" use 1xBet's real live odds.`}</p>
 <div class="row" style="margin-top:12px;align-items:center;gap:12px;flex-wrap:wrap"><a id="xbl-a" href="${xblHref()}" draggable="true" style="display:inline-block;background:#22c55e;color:#052e16;font-weight:800;font-size:17px;padding:14px 22px;border-radius:12px;text-decoration:none;border:2px dashed #052e16;cursor:grab;box-shadow:0 4px 14px rgba(34,197,94,.35)">⚡ 1xBet live odds</a><span style="font-weight:700">⬅ Laptop: drag this green button up to your bookmarks bar</span></div>
 <div class="row" style="margin-top:10px;align-items:center;gap:12px;flex-wrap:wrap"><button class="sm" id="xbl-copy">Copy bookmark code</button><span class="dim">Phone: copy this, then follow Phone setup below</span></div>
-<div class="note" style="margin-top:12px;border-inline-start:4px solid var(--acc)"><b>Best on a laptop: the Chrome extension (automatic, nothing to tap).</b> ${document.documentElement.dataset.mcext?'<b style="color:var(--win)">Installed and connected.</b> Keep any 1xBet tab open and prices flow in on their own.':`<ol style="margin:6px 0 0 18px;padding:0;display:grid;gap:4px"><li><a href="match-centre-extension.zip" download style="color:var(--acc)">Download the extension</a> and unzip it (right-click, Extract All).</li><li>Open <b>chrome://extensions</b> in the address bar and switch on <b>Developer mode</b> (top right).</li><li>Click <b>Load unpacked</b> and pick the unzipped folder.</li><li>Open any 1xBet page and keep it open, then reload this page. Live and upcoming 1xBet prices come in every 30 seconds.</li></ol>`}</div>
+<div class="note" style="margin-top:12px;border-inline-start:4px solid var(--acc)"><b>Best on a laptop: the Chrome extension v2 (automatic, nothing to tap).</b> It reads 1xBet's own football feed on eg1xbet.com every 30 seconds, live and upcoming, and every price keeps its 1xBet match id, market id and time. ${document.documentElement.dataset.mcext==='2'?'<b style="color:var(--win)">Installed and connected.</b> Prices flow in on their own, no 1xBet tab needed.':document.documentElement.dataset.mcext?'<b style="color:var(--lose)">You have the old version.</b> Download the new one below, then on chrome://extensions remove the old one and Load unpacked the new folder.':''}${document.documentElement.dataset.mcext==='2'?'':`<ol style="margin:6px 0 0 18px;padding:0;display:grid;gap:4px"><li><a href="match-centre-extension.zip" download style="color:var(--acc)">Download the extension</a> and unzip it (right-click, Extract All).</li><li>Open <b>chrome://extensions</b> in the address bar and switch on <b>Developer mode</b> (top right).</li><li>Click <b>Load unpacked</b> and pick the unzipped folder.</li><li>Reload this page. Live and upcoming 1xBet prices come in every 30 seconds, with no 1xBet tab needed (an open 1xBet tab also hands over what it loads).</li></ol>`}</div>
 <details style="margin-top:12px"><summary><b>Laptop bookmark</b> (if you don't want the extension)</summary><ol class="dim" style="margin:6px 0 0 18px;padding:0;display:grid;gap:4px"><li>Show the bookmarks bar (Ctrl+Shift+B, or Cmd+Shift+B on a Mac).</li><li>Press and hold the green <b>⚡ 1xBet live odds</b> button above, drag it up onto the bookmarks bar and let go.</li><li>Open 1xBet's website, go to live football, tap the bookmark. Match centre opens in a new tab and gets fresh 1xBet live prices every 30 seconds while the 1xBet tab stays open.</li></ol></details>
 <details style="margin-top:6px"><summary><b>Phone</b> setup (once)</summary><ol class="dim" style="margin:6px 0 0 18px;padding:0;display:grid;gap:4px"><li>Tap <b>Copy bookmark code</b>.</li><li>Bookmark this page (Chrome: ⋮ then ☆. iPhone Safari: Share, then Add Bookmark).</li><li>Edit that bookmark: name it <b>mc</b> and replace its address with the code you copied. Save.</li><li>Open 1xBet's <b>website</b> in the same browser (the 1xBet app can't run bookmarks), then tap the address bar, type <b>mc</b> and tap the bookmark. Match centre opens with the live prices. Do it again whenever you want them refreshed.</li></ol></details>`;
 }
@@ -617,7 +613,7 @@ function angles(e){
     for(const i of pool.slice(0,3-out.length)){const fair=1/i.p;
       out.push({bet:mLabel(e,i.m),m:i.m,p:i.p,why:`Live model at ${m}': about ${Math.round(i.p*100)}% (fair odds ${F(fair)}). ${F(r.L.lh+r.L.la)} more goals expected from here.${r.L.note?' '+r.L.note+'.':''}`,min:+(fair*1.05).toFixed(2)})}
   }
-  for(const x of out)if(x.m&&e.xbLive?.[x.m])x.book=e.xbLive[x.m];
+  for(const x of out){const q=x.m&&xbPrice(e,x.m);if(q){x.book=q.price;x.bq=q}}
   return out.sort((x,y)=>(y.book>=y.min?1:0)-(x.book>=x.min?1:0)||(y.p||0)-(x.p||0)).slice(0,4);
 }
 // ============ Goal model: fitted to the bookmaker's 1X2 and total ============
@@ -655,22 +651,21 @@ function allMarkets(e){
   const H=e.home.short,A=e.away.short,g=[],o=e.odds||{};
   const it=(m,label,p,book)=>({m,label,p,book});
   const ph=P((i,j)=>i>j),pd=P((i,j)=>i===j),pa=P((i,j)=>j>i);
-  g.push({t:'Match result',items:[it('1',H+' win',ph,e.state==='pre'?o.h:null),it('X','Draw',pd,e.state==='pre'?o.d:null),it('2',A+' win',pa,e.state==='pre'?o.a:null)]});
+  g.push({t:'Match result',items:[it('1',H+' win',ph),it('X','Draw',pd),it('2',A+' win',pa)]});
   g.push({t:'Double chance and draw no bet',items:[it('1X',H+' or draw',ph+pd),it('X2',A+' or draw',pa+pd),it('12','Either team wins',ph+pa),it('DNB1',H+' draw no bet',ph/(ph+pa)),it('DNB2',A+' draw no bet',pa/(ph+pa))]});
   const lines=[.5,1.5,2.5,3.5,4.5].filter(x=>x>h0+a0-.5);
-  g.push({t:'Total goals',items:lines.flatMap(x=>[it('O'+x,'Over '+x,P((i,j)=>i+j>x),e.state==='pre'&&x===o.line?o.over:null),it('U'+x,'Under '+x,P((i,j)=>i+j<x),e.state==='pre'&&x===o.line?o.under:null)])});
+  g.push({t:'Total goals',items:lines.flatMap(x=>[it('O'+x,'Over '+x,P((i,j)=>i+j>x)),it('U'+x,'Under '+x,P((i,j)=>i+j<x))])});
   g.push({t:'Both teams to score',items:[it('BTTS-Y','Yes',P((i,j)=>i>0&&j>0)),it('BTTS-N','No',P((i,j)=>!(i>0&&j>0)))]});
   g.push({t:'Team goals',items:[.5,1.5,2.5].flatMap(x=>[it('HO:'+x,H+' over '+x,P(i=>i>x)),it('AO:'+x,A+' over '+x,P((i,j)=>j>x))]).concat([it('HU:1.5',H+' under 1.5',P(i=>i<1.5)),it('AU:1.5',A+' under 1.5',P((i,j)=>j<1.5))])});
   const ah=[-2.5,-1.5,-.5,.5,1.5,2.5];
-  g.push({t:'Handicaps',items:ah.flatMap(x=>[it('AH1:'+x,H+' '+(x>0?'+':'')+x,P((i,j)=>i-j+x>0),e.state==='pre'&&o.sp===x?o.spH:null),it('AH2:'+x,A+' '+(x>0?'+':'')+x,P((i,j)=>j-i+x>0),e.state==='pre'&&o.sp===-x?o.spA:null)])});
+  g.push({t:'Handicaps',items:ah.flatMap(x=>[it('AH1:'+x,H+' '+(x>0?'+':'')+x,P((i,j)=>i-j+x>0)),it('AH2:'+x,A+' '+(x>0?'+':'')+x,P((i,j)=>j-i+x>0))])});
   g.push({t:'Win to nil and clean sheets',items:[it('WTN1',H+' win to nil',P((i,j)=>i>j&&j===0)),it('WTN2',A+' win to nil',P((i,j)=>j>i&&i===0)),it('HU:0.5',A+' keep a clean sheet',P(i=>i===0)),it('AU:0.5',H+' keep a clean sheet',P((i,j)=>j===0))]});
   g.push({t:'Exact total goals',items:[0,1,2,3,4].filter(n=>n>=h0+a0).map(n=>it('EX:'+n,n+' goals',P((i,j)=>i+j===n))).concat([it('EX:5+','5 or more',P((i,j)=>i+j>=5))])});
   g.push({t:'Odd or even goals',items:[it('ODD','Odd',P((i,j)=>(i+j)%2===1)),it('EVEN','Even',P((i,j)=>(i+j)%2===0))]});
   const cs=[];for(let i=0;i<=5;i++)for(let j=0;j<=5;j++)if(i>=h0&&j>=a0)cs.push(it('CS:'+i+'-'+j,i+'-'+j,P((x,y)=>x===i&&y===j)));
   g.push({t:'Correct score (most likely)',items:cs.sort((x,y)=>y.p-x.p).slice(0,12)});
   if(e.state==='in'){const left=L.lh+L.la,none=Math.exp(-left);g.unshift({t:'Next goal',items:[it('NG1',H+' score next',left?L.lh/left*(1-none):0),it('NG2',A+' score next',left?L.la/left*(1-none):0),it('NG0','No more goals',none)]})}
-  if(e.xb&&e.state==='pre')for(const x of g)for(const i of x.items){if(e.xb[i.m])i.book=e.xb[i.m];else if(e.xb)i.book=null}
-  if(e.xbLive&&e.state==='in')for(const x of g)for(const i of x.items)i.book=e.xbLive[i.m]||null;
+  for(const x of g)for(const i of x.items){const q=xbPrice(e,i.m);i.book=q?q.price:null;i.bq=q}
   return {g,L};
 }
 // Goals split by half: 45% of expected goals in the first half, 55% in the second.
@@ -718,29 +713,23 @@ function advMarkets(e){
   if(e.state==='in'){const m=minuteOf(e),rem=Math.max(1,94-m),lam=L.lh+L.la;g.unshift({t:'Goal soon (check manually)',items:[10,15].map(k=>it('G'+k,`Goal in the next ${k} min`,1-Math.exp(-lam*Math.min(k,rem)/rem),`Goal between ${m}' and ${Math.min(94,m+k)}'`))})}
   const cs=[];for(let i=0;i<=6;i++)for(let j=0;j<=6;j++)if(i>=h0&&j>=a0)cs.push(it('CS:'+i+'-'+j,i+'-'+j,P((x,y)=>x===i&&y===j),'Correct score '+i+'-'+j));
   g.push({t:'Correct score (full list)',items:cs.sort((x,y)=>y.p-x.p).filter(x=>x.p>.004)});
-  if(e.xb&&e.state==='pre')for(const x of g)for(const i of x.items)if(e.xb[i.m])i.book=e.xb[i.m];
+  for(const x of g)for(const i of x.items){const q=xbPrice(e,i.m);i.book=q?q.price:null;i.bq=q}
   return g;
 }
 function findMk(e,m){const r=allMarkets(e);return (r&&r.g.flatMap(x=>x.items).find(x=>x.m===m))||advMarkets(e).flatMap(x=>x.items).find(x=>x.m===m)}
 // ============ Markets ============
 function markets(e){
-  const o=e.odds;if(!o)return [];const out=[],H=e.home.short,A=e.away.short;
-  const add=(m,label,price,p,est)=>{if(price&&price>1.01&&p>0)out.push({eid:e.id,m,label,price:+(+price).toFixed(2),p,est:!!est,src:e.xb?'xb':est?'est':'dk'})};
-  if(e.xb&&e.state==='pre'){const x=e.xb,pair=(a,b)=>x[a]&&x[b]?[1/x[a]/(1/x[a]+1/x[b]),1/x[b]/(1/x[a]+1/x[b])]:null;
-    if(x['1']&&x.X&&x['2']){const s=1/x['1']+1/x.X+1/x['2'],ph=1/x['1']/s,pd=1/x.X/s,pa=1/x['2']/s;
-      add('1',H+' to win',x['1'],ph);add('X','Draw',x.X,pd);add('2',A+' to win',x['2'],pa);add('1X',H+' or draw',x['1X'],ph+pd);add('X2',A+' or draw',x.X2,pa+pd);add('12','Either team wins',x['12'],ph+pa)}
-    for(const l of [1.5,2.5,3.5]){const p=pair('O'+l,'U'+l);if(p){add('O'+l,'Over '+l+' goals',x['O'+l],p[0]);add('U'+l,'Under '+l+' goals',x['U'+l],p[1])}}
-    for(const l of [-2.5,-1.5,-.5,.5,1.5,2.5]){const p=pair('AH1:'+l,'AH2:'+(-l));if(p){add('AH1:'+l,mLabel(e,'AH1:'+l),x['AH1:'+l],p[0]);add('AH2:'+(-l),mLabel(e,'AH2:'+(-l)),x['AH2:'+(-l)],p[1])}}
-    let p=pair('BTTS-Y','BTTS-N');if(p){add('BTTS-Y','Both teams score',x['BTTS-Y'],p[0]);add('BTTS-N','Both teams to score: No',x['BTTS-N'],p[1])}
-    p=pair('DNB1','DNB2');if(p){add('DNB1',H+' draw no bet',x.DNB1,p[0]);add('DNB2',A+' draw no bet',x.DNB2,p[1])}
-    for(const t of ['H','A'])for(const l of [.5,1.5]){p=pair(t+'O:'+l,t+'U:'+l);if(p){add(t+'O:'+l,mLabel(e,t+'O:'+l),x[t+'O:'+l],p[0]);add(t+'U:'+l,mLabel(e,t+'U:'+l),x[t+'U:'+l],p[1])}}
-    return out;
-  }
-  if(o.h&&o.d&&o.a){const s=1/o.h+1/o.d+1/o.a,ph=1/o.h/s,pd=1/o.d/s,pa=1/o.a/s;
-    add('1',H+' to win',o.h,ph);add('X','Draw',o.d,pd);add('2',A+' to win',o.a,pa);
-    add('1X',H+' or draw',Math.max(1.02,1/((ph+pd)*1.05)),ph+pd,1);add('X2',A+' or draw',Math.max(1.02,1/((pa+pd)*1.05)),pa+pd,1);}
-  if(o.line!=null&&o.over&&o.under){const s=1/o.over+1/o.under;add('O'+o.line,'Over '+o.line+' goals',o.over,1/o.over/s);add('U'+o.line,'Under '+o.line+' goals',o.under,1/o.under/s)}
-  if(o.sp!=null&&o.spH&&o.spA){const s=1/o.spH+1/o.spA,sg=v=>(v>0?'+':'')+v;add('AH1:'+o.sp,H+' '+sg(o.sp),o.spH,1/o.spH/s);add('AH2:'+(-o.sp),A+' '+sg(-o.sp),o.spA,1/o.spA/s)}
+  // Only 1xBet's own prices (upcoming: e.xb, live: e.xbLive). No 1xBet price, no market: the screen says ODDS UNAVAILABLE.
+  const x=e.state==='pre'?e.xb:e.state==='in'?e.xbLive:null;if(!x)return [];const out=[],H=e.home.short,A=e.away.short;
+  const add=(m,label,price,p)=>{const q=xbPrice(e,m);if(q&&p>0)out.push({eid:e.id,m,label,price:+xbF(q.price),p,est:false,src:'xb',from:q.src,gid:q.gid,mk:q.mk,at:q.at})};
+  const pair=(a,b)=>x[a]&&x[b]?[1/x[a]/(1/x[a]+1/x[b]),1/x[b]/(1/x[a]+1/x[b])]:null;
+  if(x['1']&&x.X&&x['2']){const s=1/x['1']+1/x.X+1/x['2'],ph=1/x['1']/s,pd=1/x.X/s,pa=1/x['2']/s;
+    add('1',H+' to win',x['1'],ph);add('X','Draw',x.X,pd);add('2',A+' to win',x['2'],pa);add('1X',H+' or draw',x['1X'],ph+pd);add('X2',A+' or draw',x.X2,pa+pd);add('12','Either team wins',x['12'],ph+pa)}
+  for(const l of [1.5,2.5,3.5]){const p=pair('O'+l,'U'+l);if(p){add('O'+l,'Over '+l+' goals',x['O'+l],p[0]);add('U'+l,'Under '+l+' goals',x['U'+l],p[1])}}
+  for(const l of [-2.5,-1.5,-.5,.5,1.5,2.5]){const p=pair('AH1:'+l,'AH2:'+(-l));if(p){add('AH1:'+l,mLabel(e,'AH1:'+l),x['AH1:'+l],p[0]);add('AH2:'+(-l),mLabel(e,'AH2:'+(-l)),x['AH2:'+(-l)],p[1])}}
+  let p=pair('BTTS-Y','BTTS-N');if(p){add('BTTS-Y','Both teams score',x['BTTS-Y'],p[0]);add('BTTS-N','Both teams to score: No',x['BTTS-N'],p[1])}
+  p=pair('DNB1','DNB2');if(p){add('DNB1',H+' draw no bet',x.DNB1,p[0]);add('DNB2',A+' draw no bet',x.DNB2,p[1])}
+  for(const t of ['H','A'])for(const l of [.5,1.5]){p=pair(t+'O:'+l,t+'U:'+l);if(p){add(t+'O:'+l,mLabel(e,t+'O:'+l),x[t+'O:'+l],p[0]);add(t+'U:'+l,mLabel(e,t+'U:'+l),x[t+'U:'+l],p[1])}}
   return out;
 }
 const mLabel=(e,m)=>{const H=e.home.short,A=e.away.short;if(m==='1')return H+' to win';if(m==='2')return A+' to win';if(m==='X')return 'Draw';if(m==='1X')return H+' or draw';if(m==='X2')return A+' or draw';if(m[0]==='O')return 'Over '+m.slice(1)+' goals';if(m[0]==='U')return 'Under '+m.slice(1)+' goals';if(m.startsWith('AH')){const v=+m.split(':')[1];return (m[2]==='1'?H:A)+' '+(v>0?'+':'')+v}const X={'12':'Either team wins','DNB1':H+' draw no bet','DNB2':A+' draw no bet','BTTS-Y':'Both teams score','BTTS-N':'Both teams to score: No','WTN1':H+' win to nil','WTN2':A+' win to nil','ODD':'Odd goals','EVEN':'Even goals'};if(X[m])return X[m];if(/^[HA][OU]:/.test(m))return (m[0]==='H'?H:A)+(m[1]==='O'?' over ':' under ')+m.slice(3);if(m.startsWith('EX:'))return 'Exactly '+m.slice(3)+' goals';if(m.startsWith('CS:'))return 'Correct score '+m.slice(3);if(m.startsWith('NG'))return m==='NG0'?'No more goals':(m==='NG1'?H:A)+' to score next';const i=advMarkets(e).flatMap(x=>x.items).find(x=>x.m===m);return i?i.full:m};
@@ -795,7 +784,7 @@ const PLANS=[
  {name:'Steady four',n:4,desc:'Four strong picks at 1.25 to 1.65; together about 2.5 to 4.',ok:c=>c.price>=1.25&&c.price<=1.65},
  {name:'Goals four',n:4,desc:'Only goal lines, from the matches where the prices point most clearly to goals or to a tight game.',ok:c=>/^[OU]/.test(c.m)&&c.price>=1.3&&c.price<=1.95},
  {name:'Favourites five',n:5,desc:'Straight wins for the five clearest favourites that still pay 1.3 or more.',ok:c=>(c.m==='1'||c.m==='2')&&c.price>=1.3&&c.price<=1.85},
- {name:'Double-chance cover',n:5,desc:'Win or draw on five teams, so a draw doesn\'t kill the slip. Prices are estimates; check 1xBet.',ok:c=>(c.m==='1X'||c.m==='X2')&&c.price>=1.22&&c.price<=1.7},
+ {name:'Double-chance cover',n:5,desc:'Win or draw on five teams, so a draw doesn\'t kill the slip.',ok:c=>(c.m==='1X'||c.m==='X2')&&c.price>=1.22&&c.price<=1.7},
  {name:'Handicap trio',n:3,desc:'Handicap lines near evens: the favourite has to win well, or the underdog has to stay close.',ok:c=>c.m.startsWith('AH')&&c.price>=1.6&&c.price<=2.3},
  {name:'Mid-odds five',n:5,desc:'Five picks at 1.45 to 2.0, for a return of around 8 to 20 times your stake.',ok:c=>c.price>=1.45&&c.price<=2},
  {name:'Bold six',n:6,desc:'Six picks near evens. A big payout if it lands.',ok:c=>c.price>=1.6&&c.price<=2.5},
@@ -819,7 +808,7 @@ function researchSlips(day){
   const list=[...(RESEARCH[day]||[]),...(tips.days?.[day]?.singles||[]).map(x=>({name:'Single: '+(x.label||x.team),single:1,why:x.why,legs:[{...x,why:x.why}]}))];
   const out=[];
   for(const r of list){
-    const legs=(r.legs||[]).map(x=>{const e=[...events.values()].find(e=>e.day===day&&(e.home.name+e.away.name+e.home.short+e.away.short).toLowerCase().includes(String(x.team||'').toLowerCase()));if(!e)return null;const isH=(e.home.name+e.home.short).toLowerCase().includes(String(x.team).toLowerCase());if(x.m==='win')x={...x,m:isH?'1':'2'};if(x.m==='win-or-draw')x={...x,m:isH?'1X':'X2'};const c=markets(e).find(c=>c.m===x.m);return c?{...legOf(c),why:x.why}:{eid:e.id,slug:e.slug,m:x.m,label:mLabel(e,x.m),price:x.odds?+x.odds:null,p:null,why:x.why,home:e.home.short,away:e.away.short,league:e.league,ts:e.ts}}).filter(Boolean);
+    const legs=(r.legs||[]).map(x=>{const e=[...events.values()].find(e=>e.day===day&&(e.home.name+e.away.name+e.home.short+e.away.short).toLowerCase().includes(String(x.team||'').toLowerCase()));if(!e)return null;const isH=(e.home.name+e.home.short).toLowerCase().includes(String(x.team).toLowerCase());if(x.m==='win')x={...x,m:isH?'1':'2'};if(x.m==='win-or-draw')x={...x,m:isH?'1X':'X2'};const c=markets(e).find(c=>c.m===x.m);return c?{...legOf(c),why:x.why}:{eid:e.id,slug:e.slug,m:x.m,label:mLabel(e,x.m),price:null,src:'none',p:null,why:x.why,home:e.home.short,away:e.away.short,league:e.league,ts:e.ts}}).filter(Boolean);
     if(legs.length)out.push({name:r.name,research:1,single:r.single,legs,desc:r.why||r.note||''});
   }
   return out;
@@ -868,7 +857,7 @@ function slipWhy(sl){
   const fairOdds=1/ch,edge=odds/fairOdds;
   return `All ${sl.legs.length} legs must land: together about ${(ch*100).toFixed(ch<.05?1:0)}% for ${F(odds)}x your stake (fair ${F(fairOdds)}x${edge>1.02?', so the price is better than fair':''}). Weakest leg: ${weak.label} at ${Math.round(weak.p*100)}%. ${ch<.1?'The legs are picked from different matches so one result doesn\'t drag the others down; it pays big because of the number of legs, not because any single leg is wild.':'Every leg is a result the prices already favour.'}`;
 }
-function legOf(c){const e=events.get(c.eid);return {eid:c.eid,slug:e.slug,m:c.m,label:c.label,price:c.price,p:c.p,est:c.est,home:e.home.short,away:e.away.short,league:e.league,ts:e.ts,why:c.why||explain(e,c)}}
+function legOf(c){const e=events.get(c.eid);return {eid:c.eid,slug:e.slug,m:c.m,label:c.label,price:c.price,p:c.p,est:c.est,src:c.src,from:c.from,gid:c.gid,mk:c.mk,at:c.at,home:e.home.short,away:e.away.short,league:e.league,ts:e.ts,why:c.why||explain(e,c)}}
 function slipsFor(day){
   let s=ls.get('mc-slips-'+day,null);
   const hasPool=[...events.values()].some(e=>e.day===day&&e.odds&&e.state==='pre');
@@ -889,8 +878,8 @@ function renderDays(){
 }
 function oddsBtns(e){
   if(e.state!=='pre')return '';
-  const ml=e.xb?'2.5':String(e.odds?.line),ms=markets(e).filter(c=>!c.est&&['1','X','2','O'+ml,'U'+ml].includes(c.m));if(!ms.length)return '<span class="dim">No odds yet</span>';
-  return ms.map(c=>{const on=builder.some(b=>b.eid===c.eid&&b.m===c.m);return `<button data-pick="${esc(c.eid)}|${esc(c.m)}" aria-pressed="${on}" aria-label="${esc(c.label)} at ${c.price}">${esc(c.price.toFixed(2))}<small>${esc(c.m[0]==='O'?'O'+c.m.slice(1):c.m[0]==='U'?'U'+c.m.slice(1):c.m)}</small></button>`}).join('')+`<span class="srct ${e.xb?'xbt':''}">${e.xb?'1xBet':'DK'}</span>`;
+  const ms=markets(e).filter(c=>['1','X','2','O2.5','U2.5'].includes(c.m));if(!ms.length)return `<span class="na" title="${esc(xbTip(null))}">${NA}</span>`;
+  return ms.map(c=>{const on=builder.some(b=>b.eid===c.eid&&b.m===c.m);return `<button data-pick="${esc(c.eid)}|${esc(c.m)}" aria-pressed="${on}" aria-label="${esc(c.label)} at ${c.price}" title="${esc(xbTip({price:c.price,src:c.from,at:c.at,gid:c.gid,mk:c.mk}))}">${esc(xbF(c.price))}<small>${esc(c.m[0]==='O'?'O'+c.m.slice(1):c.m[0]==='U'?'U'+c.m.slice(1):c.m)}</small></button>`}).join('')+`<span class="srct xbt" title="${esc(xbTip({price:ms[0].price,src:ms[0].from,at:ms[0].at,gid:ms[0].gid,mk:ms[0].mk}))}">1xBet ${esc(xbWhen(ms[0].at).slice(0,5))}</span>`;
 }
 function renderMatches(){
   const all=[...events.values()].filter(e=>e.day===sel);
@@ -921,7 +910,7 @@ ${mkGroups(e,g)}
 ${advM.has(e.id)?`<p class="dim" style="margin-top:8px">Less common markets from the same goal model. Asian quarter and whole lines include half-wins and pushes in the fair price. Halves assume about 45% of goals come before half-time.</p>`+mkGroups(e,advMarkets(e)):''}</div>`;
 }
 function mkGroups(e,g){
-  return g.map(x=>{const items=x.items.filter(i=>i.p>.005&&i.p<.995);if(!items.length)return '';return `<h4>${esc(x.t)}</h4><div class="mk">${items.map(i=>{const on=builder.some(b=>b.eid===e.id&&b.m===i.m),fair=i.fair||1/i.p;return `<button data-mk="${esc(e.id)}|${esc(i.m)}" aria-pressed="${on}"><span>${esc(i.label)}</span><b>${F(fair)}</b><small>${i.fair?(i.push?'push possible':'')+'':((i.p*100).toFixed(i.p<.1?1:0)+'%')}${i.book?(e.xb||e.xbLive?' · 1xBet ':' · DraftKings ')+i.book.toFixed(2):''}</small></button>`}).join('')}</div>`}).join('');
+  return g.map(x=>{const items=x.items.filter(i=>i.p>.005&&i.p<.995);if(!items.length)return '';return `<h4>${esc(x.t)}</h4><div class="mk">${items.map(i=>{const on=builder.some(b=>b.eid===e.id&&b.m===i.m),fair=i.fair||1/i.p;return `<button data-mk="${esc(e.id)}|${esc(i.m)}" aria-pressed="${on}" title="${esc(xbTip(i.bq))}"><span>${esc(i.label)}</span>${i.book?`<b>${xbF(i.book)} <small>1xBet</small></b>`:`<b class="na">${NA}</b>`}<small>fair ${F(fair)} · ${i.fair?(i.push?'push possible':'model'):((i.p*100).toFixed(i.p<.1?1:0)+'%')}${i.bq?' · '+esc(xbWhen(i.bq.at).slice(0,5)):''}</small></button>`}).join('')}</div>`}).join('');
 }
 // ============ Match analysis (the i button) ============
 function stdOf(j,t){
@@ -1002,19 +991,19 @@ function slipCard(s,i,day){
 ${s.desc?`<p class="desc">${esc(s.desc)}</p>`:''}${slipWhy(s)?`<p class="desc dim">${esc(slipWhy(s))}</p>`:''}<p class="dim">${s.single?'Single':s.legs.length+' legs'} · odds ${F(price)}${chance!=null?' · market chance '+(chance*100).toFixed(chance<.05?1:0)+'%':''} · 10 EGP returns ${F(10*price)}</p></div>
 <div class="row" style="justify-content:flex-end"><button class="sm pri" data-place="${i}">Place on 1xBet</button><button class="sm" data-copyslip="${i}">Copy whole slip</button><button class="sm" data-useslip="${i}">Track it</button></div>
 <div class="strip">${st.map(x=>`<i class="${x}"></i>`).join('')}</div></div>
-${s.legs.map((l,j)=>{const e=events.get(l.eid),x=st[j],tn=e?e.home.name:(l.home||'');return `<div class="leg ${x}"><div><strong style="font-size:16px">${esc(l.label)}</strong>${PL.has(l.eid+'|'+l.m)?' <span class="flag">Already in your bets</span>':''}<div class="px" style="display:flex;flex-wrap:wrap;gap:6px;margin:5px 0 3px"><span class="chip"><b>@ ${l.price?l.price.toFixed(2):'check price'}</b>${srcTxt(l)?' · '+srcTxt(l):''}</span>${l.live?`<span class="chip">Live fair ${F(l.live)} · ${Math.round(l.liveP*100)}% now</span>`:''}${l.p&&e?.state==='pre'&&l.src!=='xb'?`<span class="chip v">On 1xBet take ${F(1/l.p*1.02)}+</span>`:''}<span class="chip">1xBet: <b>${esc(xbName(e,l.m,l.label))}</b></span></div><p class="dim">${esc(e?e.home.short+' v '+e.away.short:(l.home||'')+' v '+(l.away||''))} · ${esc(e?e.league:l.league||'')} · ${esc(e?(e.state==='pre'?hm.format(new Date(e.ts)):e.h+'-'+e.a+' '+e.clock):'')}</p></div><div class="s">${SL[x]||x}</div>${l.why?WHY(l.why):''}</div>`}).join('')}</section>`;
+${s.legs.map((l,j)=>{const e=events.get(l.eid),x=st[j],tn=e?e.home.name:(l.home||'');return `<div class="leg ${x}"><div><strong style="font-size:16px">${esc(l.label)}</strong>${PL.has(l.eid+'|'+l.m)?' <span class="flag">Already in your bets</span>':''}<div class="px" style="display:flex;flex-wrap:wrap;gap:6px;margin:5px 0 3px"><span class="chip" title="${esc(l.src==='xb'?xbTip({price:l.price,src:l.from,at:l.at,gid:l.gid,mk:l.mk}):xbTip(null))}"><b>${l.price?'@ '+(l.src==='xb'?xbF(l.price):l.price.toFixed(2)):NA}</b>${srcTxt(l)?' · '+srcTxt(l):''}</span>${l.live?`<span class="chip">Live fair ${F(l.live)} · ${Math.round(l.liveP*100)}% now</span>`:''}${l.p&&e?.state==='pre'&&l.src!=='xb'?`<span class="chip v">On 1xBet take ${F(1/l.p*1.02)}+</span>`:''}<span class="chip">1xBet: <b>${esc(xbName(e,l.m,l.label))}</b></span></div><p class="dim">${esc(e?e.home.short+' v '+e.away.short:(l.home||'')+' v '+(l.away||''))} · ${esc(e?e.league:l.league||'')} · ${esc(e?(e.state==='pre'?hm.format(new Date(e.ts)):e.h+'-'+e.a+' '+e.clock):'')}</p></div><div class="s">${SL[x]||x}</div>${l.why?WHY(l.why):''}</div>`}).join('')}</section>`;
 }
 const placedSet=()=>new Set(bets.flatMap(b=>b.legs.filter(l=>l.eid&&l.m).map(l=>l.eid+'|'+l.m)));
 let showPlaced=false;
 // Re-price every leg from the current odds, so a slip never shows the price from when it was built.
 function freshLeg(l){
   const e=l.eid&&events.get(l.eid);if(!e||!l.m)return l;
-  if(e.state==='pre'){const c=markets(e).find(c=>c.m===l.m);if(c)return {...l,price:c.price,p:c.p,est:c.est,src:c.src};return {...l,src:'research'}}
+  if(e.state==='pre'){const c=markets(e).find(c=>c.m===l.m);if(c)return {...l,price:c.price,p:c.p,est:false,src:'xb',from:c.from,gid:c.gid,mk:c.mk,at:c.at};return {...l,price:null,src:'none'}}
   if(e.state==='in'){const i=findMk(e,l.m);if(i)return {...l,live:+(i.fair||1/i.p).toFixed(2),liveP:i.p}}
   return l;
 }
 const freshSlip=sl=>({...sl,legs:sl.legs.map(freshLeg)});
-const srcTxt=l=>l.src==='xb'?'1xBet now':l.src==='dk'?'DraftKings (no 1xBet price yet)':l.src==='est'?'estimate from DraftKings':l.src==='research'?'Claude\'s research price (1xBet prices not loaded: see My bets)':'';
+const srcTxt=l=>l.src==='xb'?`1xBet ${xbWhen(l.at).slice(0,5)}`:'';
 function slipStarted(sl){return sl.legs.some(l=>{const e=l.eid&&events.get(l.eid);return e&&e.state!=='pre'})}
 function livePicks(){
   return [...events.values()].filter(e=>e.state==='in').map(e=>({e,picks:betIdeas(e)})).sort((x,y)=>(y.picks.length?1:0)-(x.picks.length?1:0)||(y.picks[0]?.p||0)-(x.picks[0]?.p||0));
@@ -1039,7 +1028,7 @@ const bk=x=>x.book?` · 1xBet now <b>${F(x.book)}</b>${x.book>=x.min?' <span cla
 function pickRowOld(e,x){return `<div class="pkrow"><div><b>${esc(x.bet)}</b>${x.min?` <span class="dim">· take at ${esc(x.min)} or better</span>`:''}${bk(x)}${e.state==='in'?chk(e,x):''}</div>${x.m&&findMk(e,x.m)?`<button class="sm" data-mk="${esc(e.id)}|${esc(x.m)}">${builder.some(b=>b.eid===e.id&&b.m===x.m)?'Added':'Add to slip'}</button>`:'<span></span>'}<p class="why dim">${esc(x.why)}</p></div>`}
 // one pick: name, price chips, buttons on the right, full reason underneath (nothing cut)
 function pick2(e,x,live){const has=x.m&&findMk(e,x.m),on=builder.some(b=>b.eid===e.id&&b.m===x.m);
-  return `<div class="pk2"><div><div class="nm">${esc(x.bet)}</div><div class="px">${x.min?`<span class="chip">Take at ${esc(x.min)}+</span>`:''}${x.book?`<span class="chip ${x.book>=x.min?'v':'w'}">1xBet now ${F(x.book)}${x.book>=x.min?' · value':' · below, wait'}</span>`:''}${x.tag?`<span class="chip">${esc(x.tag)}</span>`:''}</div></div><div class="acts">${live&&x.min?`<button class="sm" data-lpc="${esc(e.id)}|${esc(x.m||'')}|${x.min}|${esc(x.bet)}">Check price</button>`:''}${has?`<button class="sm${on?'':' pri'}" data-mk="${esc(e.id)}|${esc(x.m)}">${on?'Added':'Add to slip'}</button>`:''}</div>${x.why?WHY(x.why):''}</div>`}
+  return `<div class="pk2"><div><div class="nm">${esc(x.bet)}</div><div class="px">${x.min?`<span class="chip">Take at ${esc(x.min)}+</span>`:''}${x.book?`<span class="chip ${x.book>=x.min?'v':'w'}" title="${esc(xbTip(x.bq))}">1xBet now ${F(x.book)}${x.book>=x.min?' · value':' · below, wait'}</span>`:''}${x.tag?`<span class="chip">${esc(x.tag)}</span>`:''}</div></div><div class="acts">${live&&x.min?`<button class="sm" data-lpc="${esc(e.id)}|${esc(x.m||'')}|${x.min}|${esc(x.bet)}">Check price</button>`:''}${has?`<button class="sm${on?'':' pri'}" data-mk="${esc(e.id)}|${esc(x.m)}">${on?'Added':'Add to slip'}</button>`:''}</div>${x.why?WHY(x.why):''}</div>`}
 function pickRow(e,x){return pick2(e,x,e.state==='in')}
 // long reasons show one line; tap to read all (stays open across refreshes)
 const whyOpen=new Set();const WHY=t=>{const k=String(t).slice(0,60);return `<p class="why cl${whyOpen.has(k)?' open':''}" data-cl="${esc(k)}">${esc(t)}</p>`};
@@ -1090,8 +1079,8 @@ function renderSlips(){
     h+=`<h2 class="sub">Live slips</h2><p class="dim">Doubles and trebles built from the strongest live pick in different matches, then your pre-match slips that have kicked off.</p>`;
     // live combo from the best pick in each match
     const top=withP.map(({e,picks})=>({e,x:picks.find(p=>p.m&&p.p)})).filter(y=>y.x).slice(0,4);
-    if(top.length>=2){for(const n of [2,3].filter(n=>top.length>=n)){const legs=top.slice(0,n).map(({e,x})=>({eid:e.id,slug:e.slug,m:x.m,label:x.bet,price:x.min,p:x.p,home:e.home.short,away:e.away.short,league:e.league,ts:e.ts,why:x.why}));
-      h+=card({name:n===2?'Live double':'Live treble',desc:`The strongest live pick from ${n} different matches. Prices are the minimum worth taking; 1xBet's live price should be at or above them.`,legs})}}
+    if(top.length>=2){for(const n of [2,3].filter(n=>top.length>=n)){const legs=top.slice(0,n).map(({e,x})=>({eid:e.id,slug:e.slug,m:x.m,label:x.bet,price:x.bq?x.book:null,src:x.bq?'xb':'none',from:x.bq?.src,gid:x.bq?.gid,mk:x.bq?.mk,at:x.bq?.at,min:x.min,p:x.p,home:e.home.short,away:e.away.short,league:e.league,ts:e.ts,why:x.why}));
+      h+=card({name:n===2?'Live double':'Live treble',desc:`The strongest live pick from ${n} different matches. Prices are 1xBet's live prices (ODDS UNAVAILABLE where 1xBet has none); each pick says the minimum worth taking.`,legs})}}
     if(top.length<2&&!started.length)h+=`<p class="note">Live slips need strong picks in at least 2 live matches. ${top.length?'Only one live match has one right now.':'None right now.'}</p>`;
     if(started.length)h+=`<h2 class="sub">Started pre-match slips</h2><p class="dim">Slips from before kickoff whose matches have started, tracked live.</p>`+started.map(card).join('');
     }
@@ -1169,7 +1158,7 @@ document.addEventListener('click',e=>{
   const inf=t.closest('[data-info]');if(inf){const id=inf.dataset.info;infoM.has(id)?infoM.delete(id):infoM.add(id);renderMatches();return}
   const adv=t.closest('[data-adv]');if(adv){const id=adv.dataset.adv;advM.has(id)?advM.delete(id):advM.add(id);renderMatches();return}
   const op=t.closest('[data-open]');if(op&&!t.closest('button')){const id=op.dataset.open;openM.has(id)?openM.delete(id):openM.add(id);renderMatches();return}
-  const mk=t.closest('[data-mk]');if(mk){const [eid,m]=mk.dataset.mk.split('|');const ev=events.get(eid),i=ev&&findMk(ev,m);if(!i)return;const had=builder.findIndex(b=>b.eid===eid);const same=had>=0&&builder[had].m===m;if(had>=0)builder.splice(had,1);if(!same)builder.push({eid,slug:ev.slug,m,label:i.full&&i.full!==i.label?i.full:mLabel(ev,m),price:+(i.book||i.fair||1/i.p).toFixed(2),p:i.p,est:!i.book,home:ev.home.short,away:ev.away.short,league:ev.league,ts:ev.ts});ls.set('mc-builder',builder);render();return}
+  const mk=t.closest('[data-mk]');if(mk){const [eid,m]=mk.dataset.mk.split('|');const ev=events.get(eid),i=ev&&findMk(ev,m);if(!i)return;if(!i.book&&!builder.some(b=>b.eid===eid&&b.m===m)){toast(NA+': 1xBet has no price for this market right now');return}const had=builder.findIndex(b=>b.eid===eid);const same=had>=0&&builder[had].m===m;if(had>=0)builder.splice(had,1);if(!same)builder.push({eid,slug:ev.slug,m,label:i.full&&i.full!==i.label?i.full:mLabel(ev,m),price:+xbF(i.book),p:i.p,est:false,src:'xb',from:i.bq?.src,gid:i.bq?.gid,mk:i.bq?.mk,at:i.bq?.at,home:ev.home.short,away:ev.away.short,league:ev.league,ts:ev.ts});ls.set('mc-builder',builder);render();return}
   const p=t.closest('[data-pick]');if(p){const [eid,m]=p.dataset.pick.split('|');const ev=events.get(eid),c=markets(ev).find(c=>c.m===m);if(!c)return;
     const had=builder.findIndex(b=>b.eid===eid);const same=had>=0&&builder[had].m===m;if(had>=0)builder.splice(had,1);if(!same)builder.push(legOf(c));ls.set('mc-builder',builder);render();return}
   const pc=t.closest('[data-place]');if(pc){const sl=shown[+pc.dataset.place];if(sl)startPlace(sl.legs,sl.name);return}
@@ -1306,7 +1295,7 @@ function renderOA(){
   const el=$('oddsapi');if(!el)return;
   const n=[...events.values()].filter(e=>e.xb||e.xbLive).length;
   el.innerHTML=oaKey?`<div class="row" style="justify-content:space-between"><div><h3>1xBet odds</h3><p class="dim">${oaErr?esc(oaErr):`${n} matches showing 1xBet prices${oaLeft!=null?` · ${oaLeft} Odds API requests left this month`:''}. ${oaLeft!=null&&oaLeft<2000?'Saving requests: live every 5 minutes, upcoming every 30 to 180 minutes.':'Live matches refresh every minute, upcoming ones every 10 to 60 minutes.'}`}</p></div><button class="sm" id="oa-off">Remove key</button></div>`
-  :`<h3>Get 1xBet's own odds</h3><p class="dim" style="margin-top:4px">Paste a key from <a href="https://the-odds-api.com/" target="_blank" rel="noopener">The Odds API</a> (sign up, then copy the key from the email or your account page). The app then shows 1xBet's prices for your leagues, pre-match and live, instead of DraftKings.</p>
+  :`<h3>Get 1xBet's own odds</h3><p class="dim" style="margin-top:4px">Paste a key from <a href="https://the-odds-api.com/" target="_blank" rel="noopener">The Odds API</a> (sign up, then copy the key from the email or your account page). Optional backup for upcoming matches: 1xBet's prices as The Odds API reports them, labelled with that source. The extension (My bets) is the main source, live and upcoming.</p>
 <div class="row" style="margin-top:10px"><input id="oa-key" placeholder="Paste Odds API key" autocomplete="off" style="flex:1"><button class="pri" id="oa-go">Save key</button></div>`;
 }
 function renderSync(){
