@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T17:15:39Z",
+ "updated": "2026-12-20T18:36:12Z",
  "days": {
   "2026-12-20": {
    "notes": "Deep research rebuild, 13:40 Cairo. Fiorentina v Bologna had kicked off, so its live tips and the two slips with Bologna stay. Strongest edges: Rayo v winless Málaga, Hoffenheim v a Union side on five straight losses, Getafe's goal drought and Forest v Everton's one-scorer pattern. Dropped from this morning: Atlético (five attackers out), Schalke goals (sources conflict: no home goal all season v market overs) and Genoa unders (previews split). Kick-offs Cairo: Rayo 15:00; Brighton, Forest, Sunderland, Torino, Venezia 16:00; Freiburg 16:30; Celta 17:15; Arsenal and Union 18:30; Genoa 19:00; Alavés and Getafe 19:30; Schalke 20:30; Atalanta 21:45; Deportivo 22:00. Check lineups an hour before for Matanović (Freiburg), Cunha and De Ligt (United), and Krstović (Atalanta).",
@@ -419,13 +419,13 @@
      "match": "Schalke 04 v Borussia Mönchengladbach",
      "eid": "401884693",
      "team": "Schalke 04",
-     "text": "A relegation six-pointer: Schalke 16th with 9 goals all season, Gladbach bottom with 34 conceded. Bulinews and DailySports say Schalke still haven't scored at home, yet the market has over 2.5 at -170 and ToffeeWeb tips over 2.5 and Schalke. That conflict is too big, so skip; the earlier Schalke legs are dropped. Sources: 3 read in full + 15 previews scanned."
+     "text": "Relegation six-pointer (16th v 18th), 0-0 early. Schalke have the league's worst attack (9 goals) and have not scored at home all season, but only Muslic's back three has kept them close in games; Gladbach concede the most (34) yet Blessin's side also sit deep in a 3-4-2-1. Lineups as Kicker listed: Karius; Ayhan, Katic, Kurucay with Sylla alone up top, against Kleindienst for Gladbach. Bet under 2.5, and Schalke not to score as the bigger price. Sources: 7"
     },
     {
      "match": "Atalanta v Napoli",
      "eid": "401874777",
      "team": "Atalanta",
-     "text": "Atalanta are unbeaten in five under Sarri and Krstović has scored in three straight; Carnesecchi and Raspadori are out. Napoli are 10th, one win in five, without De Bruyne, Meret, Buongiorno, Beukema, Vergara and two banned, and blank in 3 of 4 away. Football Faithful backs Atalanta 2-1 at 2.50, Football Whispers 1-1 and Atalanta-or-draw. Bet Atalanta draw no bet. Sources: 3 read in full + 10 previews scanned."
+     "text": "Sarri's Atalanta (22 pts) are flying, WDWWW with 4.2 goals per game, and passed Napoli last round. Allegri's Napoli are tight (five games without conceding twice) but drained after losing the Coppa on penalties midweek, and missing De Bruyne, Meret, Beukema and Vergara, with Rrahmani and Anguissa doubtful. Atalanta lose Hien and Carnesecchi (Sportiello in goal), so they also leak. Lean Atalanta DNB and Atalanta 2+ goals; check the 20:45 lineups for Rrahmani. Sources: 8"
     },
     {
      "match": "Deportivo v Real Madrid",
@@ -465,42 +465,6 @@
     }
    ],
    "live": [
-    {
-     "match": "Brighton & Hove Albion v Ipswich Town",
-     "eid": "401878739",
-     "at": "15:15 Cairo · KO 16:00",
-     "bet": "Brighton win to nil",
-     "minOdds": 2.2,
-     "tag": "Pre-match",
-     "why": "Nine Brighton clean sheets, three conceded at home, and Ipswich at 18 goals in 15 with Palacios out. Football365 prices it 13/10 and Football Whispers predicts 2-0."
-    },
-    {
-     "match": "Nottingham Forest v Everton",
-     "eid": "401879198",
-     "at": "15:15 Cairo · KO 16:00",
-     "bet": "Under 2.5 goals",
-     "minOdds": 1.75,
-     "tag": "Pre-match",
-     "why": "Only one team has scored in each of the last six meetings, and Forest have one goal in that run. Forest are without Wood, Murillo, McAtee and Dominguez; Everton have Grealish on the bench (ToffeeWeb confirmed XI) and one away win all season. Squawka's model puts under 2.5 at 58% against 52% in the market; Sports Mole and Football365 both call 1-0."
-    },
-    {
-     "match": "Nottingham Forest v Everton",
-     "eid": "401879198",
-     "at": "15:15 Cairo · KO 16:00",
-     "bet": "Both teams to score – No",
-     "minOdds": 1.85,
-     "tag": "Pre-match",
-     "why": "Same evidence as the under: six straight H2H with a blank side, and Everton's attack loses Grealish's creativity from the start. Barry (13 in 19) is fit after an ankle knock, so a 0-1 is as live as a 1-0."
-    },
-    {
-     "match": "Sunderland v Crystal Palace",
-     "eid": "401878738",
-     "at": "15:15 Cairo · KO 16:00",
-     "bet": "Crystal Palace draw no bet",
-     "minOdds": 2.05,
-     "tag": "Pre-match",
-     "why": "Sunderland are missing Xhaka, Ballard, Browne, Isidor, Le Fée and Rigg and have 12 league goals; five of their seven wins were 1-0. Palace are unbeaten in four under Thomas Frank and already beat Sunderland 1-0 in the EFL Cup midweek. Racing Post's best bet is Palace DNB at 5/4; footballpredictions.com also backs Palace."
-    },
     {
      "match": "Sunderland v Crystal Palace",
      "eid": "401878738",
@@ -734,6 +698,42 @@
      "minOdds": 1.65,
      "tag": "Pre-match",
      "why": "Getafe have gone five league games without a goal (8 in 16), played in Amsterdam on Thursday, and Uche and Juanmi are out. Levante haven't won at Getafe since 2018. WhoScored predicts 1-0, and only Oddschecker leans to goals."
+    },
+    {
+     "match": "Schalke 04 v Borussia Mönchengladbach",
+     "eid": "401884693",
+     "at": "20:36 Cairo · ~6' 0-0",
+     "bet": "Under 2.5 goals",
+     "minOdds": 1.55,
+     "tag": "Live",
+     "why": "Schalke have scored 9 league goals all season and none in six home games (Kicker ticker: a seventh blank would be a club record), while their defence is sixth-best. Relegation six-pointer, both coaches in 3-4-2-1/back-five shapes, and Statz's own model only gives over 2.5 at 58% despite Gladbach's leaky defence."
+    },
+    {
+     "match": "Schalke 04 v Borussia Mönchengladbach",
+     "eid": "401884693",
+     "at": "20:36 Cairo · ~6' 0-0",
+     "bet": "Schalke to score: No",
+     "minOdds": 2.4,
+     "tag": "Live",
+     "why": "The bolder angle: 0 home goals in 6 this season, Sylla isolated up front, and Gladbach's back three of Diks, Itakura and Chiarodia is intact. Only take it at 2.40+ because Gladbach have conceded 34, the most in the league."
+    },
+    {
+     "match": "Atalanta v Napoli",
+     "eid": "401874777",
+     "at": "20:36 Cairo · KO 21:45",
+     "bet": "Atalanta Draw No Bet",
+     "minOdds": 1.8,
+     "tag": "Pre-match",
+     "why": "Sarri's Atalanta are WDWWW, 80% over 2.5 and scored in 7 of 8 home games; Napoli went out of the Coppa on penalties midweek after 120 minutes and are without De Bruyne, Meret and Beukema with Anguissa and Rrahmani doubtful. Football Faithful and WinDrawWin both lean Atalanta 2-1; market only has them ~40%."
+    },
+    {
+     "match": "Atalanta v Napoli",
+     "eid": "401874777",
+     "at": "20:36 Cairo · KO 21:45",
+     "bet": "Atalanta over 1.5 team goals",
+     "minOdds": 2.3,
+     "tag": "Pre-match",
+     "why": "Atalanta average over 1.8 goals a game and 4.2 total goals in their last five; Napoli's patched back line (Marin/Badiashile with Rrahmani doubtful) plus extra-time legs is the weak point. If Napoli's XI shows Rrahmani out, this gets stronger."
     }
    ]
   },
