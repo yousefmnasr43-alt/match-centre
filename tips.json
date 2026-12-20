@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T19:14:53Z",
+ "updated": "2026-12-20T20:14:36Z",
  "days": {
   "2026-12-20": {
    "notes": "Deep research rebuild, 13:40 Cairo. Fiorentina v Bologna had kicked off, so its live tips and the two slips with Bologna stay. Strongest edges: Rayo v winless Málaga, Hoffenheim v a Union side on five straight losses, Getafe's goal drought and Forest v Everton's one-scorer pattern. Dropped from this morning: Atlético (five attackers out), Schalke goals (sources conflict: no home goal all season v market overs) and Genoa unders (previews split). Kick-offs Cairo: Rayo 15:00; Brighton, Forest, Sunderland, Torino, Venezia 16:00; Freiburg 16:30; Celta 17:15; Arsenal and Union 18:30; Genoa 19:00; Alavés and Getafe 19:30; Schalke 20:30; Atalanta 21:45; Deportivo 22:00. Check lineups an hour before for Matanović (Freiburg), Cunha and De Ligt (United), and Krstović (Atalanta).",
@@ -422,18 +422,6 @@
      "text": "Schalke lead 1-0 around half-time: Hwang Hee-chan's 30th-minute shot into the top corner is their first home league goal of the season. Gladbach have a Neuhaus yellow (17') and little going forward beyond long shots; both teams line up in a 3-4-2-1 and the game is cagey and full of fouls. The earlier 'Schalke not to score' tip is gone. Now back Schalke DNB and under 2.5, since a bottom-three side protecting a lead at home rarely opens up. Sources: 8"
     },
     {
-     "match": "Atalanta v Napoli",
-     "eid": "401874777",
-     "team": "Atalanta",
-     "text": "The confirmed lineups change the picture. Napoli go 3-4-2-1 with Marín, Badiashile and Olivera at the back (Rrahmani, Buongiorno and Beukema all out), and Anguissa and Lobotka are on the bench. Atalanta start Krstović with Scamacca on the bench and Sportiello in goal for the injured Carnesecchi. Previews split: Sports Mole 2-0 Atalanta, Toffeeweb 2-1, Football Whispers 1-1, while Oddschecker's model leans Napoli. Both defences are patched, so BTTS plus Atalanta cards (2+ in 9 of 10 v Napoli) beat a side pick; the earlier Atalanta DNB still stands. Sources: 7"
-    },
-    {
-     "match": "Deportivo v Real Madrid",
-     "eid": "401882763",
-     "team": "Deportivo",
-     "text": "The confirmed Madrid XI is strong: Courtois; Valverde, Rüdiger, Konaté, Cucurella; Tchouaméni, Camavinga; Güler, Bellingham, Diomande; Mbappé, with Vinícius, Endrick and Brahim on the bench. Depor (11th) are missing the suspended José Giménez and the injured Bright Ede, and Yeremay and Eddahchouri were doubts. Madrid have scored 2+ in all 10 league meetings and it's their last game before the break. Back Madrid 2+ goals and Mbappé to score; Madrid -1.5 (DailySports pick) is the bolder step up. Sources: 7"
-    },
-    {
      "match": "Fiorentina v Bologna",
      "eid": "401874836",
      "team": "Fiorentina",
@@ -462,45 +450,21 @@
      "eid": "401879204",
      "team": "Arsenal",
      "text": "Arsenal lead 2-0 at about half-time through Tzolis (7', a one-two with Gabriel) and Hincapié (32'). They have 4 shots on target to 1, and Konsa shook off an early knock (VAVEL, Flashscore, Newswav). United grew into it after 15 minutes, with Raya saving from Bruno and Mount, but they are bottom, have no away win and have conceded in every league game, so they have to come out. That suits Arsenal's counter and the bench of Saliba, Eze and Gyökeres. Play one more goal and Arsenal to score again after the break. Sources: 6"
+    },
+    {
+     "match": "Atalanta v Napoli",
+     "eid": "401874777",
+     "team": "Atalanta",
+     "text": "Napoli lead 0-1 at about 30' through Rasmus Hojlund (15', set up by Politano, and he did not celebrate against his old club). Napoli are badly depleted (no Anguissa, Rrahmani, De Bruyne or Lucca), and Allegri switched to a 3-4-3 with Favasuli and Olivera wide. Atalanta (Sarri's 4-2-3-1, Krstovic up front) have had more of the ball and four attempts, but the Italian live blogs say the tempo is low and their shots are weak. The bets: Atalanta to score (min 1.60), backed by Under 3.5 goals (min 1.40). Avoid Napoli to win outright at short odds while the back three is makeshift. Sources: 12 (8 read in full: BergamoNews, Fanpage, TuttoMercatoWeb, Virgilio, MondoNapoli, Il Napolista, Sky Sport, ESPN)."
+    },
+    {
+     "match": "Deportivo v Real Madrid",
+     "eid": "401882763",
+     "team": "Deportivo",
+     "text": "0-0 at about 15'. Madrid are on top: Mbappé was denied by Leo Román in the 1st minute and had a goal disallowed for offside on 11'. Soriano's 3rd-minute shot was an easy save for Courtois. Madrid start Güler, Bellingham and Diomande behind Mbappé with Vinicius on the bench, while Deportivo are without suspended captain Giménez and Carrillo. Madrid are 11 points behind Barcelona and have won the last 10 meetings, so expect pressure to build: Real -1 AH (min 1.85) and Madrid to win the 2nd half (min 1.75). Sources: 11 (5 read in full: OkDiario live, VAVEL, Riazor.org, DailySports, ESPN)."
     }
    ],
    "live": [
-    {
-     "match": "SC Freiburg v VfB Stuttgart",
-     "eid": "401884697",
-     "at": "16:20 Cairo · KO 16:30",
-     "bet": "Both teams to score – Yes",
-     "minOdds": 1.55,
-     "tag": "Pre-match",
-     "why": "Six of the last seven meetings had three or more goals and Stuttgart's games average 3.4 goals; Stuttgart concede 2.2 per away game but El Khannouss, Führich and Demirović still create. SportyTrader's model has over 2.5 at 61%, Football Faithful BTTS at 1.48, footballpredictions calls 2-1."
-    },
-    {
-     "match": "Celta Vigo v Atlético Madrid",
-     "eid": "401882764",
-     "at": "16:20 Cairo · KO 17:15",
-     "bet": "Atlético Madrid draw no bet",
-     "minOdds": 1.5,
-     "tag": "Pre-match",
-     "why": "Celta have 2 wins in 16, are winless in three at home and lose Aspas, Núñez, Román and the banned Febas; Atlético have the second-best away record (21 pts from 9). Atlético are thin up front (no Álvarez, Sørloth, Lookman, Baena) and have 1 point from 3, so DNB covers the 1-1 that Khelnow and Sportsgambler fear; Hard Tackle calls 0-1, the most common score in this fixture."
-    },
-    {
-     "match": "SC Freiburg v VfB Stuttgart",
-     "eid": "401884697",
-     "at": "17:15 Cairo · HT 1-0",
-     "bet": "Over 1.5 total goals (one more goal)",
-     "minOdds": 1.5,
-     "tag": "Live",
-     "why": "Suzuki's 16' counter goal leaves Freiburg sitting deep while Stuttgart hold 59% of the ball (4 shots v 7 at 40'). Stuttgart concede 2.2 per away game and 25 of the last 32 meetings went over 2.5, so the game should open up as Stuttgart commit bodies."
-    },
-    {
-     "match": "SC Freiburg v VfB Stuttgart",
-     "eid": "401884697",
-     "at": "17:15 Cairo · HT 1-0",
-     "bet": "Stuttgart to score (rest of match)",
-     "minOdds": 1.8,
-     "tag": "Live",
-     "why": "Stuttgart are controlling possession and corners (3-1) and have Undav and Demirović to chase it; Freiburg are without their top scorer Matanović, so they lean on counters and invite pressure. Take it only at 1.80 or better."
-    },
     {
      "match": "Celta Vigo v Atlético Madrid",
      "eid": "401882764",
@@ -734,6 +698,42 @@
      "minOdds": 1.55,
      "tag": "Pre-match",
      "why": "23 goals in 23 games this season (Sports Mole), 3+ shots in each of his last 10 league games, and Depor are without suspended centre-back José Giménez. Last game before the winter break, so Mourinho has no reason to take him off early."
+    },
+    {
+     "match": "Atalanta v Napoli",
+     "eid": "401874777",
+     "at": "22:15 Cairo · 30' 0-1",
+     "bet": "Atalanta to score (rest of match)",
+     "minOdds": 1.6,
+     "tag": "Live",
+     "why": "Napoli are without Anguissa, Rrahmani, De Bruyne and Lucca, and Allegri has gone to a makeshift back three (Marin, Badiashile, Olivera). Atalanta have already had four efforts (Zalewski on target, Zappacosta, De Ketelaere) and Sarri's side have scored 25 in 15, including 4-4 v Inter. Il Napolista and BergamoNews both have Atalanta pushing wide with Napoli sitting deep after Hojlund's 15' goal."
+    },
+    {
+     "match": "Atalanta v Napoli",
+     "eid": "401874777",
+     "at": "22:15 Cairo · 30' 0-1",
+     "bet": "Under 3.5 total goals",
+     "minOdds": 1.4,
+     "tag": "Live",
+     "why": "Allegri is protecting the 1-0 lead in an orderly low block, and the live blogs say Atalanta are going wide without lifting the tempo. Their shots so far are long-range or weak. The likeliest scripts are 1-1, 1-2 or 0-1, and only a wild finish goes past 3."
+    },
+    {
+     "match": "Deportivo v Real Madrid",
+     "eid": "401882763",
+     "at": "22:15 Cairo · 15' 0-0",
+     "bet": "Real Madrid -1 Asian handicap",
+     "minOdds": 1.85,
+     "tag": "Live",
+     "why": "Madrid have controlled the opening: Mbappé was denied by Román in the 1st minute and had a goal ruled out for offside on 11'. Deportivo are missing suspended captain Giménez at the back and have won only 2 of their last 10 league games. Madrid have won the last 10 meetings and need the points, 11 behind Barcelona. Vinicius on the bench is a second-half weapon against tiring legs."
+    },
+    {
+     "match": "Deportivo v Real Madrid",
+     "eid": "401882763",
+     "at": "22:15 Cairo · 15' 0-0",
+     "bet": "Real Madrid to win the 2nd half",
+     "minOdds": 1.75,
+     "tag": "Live",
+     "why": "Starting with Vinicius on the bench points to a late push, and Madrid have scored 44 in 17 with 14 wins in their last 16. Deportivo's 4-4-2 with Aubameyang (fitness doubts before the game) tends to fade, and the Riazor crowd effect is a first-half factor. Previews (DailySports, RatingBet) lean on Madrid winning by 2+."
     }
    ]
   },
