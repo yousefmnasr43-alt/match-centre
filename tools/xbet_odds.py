@@ -6,7 +6,7 @@ Approved by Yousef on 20 Dec 2026. No login, no account access.
 import json, re, sys, time, urllib.request
 
 B = 'https://1xbet.com/service-api/LineFeed/'
-Q = '&lng=en&country=1&partner=1'
+Q = '&lng=en&country=1'
 UA = 'Mozilla/5.0 (compatible; match-centre-odds/1.0)'
 
 WANT = [r'^England\. Premier League$', r'^England\. FA Cup', r'^England\. (EFL|League) Cup', r'^Spain\. La Liga$', r'^Spain\. (Copa del Rey|Cup|Super ?Cup)',
@@ -60,13 +60,13 @@ def codes(ge, prefix=''):
 
 def game_odds(g):
     try:
-        d = get('GetGameZip?id=%d&isSubGames=true&GroupEvents=true&countevents=500&grMode=4&topGroups=' % g['I'])
+        d = get('GetGameZip?id=%d&isSubGames=true&GroupEvents=true&countevents=500&grMode=4&partner=1&topGroups=' % g['I'])
         m = codes(d.get('GE'))
         if g.get('S', 0) < time.time() + 30 * 3600:
             for sg in d.get('SG') or []:
                 if sg.get('PN') == '1st half':
                     try:
-                        m.update(codes((get('GetGameZip?id=%d&isSubGames=true&GroupEvents=true&countevents=200&grMode=4&topGroups=' % sg['I']) or {}).get('GE'), '1H:'))
+                        m.update(codes((get('GetGameZip?id=%d&isSubGames=true&GroupEvents=true&countevents=200&grMode=4&partner=1&topGroups=' % sg['I']) or {}).get('GE'), '1H:'))
                     except Exception:
                         pass
         return m
