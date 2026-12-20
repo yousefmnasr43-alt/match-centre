@@ -1,233 +1,11 @@
 {
- "updated": "2026-12-20T11:04:45Z",
+ "updated": "2026-12-20T11:36:36Z",
  "days": {
   "2026-12-20": {
-   "notes": "Sunday 20 Dec. Strongest edges: Málaga are in freefall (Rayo), Getafe can't score (unders), Union's 5-game losing run (Hoffenheim), and Bundesliga relegation goals at Schalke. Check lineups an hour before for Dunk (Brighton), Zubimendi (Arsenal) and Mbappé (Madrid). Morning update: Zubimendi expected back for Arsenal (Saka out), Napoli lose 4 defenders/keeper so Atalanta added; skip Torino v Cagliari and Venezia v Monza (coin flips, no edge).",
+   "notes": "Deep research rebuild, 13:40 Cairo. Fiorentina v Bologna had kicked off, so its live tips and the two slips with Bologna stay. Strongest edges: Rayo v winless Málaga, Hoffenheim v a Union side on five straight losses, Getafe's goal drought and Forest v Everton's one-scorer pattern. Dropped from this morning: Atlético (five attackers out), Schalke goals (sources conflict: no home goal all season v market overs) and Genoa unders (previews split). Kick-offs Cairo: Rayo 15:00; Brighton, Forest, Sunderland, Torino, Venezia 16:00; Freiburg 16:30; Celta 17:15; Arsenal and Union 18:30; Genoa 19:00; Alavés and Getafe 19:30; Schalke 20:30; Atalanta 21:45; Deportivo 22:00. Check lineups an hour before for Matanović (Freiburg), Cunha and De Ligt (United), and Krstović (Atalanta).",
    "slips": [
     {
-     "name": "Favourites treble",
-     "why": "Three top-three sides against bottom-half teams with leaky defences. About 45% to land; low odds but the cleanest slip of the day.",
-     "legs": [
-      {
-       "team": "Brighton",
-       "m": "win",
-       "odds": 1.3,
-       "why": "Brighton are 3rd with 9 clean sheets in 15 and only 11 conceded; Ipswich are 18th, lost 4 of 5 and were beaten 3-0 at home by Newcastle last time. Mitoma and Ferguson are out, Dunk 50/50, but Brighton's floor is high. Chance about 77%. Take 1.25 or better."
-      },
-      {
-       "team": "Real Madrid",
-       "m": "win",
-       "odds": 1.22,
-       "why": "Madrid are 2nd with 44 scored and 14 conceded in 17; Deportivo are 11th, 1 win in 5 and have conceded 24. Model xG 2.2 vs 0.9. Chance about 80%. Take 1.18 or better."
-      },
-      {
-       "team": "Arsenal",
-       "m": "win",
-       "odds": 1.37,
-       "why": "Arsenal top on 34 pts, scored 25 conceded 12; United are 19th with 32 conceded (over 2 a game) and 2 wins all season. Saka out, Zubimendi doubtful, and Arsenal drew 4 straight before a 4-1 over Bournemouth, so a win, not a rout, is the base case. Chance about 72%. Take 1.30 or better."
-      }
-     ]
-    },
-    {
-     "name": "Bundesliga goals treble",
-     "why": "Three Bundesliga games where at least one defence is shipping 2.4+ a game lately. About 26% on paper but the legs are correlated with league scoring trends (Bundesliga is the highest-scoring top league).",
-     "legs": [
-      {
-       "team": "Freiburg",
-       "m": "O2.5",
-       "odds": 1.5,
-       "why": "Freiburg (3rd, 28 scored in 13) vs Stuttgart (21 scored, 23 conceded). Stuttgart's games average over 3 goals and they're 2-1-4 away; bookies price BTTS at 4/9. Chance about 67%. Take 1.45 or better."
-      },
-      {
-       "team": "Schalke",
-       "m": "O2.5",
-       "odds": 1.59,
-       "why": "Both sides concede 2.4 a game over their last 5; model total 2.7, BTTS 57%. Relegation scrap with two bad defences. Chance about 60%. Take 1.52 or better."
-      },
-      {
-       "team": "Union Berlin",
-       "m": "O2.5",
-       "odds": 1.55,
-       "why": "Union concede 2.6 a game in their losing run; model total 2.7, over 2.5 at 58%. Take 1.50 or better."
-      }
-     ]
-    },
-    {
-     "name": "Unders treble",
-     "why": "Getafe can't score, Udinese can't score, Napoli have gone defensive. Grinding games in Spain and Italy. About 27%.",
-     "legs": [
-      {
-       "team": "Getafe",
-       "m": "U2.5",
-       "odds": 1.63,
-       "why": "Getafe have scored 8 goals in 16 games (0.5 a game, lowest in Europe's top 5) and Levante's model xG is only 1.4. Classic 1-0 / 0-0 / 1-1 fixture. Chance about 64%. Take 1.55 or better."
-      },
-      {
-       "team": "Genoa",
-       "m": "U2.5",
-       "odds": 1.59,
-       "why": "Udinese are 2-3-10 and blunt; Genoa games are low-event and the market opens under at -170. Chance about 61%. Take 1.52 or better."
-      },
-      {
-       "team": "Atalanta",
-       "m": "U3.5",
-       "odds": 1.69,
-       "why": "Napoli's last 5: scored 0.6 and conceded 0.6 a game. Model xG total 2.56 and 1-1 the likeliest score. Four goals needs Napoli to open up, which they haven't. Chance about 66%. Take 1.55 or better."
-      }
-     ]
-    },
-    {
-     "name": "Mid-odds treble",
-     "why": "The three best value sides: Rayo vs a collapsing Málaga, Hoffenheim vs Union's 5 losses, and Arsenal scoring 2+ against the league's worst-but-one defence. About 23%.",
-     "legs": [
-      {
-       "team": "Rayo",
-       "m": "win",
-       "odds": 1.59,
-       "why": "Málaga are bottom with 0 wins, 13 scored and 40 conceded, lost 5 in a row including 0-6 at home to Barcelona, and miss seven players (Lorenzo, Dotor, Rafita, Lobete, Murillo, Salinas, Puga). Rayo miss Palazón and Pedro Díaz but are 4-1-3 at home. Chance about 63%. Take 1.50 or better."
-      },
-      {
-       "team": "Hoffenheim",
-       "m": "win",
-       "odds": 1.77,
-       "why": "Union have lost 5 straight (1-4-8, worst form in the league), scoring 0.8 and conceding 2.6 a game in that run. Hoffenheim are 5-1-7 but scored in every recent game. Chance about 55%. Take 1.70 or better."
-      },
-      {
-       "team": "Arsenal",
-       "m": "HO:1.5",
-       "odds": 1.55,
-       "why": "Arsenal to score 2+: United have conceded 32 in 15, the worst defence in the top half of the betting. Havertz leads the line with Ødegaard back behind him. Chance about 66%. Take 1.45 or better."
-      }
-     ]
-    },
-    {
-     "name": "Handicap double",
-     "why": "Two big favourites to win by 2+. Madrid's line has steamed in; Brighton face a side with no clean sheets. About 35%.",
-     "legs": [
-      {
-       "team": "Brighton",
-       "m": "AH1:-1.5",
-       "odds": 1.8,
-       "why": "Two-goal margin: Brighton have 259 shots to Ipswich's 166 and Ipswich have zero clean sheets and 31 conceded. A 2-0 is the most quoted score. Chance about 57%. Take 1.70 or better."
-      },
-      {
-       "team": "Real Madrid",
-       "m": "AH2:-1.5",
-       "odds": 1.54,
-       "why": "Madrid average 2.6 goals a game and Deportivo leak 1.5. The line has moved from -285 to -475 on Madrid since opening, money is on them. Chance about 62%. Take 1.45 or better."
-      }
-     ]
-    },
-    {
-     "name": "Bold slip (~23)",
-     "why": "Six backed legs: three favourites by 2+, plus Rayo, Hoffenheim and Atlético DNB. Each leg is 50-70% on its own; the slip is a calculated swing.",
-     "legs": [
-      {
-       "team": "Arsenal",
-       "m": "AH1:-1.5",
-       "odds": 1.91,
-       "why": "United concede 2.1 a game and have lost 3 of 5; Arsenal put 4 past Bournemouth last time. If Arsenal score first this opens up. Chance about 50%. Take 1.85 or better."
-      },
-      {
-       "team": "Real Madrid",
-       "m": "AH2:-1.5",
-       "odds": 1.54,
-       "why": "Madrid average 2.6 goals a game and Deportivo leak 1.5. The line has moved from -285 to -475 on Madrid since opening, money is on them. Chance about 62%. Take 1.45 or better."
-      },
-      {
-       "team": "Brighton",
-       "m": "AH1:-1.5",
-       "odds": 1.8,
-       "why": "Two-goal margin: Brighton have 259 shots to Ipswich's 166 and Ipswich have zero clean sheets and 31 conceded. A 2-0 is the most quoted score. Chance about 57%. Take 1.70 or better."
-      },
-      {
-       "team": "Hoffenheim",
-       "m": "win",
-       "odds": 1.77,
-       "why": "Union have lost 5 straight (1-4-8, worst form in the league), scoring 0.8 and conceding 2.6 a game in that run. Hoffenheim are 5-1-7 but scored in every recent game. Chance about 55%. Take 1.70 or better."
-      },
-      {
-       "team": "Rayo",
-       "m": "win",
-       "odds": 1.59,
-       "why": "Málaga are bottom with 0 wins, 13 scored and 40 conceded, lost 5 in a row including 0-6 at home to Barcelona, and miss seven players (Lorenzo, Dotor, Rafita, Lobete, Murillo, Salinas, Puga). Rayo miss Palazón and Pedro Díaz but are 4-1-3 at home. Chance about 63%. Take 1.50 or better."
-      },
-      {
-       "team": "Atlético",
-       "m": "DNB2",
-       "odds": 1.55,
-       "why": "Atlético (3rd, 37 scored) vs Celta (16th, 14 scored, 2 pts from last 5). Atleti are 3 without a league win, which is why the price is fair; draw no bet covers the stalemate risk. Chance of a win given no draw about 70%. Take 1.45 or better."
-      }
-     ]
-    },
-    {
-     "name": "Long shot (~74)",
-     "why": "Bigger prices on the same reads: Freiburg-Stuttgart 4+ goals, Schalke-Gladbach both score, Atlético outright, Hoffenheim, Arsenal -1.5, Rayo, Alavés. Small stake only.",
-     "legs": [
-      {
-       "team": "Freiburg",
-       "m": "O3.5",
-       "odds": 2.3,
-       "why": "Bigger version of the goals angle: both sides create (Freiburg 67 shots on target, Stuttgart 74). Chance about 43%. Take 2.20 or better."
-      },
-      {
-       "team": "Schalke",
-       "m": "BTTS-Y",
-       "odds": 1.65,
-       "why": "Schalke scored in 4 of 5, Gladbach score 1.4 a game recently and both concede 2.4. Chance about 58%. Take 1.55 or better."
-      },
-      {
-       "team": "Atlético",
-       "m": "win",
-       "odds": 2.05,
-       "why": "Same read as the DNB leg, straight win for the bigger price. Model has Atleti 52% to win. Take 1.95 or better."
-      },
-      {
-       "team": "Hoffenheim",
-       "m": "win",
-       "odds": 1.77,
-       "why": "Union have lost 5 straight (1-4-8, worst form in the league), scoring 0.8 and conceding 2.6 a game in that run. Hoffenheim are 5-1-7 but scored in every recent game. Chance about 55%. Take 1.70 or better."
-      },
-      {
-       "team": "Arsenal",
-       "m": "AH1:-1.5",
-       "odds": 1.91,
-       "why": "United concede 2.1 a game and have lost 3 of 5; Arsenal put 4 past Bournemouth last time. If Arsenal score first this opens up. Chance about 50%. Take 1.85 or better."
-      },
-      {
-       "team": "Rayo",
-       "m": "win",
-       "odds": 1.59,
-       "why": "Málaga are bottom with 0 wins, 13 scored and 40 conceded, lost 5 in a row including 0-6 at home to Barcelona, and miss seven players (Lorenzo, Dotor, Rafita, Lobete, Murillo, Salinas, Puga). Rayo miss Palazón and Pedro Díaz but are 4-1-3 at home. Chance about 63%. Take 1.50 or better."
-      },
-      {
-       "team": "Alav",
-       "m": "win",
-       "odds": 1.77,
-       "why": "Alavés 5-6-5 at home to Elche, who have 2 wins in 16 and are 2-6-8. Chance about 52%. Take 1.70 or better."
-      }
-     ]
-    },
-    {
-     "name": "Morning double (~2.9)",
-     "why": "Two new edges from this morning's team news: a gutted Napoli defence at Bergamo and a Forest side without its striker and best centre-back. Both are lean, low-variance angles.",
-     "legs": [
-      {
-       "team": "Atalanta",
-       "m": "DNB1",
-       "odds": 1.72,
-       "why": "Atalanta unbeaten in 9 (3-0 Genoa, 4-0 Mjallby). Napoli are without Beukema, Buongiorno, Meret and Vergara, with De Bruyne, Anguissa and Neres doubtful, and have 2 pts from their last 3 league games. Market moved Atalanta +170 to +140 overnight. ~62%, take 1.60+."
-      },
-      {
-       "team": "Nottingham Forest",
-       "m": "U2.5",
-       "odds": 1.7,
-       "why": "Forest lose Chris Wood (injured) and Murillo (banned), last three league games all draws, 15 goals in 15. Forest have scored once in the last six meetings with Everton, who have won 1 of 8 away. Both previews call 1-0. ~60%, take 1.60+."
-      }
-     ]
-    },
-    {
-     "name": "Serie A Sunday treble (~4.2)",
+     "name": "Serie A Sunday treble (~4.2) (placed earlier, Fiorentina v Bologna already started)",
      "why": "Italy only: Bologna to avoid defeat at a struggling Fiorentina, Atalanta draw-no-bet against a depleted Napoli, and the Genoa unders that the market keeps backing.",
      "legs": [
       {
@@ -251,25 +29,7 @@
      ]
     },
     {
-     "name": "Napoli shut-out angle (~2.5)",
-     "why": "Same story told two ways: Atalanta protected by DNB and Napoli held under 2 goals. Both win together if Atalanta control it.",
-     "legs": [
-      {
-       "team": "Atalanta",
-       "m": "DNB1",
-       "odds": 1.72,
-       "why": "Atalanta unbeaten in 9 (3-0 Genoa, 4-0 Mjallby). Napoli are without Beukema, Buongiorno, Meret and Vergara, with De Bruyne, Anguissa and Neres doubtful, and have 2 pts from their last 3 league games. Market moved Atalanta +170 to +140 overnight. ~62%, take 1.60+."
-      },
-      {
-       "team": "Napoli",
-       "m": "AU:1.5",
-       "odds": 1.45,
-       "why": "Napoli failed to score in 3 of their last 4 away league games and are missing De Bruyne/Neres/Anguissa doubts; Atalanta's back line is solid at home. ~70%, take 1.35+."
-      }
-     ]
-    },
-    {
-     "name": "Bold update (~17.5)",
+     "name": "Bold update (~17.5) (placed earlier, Fiorentina v Bologna already started)",
      "why": "This morning's best six legs in one ticket: new Atalanta, Forest unders and Bologna legs on top of last night's Rayo, Hoffenheim and Arsenal.",
      "legs": [
       {
@@ -309,6 +69,216 @@
        "why": "Fiorentina are a point above the drop with one home league win all season and ship about 2 a game at home. Bologna are depleted (Ferguson, Orsolini, Holm, Vitik out) but still 10 points better and lost only once in 8 before Como. ~66%, take 1.45+. Kicks off 13:30 Cairo."
       }
      ]
+    },
+    {
+     "name": "Favourites treble (~2.4)",
+     "why": "Three favourites whose opponents are in crisis: Ipswich winless in 9, United without an away win, Union on five straight losses. Hoffenheim is draw-no-bet so a draw only shortens the slip. About 40% to land.",
+     "legs": [
+      {
+       "team": "Brighton",
+       "m": "win",
+       "odds": 1.3,
+       "why": "Brighton have kept the league's most clean sheets (9) and conceded 3 in 7 home games; Ipswich are winless in 9, have no clean sheet all season, conceded 19 on the road and have illness in the camp with Palacios and Furlong out. Dunk is out and Brighton drew 0-0 twice recently, so this is a win, not a guaranteed rout. Squawka, Football Whispers and Football365 all go Brighton. Chance about 75%. Take 1.25 or better."
+      },
+      {
+       "team": "Arsenal",
+       "m": "win",
+       "odds": 1.37,
+       "why": "Arsenal are top, six clear, unbeaten in 10 and won 9 of their last 10 home league games. United are 19th, the only side without an away win, have conceded in all 15 games, and miss Sesko, Ugarte, Yoro and Martínez with Cunha and De Ligt doubts. Opta's supercomputer gives Arsenal 70.6%. Saka is out but Zubimendi is back. Chance about 71%. Take 1.32 or better."
+      },
+      {
+       "team": "Hoffenheim",
+       "m": "DNB2",
+       "odds": 1.36,
+       "why": "Union have lost five straight, are winless in nine, have the second-worst attack (11 in 13) and an injury list of defenders (Juranovic, Markgraf, N'Soki, Skov, Köhn banned). Hoffenheim just beat Bayern 3-1 with eight big chances and won both meetings last season. Hoffenheim are missing Kabak, Burger and Hajdari, which is the only worry. Sports Mole 0-2, Football Faithful 1-2. Chance about 56%. Take 1.65 or better."
+      }
+     ]
+    },
+    {
+     "name": "Unders treble (~5.1)",
+     "why": "Three matches where the sources and the market all expect a tight game: Getafe can't score, Forest v Everton has had one scorer in six straight meetings, and Sunderland v Palace is two injury-hit bottom sides. About 19% to land at 5.1x.",
+     "legs": [
+      {
+       "team": "Getafe",
+       "m": "U2.5",
+       "odds": 1.62,
+       "why": "Getafe have failed to score in their last five league games and have 8 goals in 16; Levante have drawn 7 of 16. Getafe played in Amsterdam on Thursday. Sports Mole (1-0) and Football Faithful (under 2.5 at 1.70) agree with the market. Chance about 60%. Take 1.55 or better."
+      },
+      {
+       "team": "Nottingham Forest",
+       "m": "U2.5",
+       "odds": 1.75,
+       "why": "Only one team has scored in each of the last six meetings, and Forest have scored once in that run. Forest are without Wood and Murillo, Everton have six away goals all season. Sports Mole predicts 1-0, Squawka-style previews and the market lean under. Chance about 56%. Take 1.70 or better."
+      },
+      {
+       "team": "Sunderland",
+       "m": "U2.5",
+       "odds": 1.8,
+       "why": "Two bottom-three sides with long injury lists (Sunderland miss Ballard, Le Fée, Mundle; Xhaka and Sadiki doubtful; Palace miss Sarr, Mitchell and Riad). Squawka has under 2.5 at -125 and Sports Mole predicts 1-1; Palace have won once away. Chance about 55%. Take 1.70 or better."
+      }
+     ]
+    },
+    {
+     "name": "Goals double (~2.1)",
+     "why": "Freiburg v Stuttgart (80% of recent meetings over 2.5, Stuttgart's defence missing bodies) plus Deportivo v Madrid (Depor always score, Madrid score at will). About 47%.",
+     "legs": [
+      {
+       "team": "Freiburg",
+       "m": "O2.5",
+       "odds": 1.57,
+       "why": "Freiburg score 2.4 a game lately and Stuttgart concede 2.0; 4 of the last 5 meetings went over 2.5 (3.2 goals average). Squawka has over 2.5 at 1/2, ToffeeWeb backs BTTS at 1.52. Chance about 63%. Take 1.50 or better."
+      },
+      {
+       "team": "Deportivo",
+       "m": "O2.5",
+       "odds": 1.33,
+       "why": "Seven of the last ten meetings had 3+ goals and Deportivo have scored in six straight; Madrid scored 31 in their last 10. Chance about 74%. Take 1.28 or better."
+      }
+     ]
+    },
+    {
+     "name": "Handicap double (~2.9)",
+     "why": "Two big favourites against weak, depleted sides, asked to win by two. Arsenal v a United side that concedes every week, Madrid v a Depor team they've covered -1.5 against in 8 of 10. About 32%.",
+     "legs": [
+      {
+       "team": "Arsenal",
+       "m": "AH1:-1.5",
+       "odds": 1.91,
+       "why": "Sportsgambler's main pick (55-60% on their numbers). United's last eight away games have no win and they have made six errors leading to goals. The danger is Arsenal's habit of conceding (7 straight games). Chance about 52%. Take 1.80 or better."
+      },
+      {
+       "team": "Real Madrid",
+       "m": "AH2:-1.5",
+       "odds": 1.54,
+       "why": "Madrid have won 13 of the last 14 against Deportivo and covered -1.5 in 8 of the last 10 (MightyTips). Mbappé, Bellingham and Güler were rested midweek and return (SI); Huijsen, Rodrygo and Asencio are out. Madrid's league xG is 2.46 a game against Depor's 1.05. Aubameyang (7 goals in 8 v Madrid) is why it isn't higher. Chance about 62%. Take 1.48 or better."
+      }
+     ]
+    },
+    {
+     "name": "Mid-odds treble (~5.4)",
+     "why": "Three home or away sides the previews unanimously back, priced near evens or better: Rayo v winless Málaga, Hoffenheim v a Union side on five losses, Freiburg v a Stuttgart team missing seven. About 18% at 5.4x.",
+     "legs": [
+      {
+       "team": "Rayo",
+       "m": "win",
+       "odds": 1.59,
+       "why": "Málaga are bottom with 0 wins in 16, lost 6-1 at Sevilla and 6-0 to Barcelona in their last two, and have a new coach (Paco López) on his first game. They miss Dotor, Lobete, Rafita, Ochoa, Lorenzo and Murillo, and Puga is banned. Rayo lose Palazón (6-game ban) and Pedro Díaz, but are 4-1-3 at home and Camello has 7. Sports Mole (1-0), Squawka (2-0, win to nil) and the market (-170) all agree. Chance about 63%. Take 1.50 or better."
+      },
+      {
+       "team": "Hoffenheim",
+       "m": "win",
+       "odds": 1.74,
+       "why": "Union have lost five straight, are winless in nine, have the second-worst attack (11 in 13) and an injury list of defenders (Juranovic, Markgraf, N'Soki, Skov, Köhn banned). Hoffenheim just beat Bayern 3-1 with eight big chances and won both meetings last season. Hoffenheim are missing Kabak, Burger and Hajdari, which is the only worry. Sports Mole 0-2, Football Faithful 1-2. Chance about 56%. Take 1.65 or better."
+      },
+      {
+       "team": "Freiburg",
+       "m": "win",
+       "odds": 1.95,
+       "why": "Freiburg are 3rd, unbeaten in five (4 wins), 4-2-1 at home with 28 scored. Stuttgart are 10th, concede 2 a game lately, are 2-1-4 away and miss Chabot, Hendriks and several suspended players (ToffeeWeb). Matanović (8 goals) is 50/50. Squawka and ToffeeWeb both pick Freiburg 2-1. Chance about 50%. Take 1.85 or better."
+      }
+     ]
+    },
+    {
+     "name": "Late Sunday double (~2.6)",
+     "why": "The two evening games: Atalanta's form against a Napoli side missing five starters (stake back on a draw), and Madrid by two at Riazor. About 37%.",
+     "legs": [
+      {
+       "team": "Atalanta",
+       "m": "DNB1",
+       "odds": 1.72,
+       "why": "Atalanta are unbeaten in five (4 wins) under Sarri and Krstović has 10 goals including in each of his last three. Napoli miss De Bruyne, Meret, Buongiorno, Beukema and Vergara with Favasuli and Marianucci banned, and have failed to score in three of their last four away games. Football Faithful backs the win, Football Whispers backs Atalanta or draw. DNB gives the stake back on a 1-1. Chance about 60% (win or push). Take 1.65 or better."
+      },
+      {
+       "team": "Real Madrid",
+       "m": "AH2:-1.5",
+       "odds": 1.54,
+       "why": "Madrid have won 13 of the last 14 against Deportivo and covered -1.5 in 8 of the last 10 (MightyTips). Mbappé, Bellingham and Güler were rested midweek and return (SI); Huijsen, Rodrygo and Asencio are out. Madrid's league xG is 2.46 a game against Depor's 1.05. Aubameyang (7 goals in 8 v Madrid) is why it isn't higher. Chance about 62%. Take 1.48 or better."
+      }
+     ]
+    },
+    {
+     "name": "Bold slip (~24)",
+     "why": "Six results the previews back, spread across four leagues so one upset doesn't drag the rest. What has to happen: Rayo beat a Málaga side that has lost 6-1 and 6-0, Brighton and Arsenal win at home, Hoffenheim win in Berlin, and the two near-evens legs (Torino and Atalanta) come in. Torino and Atalanta are the swing legs; both face opponents who can't score away (Cagliari once in four, Napoli blank in 3 of 4 away). About 5% for 24x.",
+     "legs": [
+      {
+       "team": "Rayo",
+       "m": "win",
+       "odds": 1.59,
+       "why": "Málaga are bottom with 0 wins in 16, lost 6-1 at Sevilla and 6-0 to Barcelona in their last two, and have a new coach (Paco López) on his first game. They miss Dotor, Lobete, Rafita, Ochoa, Lorenzo and Murillo, and Puga is banned. Rayo lose Palazón (6-game ban) and Pedro Díaz, but are 4-1-3 at home and Camello has 7. Sports Mole (1-0), Squawka (2-0, win to nil) and the market (-170) all agree. Chance about 63%. Take 1.50 or better."
+      },
+      {
+       "team": "Brighton",
+       "m": "win",
+       "odds": 1.3,
+       "why": "Brighton have kept the league's most clean sheets (9) and conceded 3 in 7 home games; Ipswich are winless in 9, have no clean sheet all season, conceded 19 on the road and have illness in the camp with Palacios and Furlong out. Dunk is out and Brighton drew 0-0 twice recently, so this is a win, not a guaranteed rout. Squawka, Football Whispers and Football365 all go Brighton. Chance about 75%. Take 1.25 or better."
+      },
+      {
+       "team": "Arsenal",
+       "m": "win",
+       "odds": 1.37,
+       "why": "Arsenal are top, six clear, unbeaten in 10 and won 9 of their last 10 home league games. United are 19th, the only side without an away win, have conceded in all 15 games, and miss Sesko, Ugarte, Yoro and Martínez with Cunha and De Ligt doubts. Opta's supercomputer gives Arsenal 70.6%. Saka is out but Zubimendi is back. Chance about 71%. Take 1.32 or better."
+      },
+      {
+       "team": "Hoffenheim",
+       "m": "win",
+       "odds": 1.74,
+       "why": "Union have lost five straight, are winless in nine, have the second-worst attack (11 in 13) and an injury list of defenders (Juranovic, Markgraf, N'Soki, Skov, Köhn banned). Hoffenheim just beat Bayern 3-1 with eight big chances and won both meetings last season. Hoffenheim are missing Kabak, Burger and Hajdari, which is the only worry. Sports Mole 0-2, Football Faithful 1-2. Chance about 56%. Take 1.65 or better."
+      },
+      {
+       "team": "Torino",
+       "m": "win",
+       "odds": 2.05,
+       "why": "Cagliari have lost five straight away games, conceding at least twice in each, and have scored once in their last four. Torino haven't kept a home clean sheet in 12 but score (Adams 6), drew 3-3 with Inter last week, and Cagliari miss Mendy (banned), Kofler, Liteta and Felici with Mina doubtful. Sports Mole (2-1), Football Whispers (2-0) and Racing Post all go Torino. Chance about 47%. Take 1.95 or better."
+      },
+      {
+       "team": "Atalanta",
+       "m": "win",
+       "odds": 2.35,
+       "why": "Same case as the draw-no-bet single, at the full price: Atalanta in form, Napoli without five starters and blunt away. Chance about 43%. Take 2.25 or better."
+      }
+     ]
+    },
+    {
+     "name": "Long shot (~50)",
+     "why": "Three favourites by two goals plus three near-coin-flip wins. What has to happen: Brighton, Arsenal and Madrid all win by two or more (each has the opponent's crisis behind it: Ipswich ill and blunt, United conceding every game, Depor beaten 13 of 14), and Torino, Atalanta and Freiburg win. Why it can: all six opponents are missing key players and four are in or near the relegation zone. About 2% for ~50x, small stake only.",
+     "legs": [
+      {
+       "team": "Brighton",
+       "m": "AH1:-1.5",
+       "odds": 1.8,
+       "why": "Brighton have four 4-0 and two 5-0 wins this season (Football365) and Ipswich concede 2.4 a game away. Risk is Brighton's recent 0-0s and rotation after Thursday's trip to Athens. Chance about 52%. Take 1.75 or better."
+      },
+      {
+       "team": "Arsenal",
+       "m": "AH1:-1.5",
+       "odds": 1.91,
+       "why": "Sportsgambler's main pick (55-60% on their numbers). United's last eight away games have no win and they have made six errors leading to goals. The danger is Arsenal's habit of conceding (7 straight games). Chance about 52%. Take 1.80 or better."
+      },
+      {
+       "team": "Real Madrid",
+       "m": "AH2:-1.5",
+       "odds": 1.54,
+       "why": "Madrid have won 13 of the last 14 against Deportivo and covered -1.5 in 8 of the last 10 (MightyTips). Mbappé, Bellingham and Güler were rested midweek and return (SI); Huijsen, Rodrygo and Asencio are out. Madrid's league xG is 2.46 a game against Depor's 1.05. Aubameyang (7 goals in 8 v Madrid) is why it isn't higher. Chance about 62%. Take 1.48 or better."
+      },
+      {
+       "team": "Torino",
+       "m": "win",
+       "odds": 2.05,
+       "why": "Cagliari have lost five straight away games, conceding at least twice in each, and have scored once in their last four. Torino haven't kept a home clean sheet in 12 but score (Adams 6), drew 3-3 with Inter last week, and Cagliari miss Mendy (banned), Kofler, Liteta and Felici with Mina doubtful. Sports Mole (2-1), Football Whispers (2-0) and Racing Post all go Torino. Chance about 47%. Take 1.95 or better."
+      },
+      {
+       "team": "Atalanta",
+       "m": "win",
+       "odds": 2.35,
+       "why": "Same case as the draw-no-bet single, at the full price: Atalanta in form, Napoli without five starters and blunt away. Chance about 43%. Take 2.25 or better."
+      },
+      {
+       "team": "Freiburg",
+       "m": "win",
+       "odds": 1.95,
+       "why": "Freiburg are 3rd, unbeaten in five (4 wins), 4-2-1 at home with 28 scored. Stuttgart are 10th, concede 2 a game lately, are 2-1-4 away and miss Chabot, Hendriks and several suspended players (ToffeeWeb). Matanović (8 goals) is 50/50. Squawka and ToffeeWeb both pick Freiburg 2-1. Chance about 50%. Take 1.85 or better."
+      }
+     ]
     }
    ],
    "singles": [
@@ -316,64 +286,176 @@
      "team": "Rayo",
      "m": "win",
      "odds": 1.59,
-     "why": "Málaga are bottom with 0 wins, 13 scored and 40 conceded, lost 5 in a row including 0-6 at home to Barcelona, and miss seven players (Lorenzo, Dotor, Rafita, Lobete, Murillo, Salinas, Puga). Rayo miss Palazón and Pedro Díaz but are 4-1-3 at home. Chance about 63%. Take 1.50 or better.",
-     "label": "Rayo to beat Málaga"
+     "label": "Rayo to beat Málaga",
+     "why": "Málaga are bottom with 0 wins in 16, lost 6-1 at Sevilla and 6-0 to Barcelona in their last two, and have a new coach (Paco López) on his first game. They miss Dotor, Lobete, Rafita, Ochoa, Lorenzo and Murillo, and Puga is banned. Rayo lose Palazón (6-game ban) and Pedro Díaz, but are 4-1-3 at home and Camello has 7. Sports Mole (1-0), Squawka (2-0, win to nil) and the market (-170) all agree. Chance about 63%. Take 1.50 or better."
     },
     {
-     "team": "Getafe",
-     "m": "U2.5",
-     "odds": 1.63,
-     "why": "Getafe have scored 8 goals in 16 games (0.5 a game, lowest in Europe's top 5) and Levante's model xG is only 1.4. Classic 1-0 / 0-0 / 1-1 fixture. Chance about 64%. Take 1.55 or better.",
-     "label": "Getafe v Levante under 2.5"
+     "team": "Ipswich",
+     "m": "AU:0.5",
+     "odds": 1.9,
+     "label": "Ipswich not to score v Brighton",
+     "why": "Ipswich have scored 18 in 15, face the league's best defence (9 clean sheets), and their camp has had illness all week. Squawka (Ipswich not to score), Football Whispers (BTTS No 2.00) and Football365 (Brighton win to nil) all point here. Chance about 55%. Take 1.80 or better."
+    },
+    {
+     "team": "Arsenal",
+     "m": "AH1:-1.5",
+     "odds": 1.91,
+     "label": "Arsenal -1.5 v Man United",
+     "why": "Sportsgambler's main pick (55-60% on their numbers). United's last eight away games have no win and they have made six errors leading to goals. The danger is Arsenal's habit of conceding (7 straight games). Chance about 52%. Take 1.80 or better."
     },
     {
      "team": "Hoffenheim",
      "m": "win",
-     "odds": 1.77,
-     "why": "Union have lost 5 straight (1-4-8, worst form in the league), scoring 0.8 and conceding 2.6 a game in that run. Hoffenheim are 5-1-7 but scored in every recent game. Chance about 55%. Take 1.70 or better.",
-     "label": "Hoffenheim win at Union"
-    },
-    {
-     "team": "Arsenal",
-     "m": "HO:1.5",
-     "odds": 1.55,
-     "why": "Arsenal to score 2+: United have conceded 32 in 15, the worst defence in the top half of the betting. Havertz leads the line with Ødegaard back behind him. Chance about 66%. Take 1.45 or better.",
-     "label": "Arsenal over 1.5 goals"
-    },
-    {
-     "team": "Sunderland",
-     "m": "U2.5",
-     "odds": 1.8,
-     "why": "Two bottom-half sides (Sunderland 3-4-8, Palace 3-2-10) with little attacking threat; the market leans under. Chance about 57%. Take 1.70 or better.",
-     "label": "Sunderland v Palace under 2.5"
+     "odds": 1.74,
+     "label": "Hoffenheim to win at Union",
+     "why": "Union have lost five straight, are winless in nine, have the second-worst attack (11 in 13) and an injury list of defenders (Juranovic, Markgraf, N'Soki, Skov, Köhn banned). Hoffenheim just beat Bayern 3-1 with eight big chances and won both meetings last season. Hoffenheim are missing Kabak, Burger and Hajdari, which is the only worry. Sports Mole 0-2, Football Faithful 1-2. Chance about 56%. Take 1.65 or better."
     },
     {
      "team": "Freiburg",
-     "m": "1X",
-     "odds": 1.33,
-     "why": "Freiburg are 4-2-1 at home and 3rd; Stuttgart 2-1-4 away. Chance about 76%. Take 1.28 or better.",
-     "label": "Freiburg or draw"
+     "m": "O2.5",
+     "odds": 1.57,
+     "label": "Freiburg v Stuttgart over 2.5",
+     "why": "Freiburg score 2.4 a game lately and Stuttgart concede 2.0; 4 of the last 5 meetings went over 2.5 (3.2 goals average). Squawka has over 2.5 at 1/2, ToffeeWeb backs BTTS at 1.52. Chance about 63%. Take 1.50 or better."
+    },
+    {
+     "team": "Nottingham Forest",
+     "m": "U2.5",
+     "odds": 1.75,
+     "label": "Forest v Everton under 2.5",
+     "why": "Only one team has scored in each of the last six meetings, and Forest have scored once in that run. Forest are without Wood and Murillo, Everton have six away goals all season. Sports Mole predicts 1-0, Squawka-style previews and the market lean under. Chance about 56%. Take 1.70 or better."
+    },
+    {
+     "team": "Getafe",
+     "m": "U2.5",
+     "odds": 1.62,
+     "label": "Getafe v Levante under 2.5",
+     "why": "Getafe have failed to score in their last five league games and have 8 goals in 16; Levante have drawn 7 of 16. Getafe played in Amsterdam on Thursday. Sports Mole (1-0) and Football Faithful (under 2.5 at 1.70) agree with the market. Chance about 60%. Take 1.55 or better."
+    },
+    {
+     "team": "Celta",
+     "m": "U2.5",
+     "odds": 1.83,
+     "label": "Celta v Atlético under 2.5",
+     "why": "Atlético are without Julián Álvarez, Sørloth, Lookman, Baena and Hjulmand, with Grimaldo a late test, so Jonathan David leads a thin attack. Celta have 14 goals in 16 and have drawn 8. Sources split on the winner (Sports Mole 1-2, SoccerNews Atleti, Celta unbeaten in three v Atleti), so the goals line is the cleaner bet. Chance about 55%. Take 1.75 or better."
+    },
+    {
+     "team": "Torino",
+     "m": "win",
+     "odds": 2.05,
+     "label": "Torino to beat Cagliari",
+     "why": "Cagliari have lost five straight away games, conceding at least twice in each, and have scored once in their last four. Torino haven't kept a home clean sheet in 12 but score (Adams 6), drew 3-3 with Inter last week, and Cagliari miss Mendy (banned), Kofler, Liteta and Felici with Mina doubtful. Sports Mole (2-1), Football Whispers (2-0) and Racing Post all go Torino. Chance about 47%. Take 1.95 or better."
     },
     {
      "team": "Atalanta",
      "m": "DNB1",
      "odds": 1.72,
-     "label": "Atalanta DNB",
-     "why": "Atalanta unbeaten in 9 (3-0 Genoa, 4-0 Mjallby). Napoli are without Beukema, Buongiorno, Meret and Vergara, with De Bruyne, Anguissa and Neres doubtful, and have 2 pts from their last 3 league games. Market moved Atalanta +170 to +140 overnight. ~62%, take 1.60+."
+     "label": "Atalanta draw no bet v Napoli",
+     "why": "Atalanta are unbeaten in five (4 wins) under Sarri and Krstović has 10 goals including in each of his last three. Napoli miss De Bruyne, Meret, Buongiorno, Beukema and Vergara with Favasuli and Marianucci banned, and have failed to score in three of their last four away games. Football Faithful backs the win, Football Whispers backs Atalanta or draw. DNB gives the stake back on a 1-1. Chance about 60% (win or push). Take 1.65 or better."
     },
     {
+     "team": "Real Madrid",
+     "m": "AH2:-1.5",
+     "odds": 1.54,
+     "label": "Real Madrid -1.5 at Deportivo",
+     "why": "Madrid have won 13 of the last 14 against Deportivo and covered -1.5 in 8 of the last 10 (MightyTips). Mbappé, Bellingham and Güler were rested midweek and return (SI); Huijsen, Rodrygo and Asencio are out. Madrid's league xG is 2.46 a game against Depor's 1.05. Aubameyang (7 goals in 8 v Madrid) is why it isn't higher. Chance about 62%. Take 1.48 or better."
+    }
+   ],
+   "analysis": [
+    {
+     "match": "Rayo Vallecano v Málaga",
+     "eid": "401882759",
+     "team": "Rayo Vallecano",
+     "text": "Málaga are bottom with no league win in 16, conceded 12 in their last two and start a new coach today with six players injured and Puga banned. Rayo are 14th and patchy (lost 3 of 4) but 4-1-3 at home, though they lose Palazón to a six-game ban plus Pedro Díaz and keeper Batalla. Market has Rayo at -170 and over 2.5 favoured. Sports Mole says 1-0, Squawka 2-0 and win to nil, under 2.5 at 6/5. Bet Rayo win; skip goals lines because previews split. Sources: 3 read in full + 15 previews scanned."
+    },
+    {
+     "match": "Brighton & Hove Albion v Ipswich Town",
+     "eid": "401878739",
+     "team": "Brighton & Hove Albion",
+     "text": "Brighton are 3rd with the league's most clean sheets (9) but recent form is LLDDW with two 0-0s, and Dunk, Mitoma, Ferguson and Yalcouyé are out after a Thursday trip to Panathinaikos. Ipswich are winless in 9, have no clean sheet all season, conceded 19 away, and had illness in the squad this week. Market -330; previews split on margin (Football365 eyes -3, Football Whispers has under 2.5 as hot tip). Bet Brighton win and Ipswich not to score; -1.5 only in the long shot. Sources: 4 read in full + 15 previews scanned."
+    },
+    {
+     "match": "Nottingham Forest v Everton",
+     "eid": "401879198",
      "team": "Nottingham Forest",
-     "m": "U2.5",
-     "odds": 1.7,
-     "label": "Forest v Everton under 2.5",
-     "why": "Forest lose Chris Wood (injured) and Murillo (banned), last three league games all draws, 15 goals in 15. Forest have scored once in the last six meetings with Everton, who have won 1 of 8 away. Both previews call 1-0. ~60%, take 1.60+."
+     "text": "Forest are 14th, three straight draws, without Wood, McAtee, Dominguez and the banned Murillo. Everton are 13th, winless in five league games and lost their last three away, but have won their last three visits to the City Ground. Only one team scored in each of the last six meetings. Football365 backs Forest, Sports Mole says 1-0; result is too close, so bet under 2.5. Sources: 3 read in full + 15 previews scanned."
     },
     {
-     "team": "Bologna",
-     "m": "X2",
-     "odds": 1.55,
-     "label": "Bologna or draw",
-     "why": "Fiorentina are a point above the drop with one home league win all season and ship about 2 a game at home. Bologna are depleted (Ferguson, Orsolini, Holm, Vitik out) but still 10 points better and lost only once in 8 before Como. ~66%, take 1.45+. Kicks off 13:30 Cairo."
+     "match": "Sunderland v Crystal Palace",
+     "eid": "401878738",
+     "team": "Sunderland",
+     "text": "17th v 20th with both injury lists long (Sunderland without Ballard, Le Fée, Mundle, banned Meunier, with Xhaka doubtful; Palace without Sarr, Mitchell, Riad). Palace beat Sunderland 1-0 in the League Cup midweek and have one away league win. Squawka backs Sunderland and under 2.5; Sports Mole says 1-1. Bet under 2.5, skip the result. Sources: 3 read in full + 15 previews scanned."
+    },
+    {
+     "match": "Torino v Cagliari",
+     "eid": "401874785",
+     "team": "Torino",
+     "text": "Torino are winless in seven but drew 3-3 with Inter and have no home clean sheet in 12. Cagliari have lost five straight away, conceding 2+ every time, scored once in four and miss Mendy, Kofler, Liteta and Felici. Sports Mole (2-1), Football Whispers (2-0) and Racing Post (Torino and over 3.5) all side with Torino, though they split on goals. Bet Torino win; skip totals. Sources: 4 read in full + 15 previews scanned."
+    },
+    {
+     "match": "Venezia v Monza",
+     "eid": "401875118",
+     "team": "Venezia",
+     "text": "Venezia are 19th but took 10 of 11 points at home; Monza are 14th, won three of four, but concede 21 in 8 away and 12 of 15 games had 3+ goals. Football Whispers says 2-1 Venezia and over 2.5, FootballPredictions says 0-2 Monza. Sources conflict on the result, so skip; over 2.5 is a lean only. Sources: 2 read in full + 18 previews scanned."
+    },
+    {
+     "match": "SC Freiburg v VfB Stuttgart",
+     "eid": "401884697",
+     "team": "SC Freiburg",
+     "text": "Freiburg are 3rd, unbeaten in five and 4-2-1 at home; Matanović (8 goals) is 50/50. Stuttgart are 10th, 2-1-4 away and short at the back (Chabot, Hendriks out plus suspensions). 4 of the last 5 meetings went over 2.5. Squawka and ToffeeWeb both say Freiburg 2-1, market has over 2.5 at -175. Bet Freiburg win and over 2.5. Sources: 3 read in full + 15 previews scanned."
+    },
+    {
+     "match": "Celta Vigo v Atlético Madrid",
+     "eid": "401882764",
+     "team": "Celta Vigo",
+     "text": "Atlético are 3rd with the second-best away record but arrive without Álvarez, Sørloth, Lookman, Baena and Hjulmand, and have 1 point from their last 3 league games. Celta are 16th with 8 draws, no Aspas, and are unbeaten in three v Atleti. Sports Mole (1-2) and SoccerNews back Atlético at ~2.10, but the absences make that thin. Bet under 2.5; skip the result. The earlier Atlético legs are dropped. Sources: 3 read in full + 19 previews scanned."
+    },
+    {
+     "match": "Arsenal v Manchester United",
+     "eid": "401879204",
+     "team": "Arsenal",
+     "text": "Arsenal are top, six clear, won 9 of 10 at home, beat Bournemouth 4-1; Saka is out, Zubimendi back. United are 19th, the only team without an away win, conceded in all 15 league games and miss Sesko, Ugarte, Yoro and Martínez with Cunha and De Ligt doubts. Opta: Arsenal 70.6%, draw 16.7%. Sportsgambler picks -1.5, The Hard Tackle says 2-0/2-1. Bet Arsenal win, -1.5 as the value angle. Sources: 6 read in full + 18 previews scanned."
+    },
+    {
+     "match": "1. FC Union Berlin v TSG Hoffenheim",
+     "eid": "401884694",
+     "team": "1. FC Union Berlin",
+     "text": "Union are 17th, five straight league defeats, nine without a win, 11 goals in 13 and a defence missing four. Hoffenheim are 13th but just beat Bayern 3-1; they miss Kabak, Burger and Hajdari. Sports Mole 0-2, Football Faithful 1-2 and Hoffenheim at 1.75; BTTS hit in 80% of both sides' recent games. Bet Hoffenheim win (DNB in the safer slip). Sources: 3 read in full + 15 previews scanned."
+    },
+    {
+     "match": "Genoa v Udinese",
+     "eid": "401875045",
+     "team": "Genoa",
+     "text": "Genoa are 11th but lost three of four; Udinese are bottom, 33 conceded, two points from six away. Sports Mole says 1-0 and the last four at Marassi had 5 goals total, but Football Whispers tips over 2.5 at 2.30 because Udinese's away games often have 3+. Sources conflict, so skip. Sources: 2 read in full + 19 previews scanned."
+    },
+    {
+     "match": "Alavés v Elche",
+     "eid": "401882766",
+     "team": "Alavés",
+     "text": "Alavés are 9th, unbeaten in eight and 4-2-2 at home; keeper Sivera is banned. Elche are 19th under a caretaker, haven't won in six, and miss Buonanotte, Redondo (both banned), Lemar and three more. Sports Mole 2-1, FootballPredictions 1-0 and under 3.5. Bet Alavés win in accas. Sources: 2 read in full + 19 previews scanned."
+    },
+    {
+     "match": "Getafe v Levante",
+     "eid": "401882761",
+     "team": "Getafe",
+     "text": "Both on 13 points near the bottom. Getafe have failed to score in five league games (8 in 16) and played in the Conference League on Thursday; Levante have drawn 7 of 16 and miss Requena, Rey and Toljan. Sports Mole 1-0, Football Faithful backs Getafe DNB and under 2.5, market under -160. Bet under 2.5. Sources: 3 read in full + 18 previews scanned."
+    },
+    {
+     "match": "Schalke 04 v Borussia Mönchengladbach",
+     "eid": "401884693",
+     "team": "Schalke 04",
+     "text": "A relegation six-pointer: Schalke 16th with 9 goals all season, Gladbach bottom with 34 conceded. Bulinews and DailySports say Schalke still haven't scored at home, yet the market has over 2.5 at -170 and ToffeeWeb tips over 2.5 and Schalke. That conflict is too big, so skip; the earlier Schalke legs are dropped. Sources: 3 read in full + 15 previews scanned."
+    },
+    {
+     "match": "Atalanta v Napoli",
+     "eid": "401874777",
+     "team": "Atalanta",
+     "text": "Atalanta are unbeaten in five under Sarri and Krstović has scored in three straight; Carnesecchi and Raspadori are out. Napoli are 10th, one win in five, without De Bruyne, Meret, Buongiorno, Beukema, Vergara and two banned, and blank in 3 of 4 away. Football Faithful backs Atalanta 2-1 at 2.50, Football Whispers 1-1 and Atalanta-or-draw. Bet Atalanta draw no bet. Sources: 3 read in full + 10 previews scanned."
+    },
+    {
+     "match": "Deportivo v Real Madrid",
+     "eid": "401882763",
+     "team": "Deportivo",
+     "text": "Madrid are 2nd, eight behind Barcelona, won 20 of 24 and rested Mbappé, Bellingham and Güler midweek; Huijsen, Rodrygo and Asencio are out. Depor are 11th, unbeaten in four, scored in six straight, and Aubameyang has 7 in 8 against Madrid. Opta 72% Madrid; SI 1-3, Hard Tackle 0-3, MightyTips Madrid -1.5. Bet Madrid -1.5 and over 2.5. Sources: 4 read in full + 9 previews scanned."
     }
    ],
    "live": [
@@ -398,95 +480,77 @@
    ]
   },
   "2026-12-21": {
-   "notes": "Monday 21 Dec early picks (re-check team news Monday morning): Al Riyadh v Al Hilal 16:45, Al Ittihad v Al Shabab 19:00, Chelsea v Villa and Athletic v Betis 22:00 Cairo. Al Shabab drifted in from +285 to +195 (won 5 of 6); Al Ittihad winless in 3.",
+   "notes": "Monday 21 Dec, researched Sunday. Kick-offs Cairo: Al Riyadh v Al Hilal 16:45, Al Ittihad v Al Shabab 19:00, Chelsea v Villa and Athletic v Betis 22:00. Recheck team news Monday morning.",
    "slips": [
     {
-     "name": "Monday goals treble",
-     "why": "Three open games: Chelsea and Villa both concede freely, Athletic-Betis projects 2.9 xG, Ittihad games see both teams score 71% of the time. About 24%.",
+     "name": "Monday goals treble (~4.2)",
+     "why": "Three matches between attacking sides with leaky defences: Chelsea v Villa, Athletic v Betis (both in scoring form) and Al Ittihad v Al Shabab. About 24%.",
      "legs": [
       {
        "team": "Chelsea",
-       "m": "O2.5",
-       "odds": 1.6,
-       "why": "Same evidence: model 74% for over 2.5 vs 62% market. Chelsea have scored 30 and conceded 27. Take 1.50 or better."
+       "m": "BTTS-Y",
+       "odds": 1.57,
+       "why": "Chelsea have scored 30 and conceded 27 in 15 (3-3 at City, 1-4 v Leeds, 3-0 v Liverpool); Villa 27 and 23, with Jackson on 9 goals and Goretzka, Lindelöf and Onana out. Squawka has BTTS at 1/2 and predicts 2-1. Chance about 64%. Take 1.50 or better."
       },
       {
        "team": "Athletic Club",
        "m": "O2.5",
        "odds": 1.69,
-       "why": "Athletic 26-17, Betis 28-23 in 16. Betis score 1.8 a game and concede 1.4; model xG 1.7 vs 1.2 (2.9 total). Chance about 60%. Take 1.60 or better."
+       "why": "Athletic score 3 a game across their last five (6-0, 5-0), Betis average 2.6 scored lately and won 6-5 at Atlético. FootballPredictions.ai has over 2.5 at 1.73, market -145. Chance about 60%. Take 1.62 or better."
       },
       {
        "team": "Al Ittihad",
        "m": "BTTS-Y",
-       "odds": 1.55,
-       "why": "71% of Al Ittihad's games have seen both teams score; Al Shabab won 5 of 6 and Ittihad are 3 without a win. Market moved hard toward Shabab, both sides should score. Take 1.50 or better."
-      }
-     ]
-    },
-    {
-     "name": "Monday double",
-     "why": "Al Hilal by 2+ against a side conceding 2.3 a game, plus both teams scoring at Stamford Bridge. About 45%.",
-     "legs": [
-      {
-       "team": "Al Hilal",
-       "m": "AH2:-1.5",
-       "odds": 1.45,
-       "why": "Al Hilal are 13-1-1, score 2.86 and concede 0.86 a game; Al Riyadh concede 2.29 and lost 4 of 6. Two-goal win is the base case. Chance about 68%. Take 1.40 or better."
-      },
-      {
-       "team": "Chelsea",
-       "m": "BTTS-Y",
-       "odds": 1.57,
-       "why": "Chelsea's last 5 had 3-3, 3-0, 2-1, 3-2, 1-4; Villa's had 2-2, 3-3, 2-1. Squawka's model puts BTTS at 73% vs 64% market, and Chelsea are missing James, Hato and Anselmino at the back. Take 1.50 or better."
-      }
-     ]
-    },
-    {
-     "name": "Monday bold (~6.6)",
-     "why": "Al Hilal by 3+, Athletic DNB, Chelsea-Villa over 2.5, Ittihad-Shabab both score.",
-     "legs": [
-      {
-       "team": "Al Hilal",
-       "m": "AH2:-2.5",
-       "odds": 1.91,
-       "why": "Three-goal margin at a big price: Riyadh games average 3.2 goals and Hilal's 3.7. Chance about 50%. Take 1.85 or better."
-      },
-      {
-       "team": "Athletic Club",
-       "m": "DNB1",
-       "odds": 1.4,
-       "why": "Athletic at San Mamés, model 49% vs Betis 27%. Draw no bet keeps the 1-1 safe. Take 1.35 or better."
-      },
-      {
-       "team": "Chelsea",
-       "m": "O2.5",
-       "odds": 1.6,
-       "why": "Same evidence: model 74% for over 2.5 vs 62% market. Chelsea have scored 30 and conceded 27. Take 1.50 or better."
-      },
-      {
-       "team": "Al Ittihad",
-       "m": "BTTS-Y",
-       "odds": 1.55,
-       "why": "71% of Al Ittihad's games have seen both teams score; Al Shabab won 5 of 6 and Ittihad are 3 without a win. Market moved hard toward Shabab, both sides should score. Take 1.50 or better."
+       "odds": 1.58,
+       "why": "Al Ittihad games average 2.79 goals with BTTS in 71%; Al Shabab's average 2.85 with BTTS in 57%. Market has over 2.5 at -190. Chance about 62%. Take 1.50 or better."
       }
      ]
     },
     {
      "name": "Monday value double (~2.4)",
-     "why": "Follow the steam on Al Shabab and pair it with goals at both ends at Stamford Bridge.",
+     "why": "Al Shabab's form against a slumping Ittihad, plus goals at both ends at Stamford Bridge. About 37%.",
      "legs": [
       {
        "team": "Al Shabab",
        "m": "X2",
        "odds": 1.55,
-       "why": "Al Shabab have won 5 of their last 6; Al Ittihad are winless in 3 (draws with Al Khaleej and Al Ahli plus an AFC loss). Money has poured onto Shabab: Ittihad opened -135 and closed +110. ~64%, take 1.45+."
+       "why": "Al Shabab have won five of their last six and won 3-2 in Jeddah in May; Al Ittihad are fifth and winless in three. RatingBet backs Shabab to avoid defeat at 1.94, and the market moved Shabab from +285 to +200. Chance about 58%. Take 1.50 or better."
       },
       {
        "team": "Chelsea",
        "m": "BTTS-Y",
        "odds": 1.57,
-       "why": "Chelsea 30 scored/27 conceded, Villa 27/23 in 15; Villa drew 3-3 and 2-2 recently, Chelsea 3-3 at City. Caicedo doubtful weakens Chelsea's screen. ~63%."
+       "why": "Chelsea have scored 30 and conceded 27 in 15 (3-3 at City, 1-4 v Leeds, 3-0 v Liverpool); Villa 27 and 23, with Jackson on 9 goals and Goretzka, Lindelöf and Onana out. Squawka has BTTS at 1/2 and predicts 2-1. Chance about 64%. Take 1.50 or better."
+      }
+     ]
+    },
+    {
+     "name": "Monday bold (~6)",
+     "why": "Hilal by two, then Shabab unbeaten, Athletic v Betis goals and Chelsea v Villa BTTS. What has to happen: Hilal turn their 2.9-a-game attack on Riyadh's 2.3-a-game defence, and the three goal/form legs land. About 13%.",
+     "legs": [
+      {
+       "team": "Al Hilal",
+       "m": "AH2:-1.5",
+       "odds": 1.45,
+       "why": "Al Hilal lead the league and average 2.86 scored and 0.86 conceded; Al Riyadh concede 2.29 a game and have lost four of six. RatingBet's pick is Hilal -2 at 1.71. Chance about 65%. Take 1.40 or better."
+      },
+      {
+       "team": "Al Shabab",
+       "m": "X2",
+       "odds": 1.55,
+       "why": "Al Shabab have won five of their last six and won 3-2 in Jeddah in May; Al Ittihad are fifth and winless in three. RatingBet backs Shabab to avoid defeat at 1.94, and the market moved Shabab from +285 to +200. Chance about 58%. Take 1.50 or better."
+      },
+      {
+       "team": "Athletic Club",
+       "m": "O2.5",
+       "odds": 1.69,
+       "why": "Athletic score 3 a game across their last five (6-0, 5-0), Betis average 2.6 scored lately and won 6-5 at Atlético. FootballPredictions.ai has over 2.5 at 1.73, market -145. Chance about 60%. Take 1.62 or better."
+      },
+      {
+       "team": "Chelsea",
+       "m": "BTTS-Y",
+       "odds": 1.57,
+       "why": "Chelsea have scored 30 and conceded 27 in 15 (3-3 at City, 1-4 v Leeds, 3-0 v Liverpool); Villa 27 and 23, with Jackson on 9 goals and Goretzka, Lindelöf and Onana out. Squawka has BTTS at 1/2 and predicts 2-1. Chance about 64%. Take 1.50 or better."
       }
      ]
     }
@@ -496,32 +560,58 @@
      "team": "Al Hilal",
      "m": "AH2:-1.5",
      "odds": 1.45,
-     "why": "Al Hilal are 13-1-1, score 2.86 and concede 0.86 a game; Al Riyadh concede 2.29 and lost 4 of 6. Two-goal win is the base case. Chance about 68%. Take 1.40 or better.",
-     "label": "Al Hilal -1.5"
-    },
-    {
-     "team": "Chelsea",
-     "m": "BTTS-Y",
-     "odds": 1.57,
-     "why": "Chelsea's last 5 had 3-3, 3-0, 2-1, 3-2, 1-4; Villa's had 2-2, 3-3, 2-1. Squawka's model puts BTTS at 73% vs 64% market, and Chelsea are missing James, Hato and Anselmino at the back. Take 1.50 or better.",
-     "label": "Chelsea v Villa both score"
-    },
-    {
-     "team": "Athletic Club",
-     "m": "O2.5",
-     "odds": 1.69,
-     "why": "Athletic 26-17, Betis 28-23 in 16. Betis score 1.8 a game and concede 1.4; model xG 1.7 vs 1.2 (2.9 total). Chance about 60%. Take 1.60 or better.",
-     "label": "Athletic v Betis over 2.5"
+     "label": "Al Hilal -1.5 at Al Riyadh",
+     "why": "Al Hilal lead the league and average 2.86 scored and 0.86 conceded; Al Riyadh concede 2.29 a game and have lost four of six. RatingBet's pick is Hilal -2 at 1.71. Chance about 65%. Take 1.40 or better."
     },
     {
      "team": "Al Shabab",
      "m": "X2",
      "odds": 1.55,
-     "label": "Al Shabab or draw",
-     "why": "Al Shabab have won 5 of their last 6; Al Ittihad are winless in 3 (draws with Al Khaleej and Al Ahli plus an AFC loss). Money has poured onto Shabab: Ittihad opened -135 and closed +110. ~64%, take 1.45+."
+     "label": "Al Shabab or draw at Al Ittihad",
+     "why": "Al Shabab have won five of their last six and won 3-2 in Jeddah in May; Al Ittihad are fifth and winless in three. RatingBet backs Shabab to avoid defeat at 1.94, and the market moved Shabab from +285 to +200. Chance about 58%. Take 1.50 or better."
+    },
+    {
+     "team": "Athletic Club",
+     "m": "O2.5",
+     "odds": 1.69,
+     "label": "Athletic v Betis over 2.5",
+     "why": "Athletic score 3 a game across their last five (6-0, 5-0), Betis average 2.6 scored lately and won 6-5 at Atlético. FootballPredictions.ai has over 2.5 at 1.73, market -145. Chance about 60%. Take 1.62 or better."
+    },
+    {
+     "team": "Chelsea",
+     "m": "BTTS-Y",
+     "odds": 1.57,
+     "label": "Chelsea v Villa both score",
+     "why": "Chelsea have scored 30 and conceded 27 in 15 (3-3 at City, 1-4 v Leeds, 3-0 v Liverpool); Villa 27 and 23, with Jackson on 9 goals and Goretzka, Lindelöf and Onana out. Squawka has BTTS at 1/2 and predicts 2-1. Chance about 64%. Take 1.50 or better."
     }
    ],
-   "live": []
+   "live": [],
+   "analysis": [
+    {
+     "match": "Chelsea v Aston Villa",
+     "eid": "401879202",
+     "team": "Chelsea",
+     "text": "8th v 9th, a point apart. Chelsea are wild (3-0 v Liverpool, 1-4 v Leeds, 3-3 at City) and miss James, Hato, Anselmino and Emegha; Villa just won 6-0 at Coventry but drew three before that, and miss Goretzka, Lindelöf and Onana. Squawka: BTTS 1/2, over 2.5 4/7, Chelsea 2-1. Bet BTTS; skip the result. Recheck Monday. Sources: 2 read in full + 18 previews scanned."
+    },
+    {
+     "match": "Athletic Club v Real Betis",
+     "eid": "401882765",
+     "team": "Athletic Club",
+     "text": "Betis are 4th (31 pts) and Athletic 8th (24), both unbeaten in five with heavy scoring (Athletic 6-0 and 5-0, Betis 6-5 at Atlético). FootballPredictions.ai leans Athletic or draw at 1.30 and over 2.5 at 1.73; DocSports' pick is muddled. Bet over 2.5, skip the result; the earlier Athletic DNB is dropped. Sources: 2 read in full + 16 previews scanned."
+    },
+    {
+     "match": "Al Riyadh v Al Hilal",
+     "eid": "401900900",
+     "team": "Al Riyadh",
+     "text": "Hilal lead the league, average 2.86 scored and 0.86 conceded, with Martinelli, Watkins, Neves and Milinković-Savić in the expected XI. Riyadh concede 2.29 a game and have lost four of six. RatingBet: Hilal -2 at 1.71. Bet Hilal -1.5. Sources: 2 read in full + 16 previews scanned."
+    },
+    {
+     "match": "Al Ittihad v Al Shabab",
+     "eid": "401900903",
+     "team": "Al Ittihad",
+     "text": "Ittihad are fifth and winless in three; Shabab have won five of six and the market has moved their way (+285 to +200). Ittihad games: 2.79 goals, BTTS 71%. RatingBet backs Shabab to avoid defeat at 1.94. Bet Shabab or draw and BTTS. Sources: 2 read in full + 16 previews scanned."
+    }
+   ]
   }
  }
 }
