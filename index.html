@@ -142,12 +142,13 @@ label{display:grid;gap:4px;font-size:13px;font-weight:600}
 <div class="chips" id="days" aria-label="Day"></div>
 <section id="v-matches">
 <div class="bar"><div class="chips" id="filters" style="padding:0"></div><input id="q" type="search" placeholder="Find a team" style="max-width:220px" aria-label="Find a team"></div>
+<p class="dim" style="margin-top:6px">Odds on the buttons are DraftKings' current pre-match prices (the only free live feed). 1xBet's will be close but not identical, usually a little lower on goals markets. Once a match starts, the app shows the model's live fair price instead.</p>
 <div id="list"></div>
 </section>
 <section id="v-slips" hidden>
 <div class="seg" id="slipview"></div>
 <div class="bar" id="prebar"><p class="dim" id="slipinfo"></p><button class="sm" id="rebuild">Rebuild with latest odds</button></div>
-<p class="dim" style="margin-top:10px" id="prenote">Pre-match only: matches that haven't kicked off. Each leg's chance is the bookmaker's own odds with their margin removed, and every leg says why it's there. Once a match kicks off, its slips move to In-play.</p>
+<p class="dim" style="margin-top:10px" id="prenote">Pre-match only: matches that haven't kicked off. Prices are DraftKings' current odds, refreshed every couple of minutes (1xBet's will be close, not identical); each leg also shows the lowest 1xBet price worth taking, and every leg says why it's there. Once a match kicks off, its slips move to In-play.</p>
 <div id="slips"></div>
 </section>
 <section id="v-bets" hidden>
@@ -635,7 +636,7 @@ ${mkGroups(e,g)}
 ${advM.has(e.id)?`<p class="dim" style="margin-top:8px">Less common markets from the same goal model. Asian quarter and whole lines include half-wins and pushes in the fair price. Halves assume about 45% of goals come before half-time.</p>`+mkGroups(e,advMarkets(e)):''}</div>`;
 }
 function mkGroups(e,g){
-  return g.map(x=>{const items=x.items.filter(i=>i.p>.005&&i.p<.995);if(!items.length)return '';return `<h4>${esc(x.t)}</h4><div class="mk">${items.map(i=>{const on=builder.some(b=>b.eid===e.id&&b.m===i.m),fair=i.fair||1/i.p;return `<button data-mk="${esc(e.id)}|${esc(i.m)}" aria-pressed="${on}"><span>${esc(i.label)}</span><b>${F(fair)}</b><small>${i.fair?(i.push?'push possible':'')+'':((i.p*100).toFixed(i.p<.1?1:0)+'%')}${i.book?' · book '+i.book.toFixed(2):''}</small></button>`}).join('')}</div>`}).join('');
+  return g.map(x=>{const items=x.items.filter(i=>i.p>.005&&i.p<.995);if(!items.length)return '';return `<h4>${esc(x.t)}</h4><div class="mk">${items.map(i=>{const on=builder.some(b=>b.eid===e.id&&b.m===i.m),fair=i.fair||1/i.p;return `<button data-mk="${esc(e.id)}|${esc(i.m)}" aria-pressed="${on}"><span>${esc(i.label)}</span><b>${F(fair)}</b><small>${i.fair?(i.push?'push possible':'')+'':((i.p*100).toFixed(i.p<.1?1:0)+'%')}${i.book?' · DraftKings '+i.book.toFixed(2):''}</small></button>`}).join('')}</div>`}).join('');
 }
 // ============ Match analysis (the i button) ============
 function stdOf(j,t){
@@ -716,10 +717,19 @@ function slipCard(s,i,day){
 ${s.desc?`<p class="desc">${esc(s.desc)}</p>`:''}${slipWhy(s)?`<p class="desc dim">${esc(slipWhy(s))}</p>`:''}<p class="dim">${s.single?'Single':s.legs.length+' legs'} · odds ${F(price)}${chance!=null?' · market chance '+(chance*100).toFixed(chance<.05?1:0)+'%':''} · 10 EGP returns ${F(10*price)}</p></div>
 <div class="row" style="justify-content:flex-end"><button class="sm pri" data-place="${i}">Place on 1xBet</button><button class="sm" data-copyslip="${i}">Copy whole slip</button><button class="sm" data-useslip="${i}">Track it</button></div>
 <div class="strip">${st.map(x=>`<i class="${x}"></i>`).join('')}</div></div>
-${s.legs.map((l,j)=>{const e=events.get(l.eid),x=st[j],tn=e?e.home.name:(l.home||'');return `<div class="leg ${x}"><div><strong>${esc(l.label)}</strong> <span class="dim">@ ${l.price?l.price.toFixed(2):'check price'}${l.est?' (estimate)':''}</span>${PL.has(l.eid+'|'+l.m)?' <span class="flag">Already in your bets</span>':''}<p class="xb">1xBet: <b>${esc(xbName(e,l.m,l.label))}</b></p><p class="dim">${esc(e?e.home.short+' v '+e.away.short:(l.home||'')+' v '+(l.away||''))} · ${esc(e?e.league:l.league||'')} · ${esc(e?(e.state==='pre'?hm.format(new Date(e.ts)):e.h+'-'+e.a+' '+e.clock):'')}</p></div><div class="s">${SL[x]||x}</div>${l.why?`<p class="why">${esc(l.why)}</p>`:''}</div>`}).join('')}</section>`;
+${s.legs.map((l,j)=>{const e=events.get(l.eid),x=st[j],tn=e?e.home.name:(l.home||'');return `<div class="leg ${x}"><div><strong>${esc(l.label)}</strong> <span class="dim">@ ${l.price?l.price.toFixed(2):'check price'}${srcTxt(l)?' · '+srcTxt(l):''}${l.live?` · live fair ${F(l.live)} (${Math.round(l.liveP*100)}% now)`:''}</span>${l.p&&e?.state==='pre'?`<p class="xb">On 1xBet take it at <b>${F(1/l.p*1.02)}</b> or better</p>`:''}${PL.has(l.eid+'|'+l.m)?' <span class="flag">Already in your bets</span>':''}<p class="xb">1xBet: <b>${esc(xbName(e,l.m,l.label))}</b></p><p class="dim">${esc(e?e.home.short+' v '+e.away.short:(l.home||'')+' v '+(l.away||''))} · ${esc(e?e.league:l.league||'')} · ${esc(e?(e.state==='pre'?hm.format(new Date(e.ts)):e.h+'-'+e.a+' '+e.clock):'')}</p></div><div class="s">${SL[x]||x}</div>${l.why?`<p class="why">${esc(l.why)}</p>`:''}</div>`}).join('')}</section>`;
 }
 const placedSet=()=>new Set(bets.flatMap(b=>b.legs.filter(l=>l.eid&&l.m).map(l=>l.eid+'|'+l.m)));
 let showPlaced=false;
+// Re-price every leg from the current odds, so a slip never shows the price from when it was built.
+function freshLeg(l){
+  const e=l.eid&&events.get(l.eid);if(!e||!l.m)return l;
+  if(e.state==='pre'){const c=markets(e).find(c=>c.m===l.m);if(c)return {...l,price:c.price,p:c.p,est:c.est,src:c.est?'est':'dk'};return {...l,src:'research'}}
+  if(e.state==='in'){const i=findMk(e,l.m);if(i)return {...l,live:+(i.fair||1/i.p).toFixed(2),liveP:i.p}}
+  return l;
+}
+const freshSlip=sl=>({...sl,legs:sl.legs.map(freshLeg)});
+const srcTxt=l=>l.src==='dk'?'DraftKings now':l.src==='est'?'estimate from DraftKings':l.src==='research'?'research price':'';
 function slipStarted(sl){return sl.legs.some(l=>{const e=l.eid&&events.get(l.eid);return e&&e.state!=='pre'})}
 function livePicks(){
   return [...events.values()].filter(e=>e.state==='in').map(e=>({e,picks:betIdeas(e)})).sort((x,y)=>(y.picks.length?1:0)-(x.picks.length?1:0)||(y.picks[0]?.p||0)-(x.picks[0]?.p||0));
@@ -748,7 +758,7 @@ function renderSlips(){
   if(!slipView)slipView=nPicks?'live':'pre';
   $('slipview').innerHTML=`<button data-sv="pre" aria-pressed="${slipView==='pre'}">Pre-match<span class="n">${pre.length}</span></button><button data-sv="live" aria-pressed="${slipView==='live'}">In-play<span class="n${lp.length?' hot':''}">${lp.length?lp.length+' live':started.length}</span></button>`;
   $('prebar').hidden=slipView!=='pre';$('prenote').hidden=slipView!=='pre';
-  shown=[];const card=x=>{shown.push(x);return slipCard(x,shown.length-1,sel)};
+  shown=[];const card=x=>{x=freshSlip(x);shown.push(x);return slipCard(x,shown.length-1,sel)};
   if(slipView==='pre'){
     if(!pre.length){$('slipinfo').textContent='';$('slips').innerHTML=`<p class="note">${!dayState[sel]?.loaded?'Loading odds…':all.length?'Every match with a slip has kicked off. Their slips are under In-play.':'No upcoming matches with odds on this day yet. Odds usually appear 1 to 3 days before kickoff.'}</p>`;return}
     $('slipinfo').textContent=`${pre.length} pre-match slips and singles for ${dayName(sel)}, built at ${hm.format(new Date(s.at))}.`;
