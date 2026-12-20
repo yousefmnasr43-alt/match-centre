@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T20:14:36Z",
+ "updated": "2026-12-20T21:14:40Z",
  "days": {
   "2026-12-20": {
    "notes": "Deep research rebuild, 13:40 Cairo. Fiorentina v Bologna had kicked off, so its live tips and the two slips with Bologna stay. Strongest edges: Rayo v winless Málaga, Hoffenheim v a Union side on five straight losses, Getafe's goal drought and Forest v Everton's one-scorer pattern. Dropped from this morning: Atlético (five attackers out), Schalke goals (sources conflict: no home goal all season v market overs) and Genoa unders (previews split). Kick-offs Cairo: Rayo 15:00; Brighton, Forest, Sunderland, Torino, Venezia 16:00; Freiburg 16:30; Celta 17:15; Arsenal and Union 18:30; Genoa 19:00; Alavés and Getafe 19:30; Schalke 20:30; Atalanta 21:45; Deportivo 22:00. Check lineups an hour before for Matanović (Freiburg), Cunha and De Ligt (United), and Krstović (Atalanta).",
@@ -455,52 +455,16 @@
      "match": "Atalanta v Napoli",
      "eid": "401874777",
      "team": "Atalanta",
-     "text": "Napoli lead 0-1 at about 30' through Rasmus Hojlund (15', set up by Politano, and he did not celebrate against his old club). Napoli are badly depleted (no Anguissa, Rrahmani, De Bruyne or Lucca), and Allegri switched to a 3-4-3 with Favasuli and Olivera wide. Atalanta (Sarri's 4-2-3-1, Krstovic up front) have had more of the ball and four attempts, but the Italian live blogs say the tempo is low and their shots are weak. The bets: Atalanta to score (min 1.60), backed by Under 3.5 goals (min 1.40). Avoid Napoli to win outright at short odds while the back three is makeshift. Sources: 12 (8 read in full: BergamoNews, Fanpage, TuttoMercatoWeb, Virgilio, MondoNapoli, Il Napolista, Sky Sport, ESPN)."
+     "text": "It's 2-2 at around 75'. Højlund scored for Napoli (15'), Kessié equalised from the spot (40'), McTominay headed Napoli back in front after a VAR check (45+1'), and Krstović levelled on 66', again after VAR. Atalanta have the momentum, with crosses raining in and Ederson and Rowe on as fresh legs, while Napoli lost Di Lorenzo at HT and are without Rrahmani, Anguissa and De Bruyne. Back Atalanta for the next goal (2.10+), and over 4.5 at 2.40+ for a wild finish. The earlier under 3.5 tip has lost. Sources: 9"
     },
     {
      "match": "Deportivo v Real Madrid",
      "eid": "401882763",
      "team": "Deportivo",
-     "text": "0-0 at about 15'. Madrid are on top: Mbappé was denied by Leo Román in the 1st minute and had a goal disallowed for offside on 11'. Soriano's 3rd-minute shot was an easy save for Courtois. Madrid start Güler, Bellingham and Diomande behind Mbappé with Vinicius on the bench, while Deportivo are without suspended captain Giménez and Carrillo. Madrid are 11 points behind Barcelona and have won the last 10 meetings, so expect pressure to build: Real -1 AH (min 1.85) and Madrid to win the 2nd half (min 1.75). Sources: 11 (5 read in full: OkDiario live, VAVEL, Riazor.org, DailySports, ESPN)."
+     "text": "Real Madrid lead 1-0 at around 56' through Mbappé's 20' penalty, awarded for a Mella handball. Depor are well in it: Courtois has stopped two Quagliata efforts and the hosts keep winning corners, while Román saved Bellingham's header before half-time. Camavinga (booked 13') was taken off at HT for Bernardo Silva, and Mbappé took a knock around 27' but stayed on. Vinícius and Endrick are still to come, so the bets are another goal and Madrid to get it (over 1.5 at 1.70+, Madrid next goal at 1.60+). The earlier -1 handicap tip now needs a second Madrid goal. Sources: 10"
     }
    ],
    "live": [
-    {
-     "match": "Celta Vigo v Atlético Madrid",
-     "eid": "401882764",
-     "at": "17:15 Cairo · KO 0-0",
-     "bet": "Under 2.5 total goals",
-     "minOdds": 1.7,
-     "tag": "Live",
-     "why": "Both attacks are gutted: Atlético start Lee and Arnau Ortiz up top with Julián Álvarez, Sørloth, Lookman and Baena all out, and Celta are without Aspas and Borja Iglesias and average 1.1 goals per game. Celta have not won a league game since October and Simeone's side away tends to manage games once ahead."
-    },
-    {
-     "match": "Arsenal v Manchester United",
-     "eid": "401879204",
-     "at": "17:15 Cairo · KO 18:30",
-     "bet": "Arsenal win & both teams to score",
-     "minOdds": 2.5,
-     "tag": "Pre-match",
-     "why": "Arsenal have no clean sheet in seven games in all competitions, and United have conceded in all eight away games but scored in five. Goal, Football Whispers and WhoScored all call 3-1 Arsenal; Covers backs Arsenal -1.5 and over 3.5."
-    },
-    {
-     "match": "Arsenal v Manchester United",
-     "eid": "401879204",
-     "at": "17:15 Cairo · KO 18:30",
-     "bet": "Arsenal over 5.5 corners",
-     "minOdds": 1.6,
-     "tag": "Pre-match",
-     "why": "Arsenal have had 7+ corners in 6 of their last 7 league meetings with United and averaged 7.5 corners in their last four home games. With Saka out they work the ball wide through Madueke and Tzolis and United sit deep away. Check lineups at 17:30 Cairo."
-    },
-    {
-     "match": "Arsenal v Manchester United",
-     "eid": "401879204",
-     "at": "18:15 Cairo · KO 18:30",
-     "bet": "Arsenal -1 Asian handicap",
-     "minOdds": 1.55,
-     "tag": "Pre-match",
-     "why": "Opta gives Arsenal 70.6%; United are 19th, have lost 6 of their last 8 league games, conceded in all 15 and ship 2.4 a game away, while Arsenal average 3.6 total goals at home. Confirmed XI: Havertz leads the line with Odegaard behind, Saliba and Calafiori benched but Gabriel and Konsa start, and United have Martinez, Yoro and Ugarte out. A one-goal win only pushes."
-    },
     {
      "match": "Arsenal v Manchester United",
      "eid": "401879204",
@@ -734,6 +698,42 @@
      "minOdds": 1.75,
      "tag": "Live",
      "why": "Starting with Vinicius on the bench points to a late push, and Madrid have scored 44 in 17 with 14 wins in their last 16. Deportivo's 4-4-2 with Aubameyang (fitness doubts before the game) tends to fade, and the Riazor crowd effect is a first-half factor. Previews (DailySports, RatingBet) lean on Madrid winning by 2+."
+    },
+    {
+     "match": "Deportivo v Real Madrid",
+     "eid": "401882763",
+     "at": "23:15 Cairo · 56'",
+     "bet": "Over 1.5 total goals (1-0 now)",
+     "minOdds": 1.7,
+     "tag": "Live",
+     "why": "Mbappé's 20' penalty is the only goal, but it's an open game: okdiario's live blog has Courtois saving twice from Quagliata (23', 51') and Román denying Bellingham's header (44'), with Depor winning corners. Camavinga (booked) went off at HT for Bernardo Silva, so Madrid's midfield screen is thinner. Vinícius and Endrick are on the bench for the last half-hour. Either side scoring lands it."
+    },
+    {
+     "match": "Deportivo v Real Madrid",
+     "eid": "401882763",
+     "at": "23:15 Cairo · 56'",
+     "bet": "Real Madrid next goal",
+     "minOdds": 1.6,
+     "tag": "Live",
+     "why": "Madrid have scored 2+ in all 10 recent league meetings, and Depor have to open up chasing at home without suspended centre-back Giménez. Mourinho has fresh attackers to bring on against tiring legs. Depor's threat so far is long shots, which Courtois has handled."
+    },
+    {
+     "match": "Atalanta v Napoli",
+     "eid": "401874777",
+     "at": "23:15 Cairo · ~75'",
+     "bet": "Atalanta next goal",
+     "minOdds": 2.1,
+     "tag": "Live",
+     "why": "It's 2-2 after Krstović's VAR-confirmed 66' equaliser, and the Football Italia blog has Atalanta pressing hard with a stream of crosses. Sarri has fresh legs on (Ederson, Rowe at 60'). Napoli lost Di Lorenzo to injury at HT, play a makeshift back three without Rrahmani, and their own director said before kickoff that some players are 'mentally gone'."
+    },
+    {
+     "match": "Atalanta v Napoli",
+     "eid": "401874777",
+     "at": "23:15 Cairo · ~75'",
+     "bet": "Over 4.5 total goals",
+     "minOdds": 2.4,
+     "tag": "Live",
+     "why": "Four goals already, with the woodwork hit (McTominay 49') and Sportiello making two big saves. Neither defence is holding: Atalanta concede 1.8 a game and Napoli's back line is patched up. A draw suits neither side, since Napoli are on their worst start since 2000/01 and Atalanta are chasing Europe at home."
     }
    ]
   },
