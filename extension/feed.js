@@ -24,9 +24,12 @@ var MCX = (function () {
     }
     return null;
   };
-  const BAD = /Alternative|Statistic|Team vs Player|Corners|Cards|Bookings|Esport|eSport|Cyber|FIFA\.|eFootball|Fantasy|Special|Short|Penalt|Women|U1\d|U2\d|Reserve|Youth|Amateur/i;
+  // Leagues that are not real football matches (stat specials, player duels, esports). Everything else is kept:
+  // every real league, women's and youth included.
+  const BAD = /Alternative|Statistic|Team vs Player|Duel of the players|Esport|eSport|Cyber|FIFA\.|eFootball|Fantasy|Special|Simulated|Virtual|Short Football|Penalty Shootout|Long-term/i;
   const TOP = [/England\. Premier League$/, /Spain\. La ?Liga$/, /Italy\. Serie A$/, /Germany\. Bundesliga$/, /France\. Ligue 1$/, /Champions League/, /Europa League/, /Conference League/, /England\. (FA Cup|EFL Cup|League Cup|Carabao|Championship|Community Shield)/, /Spain\. (Copa del Rey|Super ?Cup)/, /Italy\. (Coppa Italia|Super ?Cup|Cup)/, /Germany\. (DFB|Cup|Super ?Cup)/, /France\. (Coupe de France|Cup|Super ?Cup)/, /Saudi Arabia\./, /Egypt\./, /CAF|Confederation Cup/, /Africa(n)? Cup of Nations|AFCON/, /World Cup/, /Asian Cup/, /Nations League/, /European Championship|EURO \d|Euro \d/, /Netherlands\. Eredivisie$/, /Portugal\. Primeira/, /Turkey\. Super/, /Club Friendlies|International|National Teams/];
-  const rank = name => { if (BAD.test(name || '')) return 99; const i = TOP.findIndex(r => r.test(name || '')); return i < 0 ? 99 : i; };
+  // 0.. for the main leagues (refreshed first), 50 for every other real league, 99 for non-matches.
+  const rank = name => { if (BAD.test(name || '')) return 99; const i = TOP.findIndex(r => r.test(name || '')); return i < 0 ? 50 : i; };
   // Prices from one game's eventGroups. The main line of each market is marked isCenter; we keep every line.
   function prices(groups, m, k, t, at) {
     for (const g of groups || []) for (const col of g.events || []) for (const e of col) {
@@ -45,7 +48,7 @@ var MCX = (function () {
   function game(g, live, url, at) {
     if (!g || !g.opponent1 || !g.opponent2 || (g.sport && g.sport.id !== 1)) return null;
     const h = g.opponent1.fullName || '', a = g.opponent2.fullName || '', l = (g.liga && g.liga.name) || '';
-    if (!h || !a || /[()]/.test(h + a) || BAD.test(l)) return null;
+    if (!h || !a || /\((corners|cards|bookings|shots|offsides|fouls|throw|goal kicks|stat|special)/i.test(h + a) || BAD.test(l)) return null; // pseudo-games, not real teams
     const m = {}, k = {}, t = {}; prices(g.eventGroups, m, k, t, at); prices(g.centralBlockEventGroups, m, k, t, at);
     const sc = g.scores || {};
     return { id: g.id, cid: g.constId, h, a, s: g.startTs, l, lid: g.liga && g.liga.id, live: !!live,
@@ -68,6 +71,18 @@ var MCX = (function () {
     for (const sec of menu || []) for (const sp of sec.sports || []) if (sp.id === 1) for (const l of sp.ligas || []) for (const x of (l.subLigas || [l])) if (x.id && !out.has(x.id)) out.set(x.id, x); // countries group their leagues in subLigas
     return [...out.values()].map(l => [rank(l.name), l]).filter(x => x[0] < 99).sort((x, y) => x[0] - y[0]).map(x => x[1]);
   }
-  return { code, game, events, merge, qs, ligas, rank, BAD };
+  // Every market 1xBet lists for one game, sub-games included (1st half, corners, cards, shots...), exactly as the feed
+  // gives it: one row per price {s: sub-game name, sid: sub-game id, g: groupId, t: type, p: line, pp: line as 1xBet prints it, cf}.
+  // The app names each row from 1xBet's own market dictionary. Market id = "<sid>/<g>-<t>[-<p>]".
+  function full(j) {
+    const subs = [{ s: 'Regular time', sid: j.id, groups: j.eventGroups }, ...(j.subGamesForMainGame || []).map(x => ({ s: x.subGameName || 'Sub-game', sid: x.id, groups: x.eventGroups }))];
+    const rows = [];
+    for (const sub of subs) for (const g of sub.groups || []) for (const col of g.events || []) for (const e of col) {
+      if (!(e.cf > 1)) continue;
+      rows.push({ s: sub.s, sid: sub.sid, g: g.groupId, t: e.type, p: e.parameter == null ? null : +e.parameter, pp: ((e.eventParams && e.eventParams.params) || []).join(' '), cf: e.cf });
+    }
+    return rows;
+  }
+  return { code, game, events, merge, qs, ligas, rank, full, BAD };
 })();
 if (typeof module !== 'undefined') module.exports = MCX;
