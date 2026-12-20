@@ -1,0 +1,30 @@
+name: 1xBet odds
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+  push:
+    paths: ['tools/xbet_odds.py', '.github/workflows/xbet-odds.yml']
+permissions:
+  contents: write
+concurrency:
+  group: xbet-odds
+  cancel-in-progress: false
+jobs:
+  odds:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pull 1xBet prices every 3 minutes for about 9 minutes
+        run: |
+          end=$((SECONDS+540))
+          while [ $SECONDS -lt $end ]; do
+            mkdir -p /tmp/out
+            if python3 tools/xbet_odds.py /tmp/out/xbet.json; then
+              (cd /tmp/out && rm -rf .git && git init -q -b odds && git add xbet.json \
+                && git -c user.name=match-centre-bot -c user.email=match-centre-bot@users.noreply.github.com commit -qm "1xBet odds $(date -u +%H:%M)" \
+                && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" odds)
+            fi
+            sleep 170
+          done
