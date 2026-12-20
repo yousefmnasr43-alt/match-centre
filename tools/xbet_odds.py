@@ -83,7 +83,7 @@ def main(hours=54):
     now, todo = time.time(), []
     def lst(c):
         try:
-            return [(c, g) for g in get('Get1x2_VZip?sports=1&champs=%d&count=100&mode=4&getEmpty=true' % c['LI']) or []]
+            return [(c, g) for g in get('Get1x2_VZip?sports=1&champs=%d&count=50&mode=4&getEmpty=true' % c['LI']) or []]
         except Exception as e:
             print('champ fail', c.get('L'), e, file=sys.stderr)
             return []
