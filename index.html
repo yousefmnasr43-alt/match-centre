@@ -462,6 +462,7 @@ function applyXB(){
     let best=null,bs=0;
     for(const g of pool){if(g.start&&Math.abs(g.start*1000-e.ts)>3*3600e3)continue;const a=tsim(e.home.name,g.home),b=tsim(e.away.name,g.away);if(!a||!b)continue;const sc=a+b+(Math.abs(g.start*1000-e.ts)<20*60e3?1:0);if(sc>bs){bs=sc;best=g}}
     if(!best)continue;const x=best.m;
+    if(x['1']&&x.X&&x['2']){if(!x.DNB1)x.DNB1=+(x['1']*(1-1/x.X)).toFixed(2);if(!x.DNB2)x.DNB2=+(x['2']*(1-1/x.X)).toFixed(2)} // draw no bet from 1xBet's own 1X2 when the feed doesn't list it
     if(e.state==='pre'&&(!best.start||best.start*1000>Date.now()-60e3)){e.xb=x;xbPre[e.id]=x;if(x['1']&&x.X&&x['2'])e.odds=xbOdds(x)}
     else if(e.state==='in'&&!best.bk)e.xbLive=x;
   }
@@ -1013,7 +1014,7 @@ function freshLeg(l){
   return l;
 }
 const freshSlip=sl=>({...sl,legs:sl.legs.map(freshLeg)});
-const srcTxt=l=>l.src==='xb'?'1xBet now':l.src==='dk'?'DraftKings (no 1xBet price yet)':l.src==='est'?'estimate from DraftKings':l.src==='research'?'research price':'';
+const srcTxt=l=>l.src==='xb'?'1xBet now':l.src==='dk'?'DraftKings (no 1xBet price yet)':l.src==='est'?'estimate from DraftKings':l.src==='research'?'Claude\'s research price (1xBet prices not loaded: see My bets)':'';
 function slipStarted(sl){return sl.legs.some(l=>{const e=l.eid&&events.get(l.eid);return e&&e.state!=='pre'})}
 function livePicks(){
   return [...events.values()].filter(e=>e.state==='in').map(e=>({e,picks:betIdeas(e)})).sort((x,y)=>(y.picks.length?1:0)-(x.picks.length?1:0)||(y.picks[0]?.p||0)-(x.picks[0]?.p||0));
