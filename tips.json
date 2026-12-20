@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T08:42:18Z",
+ "updated": "2026-12-20T11:04:45Z",
  "days": {
   "2026-12-20": {
    "notes": "Sunday 20 Dec. Strongest edges: Málaga are in freefall (Rayo), Getafe can't score (unders), Union's 5-game losing run (Hoffenheim), and Bundesliga relegation goals at Schalke. Check lineups an hour before for Dunk (Brighton), Zubimendi (Arsenal) and Mbappé (Madrid). Morning update: Zubimendi expected back for Arsenal (Saka out), Napoli lose 4 defenders/keeper so Atalanta added; skip Torino v Cagliari and Venezia v Monza (coin flips, no edge).",
@@ -376,7 +376,26 @@
      "why": "Fiorentina are a point above the drop with one home league win all season and ship about 2 a game at home. Bologna are depleted (Ferguson, Orsolini, Holm, Vitik out) but still 10 points better and lost only once in 8 before Como. ~66%, take 1.45+. Kicks off 13:30 Cairo."
     }
    ],
-   "live": []
+   "live": [
+    {
+     "match": "Fiorentina v Bologna",
+     "eid": "401874836",
+     "at": "13:05 Cairo · KO 13:30",
+     "bet": "Both teams to score – Yes",
+     "minOdds": 1.7,
+     "tag": "Pre-match",
+     "why": "Fiorentina have kept zero clean sheets and BTTS has landed in every home game (conceding ~2 per home match), while Bologna have 13 pts from 8 away games. Mastantuono and Pellegrino (6 goals) are back for Fiorentina."
+    },
+    {
+     "match": "Fiorentina v Bologna",
+     "eid": "401874836",
+     "at": "13:05 Cairo · KO 13:30",
+     "bet": "Bologna +0.5 Asian handicap (X2)",
+     "minOdds": 1.65,
+     "tag": "Pre-match",
+     "why": "Fiorentina sit a point above the drop with one home league win all season and have lost 3 of their last 4; Bologna have their best away start this century (13 pts from 8). Market moved toward Fiorentina (2.25 to 2.10), so Bologna's side is better value now; Ferguson and Orsolini are out for Bologna."
+    }
+   ]
   },
   "2026-12-21": {
    "notes": "Monday 21 Dec early picks (re-check team news Monday morning): Al Riyadh v Al Hilal 16:45, Al Ittihad v Al Shabab 19:00, Chelsea v Villa and Athletic v Betis 22:00 Cairo. Al Shabab drifted in from +285 to +195 (won 5 of 6); Al Ittihad winless in 3.",
