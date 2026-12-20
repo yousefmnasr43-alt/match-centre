@@ -10,8 +10,15 @@ jobs:
       - run: |
           UA='Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Mobile Safari/537.36'
           B=https://1xbet.com/service-api
-          echo "=== CORS line"; curl -s -m 20 -A "$UA" -H 'Origin: https://yousefmnasr43-alt.github.io' -D - -o /dev/null "$B/LineFeed/Get1x2_VZip?sports=1&count=5&lng=en&mode=4&country=1&getEmpty=true" | grep -i "access-control\|^HTTP"
-          echo "=== live"; curl -s -m 20 -A "$UA" -w "\n%{http_code}\n" "$B/LiveFeed/Get1x2_VZip?sports=1&count=3&lng=en&mode=4&country=1&getEmpty=true" | head -c 600; echo
-          echo "=== champs"; curl -s -m 20 -A "$UA" "$B/LineFeed/GetChampsZip?sport=1&lng=en&country=1" | python3 -c "import json,sys;d=json.load(sys.stdin);v=d.get('Value') or [];print(len(v));[print(c.get('LI'),c.get('L'),c.get('GC')) for c in v if any(k in (c.get('L') or '') for k in ['England. Premier','Spain. La Liga','Saudi','Italy. Serie A','Germany. Bundesliga','France. Ligue 1','UEFA','CAF'])]" | head -40
-          echo "=== game"; curl -s -m 20 -A "$UA" "$B/LineFeed/GetGameZip?id=777074198&lng=en&isSubGames=true&GroupEvents=true&countevents=250&grMode=4&partner=1&topGroups=&country=1" | head -c 1500; echo
-          echo "=== champ games"; curl -s -m 20 -A "$UA" "$B/LineFeed/Get1x2_VZip?sports=1&champs=88637&count=50&lng=en&mode=4&country=1&getEmpty=true" | python3 -c "import json,sys;d=json.load(sys.stdin);[print(g.get('I'),g.get('O1'),'-',g.get('O2'),g.get('S'),[ (e['T'],e['C'],e.get('P')) for e in g.get('E',[])][:12]) for g in d.get('Value',[])[:6]]"
+          for q in "sports=1&count=3&lng=en&mode=4&country=1&partner=1&getEmpty=true" "sports=1&count=3&lng=en&gr=70&mode=4&country=1&partner=1&getEmpty=true&noFilterBlockEvent=true" "sports=1&count=3&lng=en&mode=4&country=1&partner=1&getEmpty=true&virtualSports=true"; do
+            echo "=== live $q"; curl -s -m 20 -A "$UA" -w "\n%{http_code}\n" "$B/LiveFeed/Get1x2_VZip?$q" | head -c 400; echo; done
+          echo "=== live champs"; curl -s -m 20 -A "$UA" -w "\n%{http_code}\n" "$B/LiveFeed/GetChampsZip?sport=1&lng=en&country=1&partner=1" | head -c 300; echo
+          echo "=== game groups"; curl -s -m 20 -A "$UA" "$B/LineFeed/GetGameZip?id=777077241&lng=en&isSubGames=true&GroupEvents=true&countevents=500&grMode=4&partner=1&topGroups=&country=1" > /tmp/g.json
+          python3 - <<'PY'
+          import json
+          d=json.load(open('/tmp/g.json'))['Value']
+          print('keys',list(d.keys())[:40])
+          for g in d.get('GE',[]):
+              ev=[(e['T'],e.get('P'),e['C']) for col in g['E'] for e in col]
+              print('G',g['G'],'GS',g.get('GS'),ev[:14])
+          PY
