@@ -478,7 +478,12 @@ function XBL(APP){
       else if(t===180)put('BTTS-Y',c);else if(t===181)put('BTTS-N',c);else if(t===9||t===3827)put('O'+f(v),c);else if(t===10||t===3828)put('U'+f(v),c);
       else if(t===7||t===3829){if(!v)put('DNB1',c);if(ah)put('AH1:'+f(v),c)}else if(t===8||t===3830){if(!v)put('DNB2',c);if(ah)put('AH2:'+f(v),c)}
       else if(t===11)put('HO:'+f(v),c);else if(t===12)put('HU:'+f(v),c);else if(t===13)put('AO:'+f(v),c);else if(t===14)put('AU:'+f(v),c)}return o};
-  const good={};const disc=()=>{const seen=performance.getEntriesByType('resource').map(e=>e.name).filter(u=>u.startsWith(location.origin)&&/feed/i.test(u));let pre=null,extra='';for(const u of seen){const m=u.match(/^(.*\/)(LiveFeed|LineFeed)\/[^/?]+\?(.*)$/i);if(m){pre=m[1];const q=new URLSearchParams(m[3]);const keep=['partner','gr','country','lng','ref','tz','virtualSports','noFilterBlockEvent'];extra=keep.filter(k=>q.has(k)).map(k=>'&'+k+'='+encodeURIComponent(q.get(k))).join('');break}}return {pre,extra,seen:seen.slice(0,4).map(u=>u.slice(location.origin.length,location.origin.length+70))}};
+  const good={};const SEEN=window.__mcxSeen||(window.__mcxSeen=new Set());try{performance.setResourceTimingBufferSize(5000)}catch{}
+  try{if(!window.__mcxHook){window.__mcxHook=1;const of=window.fetch;window.fetch=function(u,...a){try{SEEN.add(String(u&&u.url||u))}catch{}return of.call(this,u,...a)};const oo=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u,...a){try{SEEN.add(String(u))}catch{}return oo.call(this,m,u,...a)}}}catch{}
+  const disc=()=>{const abs=u=>{try{return new URL(u,location.href).href}catch{return ''}};const all=[...new Set([...performance.getEntriesByType('resource').map(e=>e.name),...[...SEEN].map(abs)])].filter(Boolean);
+    let pre=null,extra='';for(const u of all){const m=u.match(/^(.*\/)(LiveFeed|LineFeed)\/[^/?]+\?(.*)$/i);if(m){pre=m[1];const q=new URLSearchParams(m[3]);const keep=['partner','gr','country','lng','ref','tz','virtualSports','noFilterBlockEvent'];extra=keep.filter(k=>q.has(k)).map(k=>'&'+k+'='+encodeURIComponent(q.get(k))).join('');break}}
+    const api=all.filter(u=>!/\.(js|css|png|jpe?g|svg|gif|webp|woff2?|ico)(\?|$)/i.test(u)&&/api|feed|line|live|zip|odds|event|game|champ|sport/i.test(u)).map(u=>u.replace(/^https?:\/\//,'').slice(0,90));
+    return {pre,extra,seen:[...new Set(api)].slice(0,6)}};
   const get=async(feed,p)=>{let err;const d=disc(),q2=d.extra?d.extra.replace(/&lng=[^&]*/,'')+'&lng=en':Q;for(const b of good[feed]?[good[feed]]:[...(d.pre?[d.pre+feed+'/']:[]),location.origin+'/service-api/'+feed+'/',location.origin+'/'+feed+'/']){try{const r=await fetch(b+p+(good[feed]?good.q:q2),{headers:{accept:'application/json'}});if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();good[feed]=b;good.q=q2;return j.Value}catch(e){err=e}}const dd=disc();throw new Error((err&&err.message||err)+(dd.seen.length?'; page uses '+dd.seen.join(' , '):'; no feed calls seen on this page, open live football first'))};
   const bx=document.createElement('div');bx.style.cssText='position:fixed;left:10px;bottom:10px;z-index:2147483647;background:#111827;color:#fff;font:14px/1.35 system-ui,sans-serif;padding:10px 12px;border-radius:10px;max-width:320px;box-shadow:0 4px 18px rgba(0,0,0,.4)';
   const say=(t,warn)=>{bx.innerHTML='<b style="color:'+(warn?'#fca5a5':'#86efac')+'">Match centre</b> '+t+' <button style="margin-left:6px;background:#374151;color:#fff;border:0;border-radius:6px;padding:3px 8px">Stop</button>';bx.querySelector('button').onclick=stop};
@@ -510,7 +515,7 @@ function XBL(APP){
   const t=setInterval(()=>{if(w&&w.closed){stop();return}run()},30000);
   function stop(){clearInterval(t);window.removeEventListener('message',onmsg);bx.remove();window.__mcx=null}
   window.__mcx=()=>{if(!w||w.closed)open();else try{w.focus()}catch{}run()};
-  open();run();
+  open();if(disc().pre)run();else{say('learning how this 1xBet page loads odds…');setTimeout(run,6000)}
 }
 let xbl=ls.get('mc-xbl',null); // {at,src,games:[{home,away,start,sc,m}]}
 const xblFresh=()=>xbl&&Date.now()-xbl.at<3*60e3;

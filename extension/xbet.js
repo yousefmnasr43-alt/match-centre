@@ -16,7 +16,12 @@
     return o;
   };
   const good = {};
-  const disc=()=>{const seen=performance.getEntriesByType('resource').map(e=>e.name).filter(u=>u.startsWith(location.origin)&&/feed/i.test(u));let pre=null,extra='';for(const u of seen){const m=u.match(/^(.*\/)(LiveFeed|LineFeed)\/[^/?]+\?(.*)$/i);if(m){pre=m[1];const q=new URLSearchParams(m[3]);const keep=['partner','gr','country','lng','ref','tz','virtualSports','noFilterBlockEvent'];extra=keep.filter(k=>q.has(k)).map(k=>'&'+k+'='+encodeURIComponent(q.get(k))).join('');break}}return {pre,extra,seen:seen.slice(0,4).map(u=>u.slice(location.origin.length,location.origin.length+70))}};
+  const SEEN=window.__mcxSeen||(window.__mcxSeen=new Set());try{performance.setResourceTimingBufferSize(5000)}catch{}
+  try{if(!window.__mcxHook){window.__mcxHook=1;const of=window.fetch;window.fetch=function(u,...a){try{SEEN.add(String(u&&u.url||u))}catch{}return of.call(this,u,...a)};const oo=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u,...a){try{SEEN.add(String(u))}catch{}return oo.call(this,m,u,...a)}}}catch{}
+  const disc=()=>{const abs=u=>{try{return new URL(u,location.href).href}catch{return ''}};const all=[...new Set([...performance.getEntriesByType('resource').map(e=>e.name),...[...SEEN].map(abs)])].filter(Boolean);
+    let pre=null,extra='';for(const u of all){const m=u.match(/^(.*\/)(LiveFeed|LineFeed)\/[^/?]+\?(.*)$/i);if(m){pre=m[1];const q=new URLSearchParams(m[3]);const keep=['partner','gr','country','lng','ref','tz','virtualSports','noFilterBlockEvent'];extra=keep.filter(k=>q.has(k)).map(k=>'&'+k+'='+encodeURIComponent(q.get(k))).join('');break}}
+    const api=all.filter(u=>!/\.(js|css|png|jpe?g|svg|gif|webp|woff2?|ico)(\?|$)/i.test(u)&&/api|feed|line|live|zip|odds|event|game|champ|sport/i.test(u)).map(u=>u.replace(/^https?:\/\//,'').slice(0,90));
+    return {pre,extra,seen:[...new Set(api)].slice(0,6)}};
   const get = async (feed, p) => {
     let err; const d = disc(), q2 = d.extra ? d.extra.replace(/&lng=[^&]*/, '') + '&lng=en' : Q;
     for (const b of good[feed] ? [good[feed]] : [...(d.pre ? [d.pre + feed + '/'] : []), location.origin + '/service-api/' + feed + '/', location.origin + '/' + feed + '/']) {
