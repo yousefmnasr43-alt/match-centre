@@ -305,11 +305,21 @@ async function refresh(full){
     await loadLiveStats();
     await loadTips();
     await loadXB();applyXB();
+    if(addQ)await doAddBet();
     const ok=rs.reduce((s,r)=>s+r.ok,0);
     if(ok){lastOk=Date.now();failing=0}else failing++;
   }catch{failing++}
   loading=false;render();
 }
+// ============ Add a bet from a link (#addbet=…), e.g. one Claude logs for you from a screenshot ============
+let addQ=null;
+async function doAddBet(){const q=addQ;addQ=null;
+  if(q.ref&&bets.some(b=>b.ref===q.ref)){toast('That bet is already in My bets');return}
+  const legs=[];for(const l of q.legs||[]){if(l.d&&!dayState[l.d]?.loaded){try{await loadDay(l.d,true)}catch{}}
+    const e=findEvent(l.h+' '+l.a,l.d?[l.d]:[]);
+    if(e&&tsim(e.away.name,l.h)>tsim(e.home.name,l.h))l.m=l.m.replace(/^(AH|DNB|WTN)([12])/,(x,a,b)=>a+(b==='1'?'2':'1')).replace(/^1X$/,'X2_').replace(/^X2$/,'1X').replace('X2_','X2').replace(/^([12])$/,x=>x==='1'?'2':'1');
+    legs.push(e?{eid:e.id,slug:e.slug,m:l.m,label:mLabel(e,l.m),price:+l.price,p:findMk(e,l.m)?.p,home:e.home.short,away:e.away.short,league:e.league,ts:e.ts}:{label:l.label||l.m,price:+l.price,home:l.h,away:l.a,m:undefined})}
+  bets.push({id:'b'+Date.now().toString(36),at:Date.now(),name:'1xBet '+(q.ref||'bet'),legs,stake:+q.stake,odds:q.odds||'',ref:q.ref||''});saveBets();tab='bets';render();toast(`Added your bet ${q.ref||''}: ${legs.length} legs, ${q.stake} EGP`)}
 // ============ Claude's tips (tips.json in this site, written by Claude's scheduled research) ============
 // ============ 1xBet prices (pulled every few minutes by a GitHub job into the odds branch) ============
 let xbGames=[],xbAt=0,xbUpdated='';
@@ -1179,6 +1189,7 @@ document.addEventListener('click',e=>{const id=e.target.id;
 {const k=/#oa=([A-Za-z0-9]+)/.exec(location.hash);if(k){oaKey=k[1];ls.set('mc-oddskey',oaKey);tab='bets';history.replaceState(null,'',location.pathname+location.search)}}
 {const m=/#sync=([^&]+)/.exec(location.hash);if(m){try{const o=JSON.parse(atob(decodeURIComponent(m[1])));if(o.t){sync={token:o.t,gist:o.g||undefined};ls.set('mc-sync',sync);tab='bets'}if(o.k){oaKey=o.k;ls.set('mc-oddskey',o.k)}}catch{}history.replaceState(null,'',location.pathname+location.search)}}
 window.addEventListener('message',ev=>{const d=ev.data;if(d&&d.mcx)takeXBL(d.mcx,!!xbl)});
+{const m=/#addbet=([^&]+)/.exec(location.hash);if(m){try{addQ=JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(m[1])))))}catch{}history.replaceState(null,'',location.pathname+location.search)}}
 {const m=/#xbl=([^&]+)/.exec(location.hash);if(m){if(m[1]==='wait'){try{window.opener&&window.opener.postMessage({mcxReady:1},'*')}catch{}}else{try{takeXBL(JSON.parse(decodeURIComponent(m[1])))}catch{}}tab='slips';history.replaceState(null,'',location.pathname+location.search)}}
 setInterval(()=>{if(!document.hidden)syncNow()},30e3);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncNow()});
@@ -1217,6 +1228,29 @@ async function ocr(file){
   return parts.join('\n');
 }
 const num=v=>v==null?null:parseFloat(String(v).replace(',','.'));
+// 1xBet's printed bet slip: "Bet slip № …", a Date/Time | Event | Selection | Odds table, "Overall odds: 3.222", "Overall : 10.00 EGP" (the stake)
+async function parsePrinted(lines,all){
+  const ref=(all.match(/bet\s*slip\s*\S{0,3}\s*(\d{8,13})/i)||all.match(/\b(\d{10,13})\b/)||[])[1]||'';
+  const odds=num((all.match(/overall\s*odds\s*:?\s*([\d.,]+)/i)||[])[1]);
+  const stake=num((all.match(/overall\s*:\s*([\d.,]+)/i)||[])[1]);
+  const y=new Date().getFullYear(),dates=[...new Set([...all.matchAll(/\b(\d{2})\/(\d{2})(?:\/(\d{4}))?\s+\d{1,2}:\d{2}/g)].map(m=>`${m[3]||y}-${m[2]}-${m[1]}`))];
+  for(const d of dates)if(!dayState[d]?.loaded){try{await loadDay(d,true)}catch{}}
+  // each leg starts at "<event no> : Football" and runs to the next one
+  const starts=[];lines.forEach((l,i)=>{if(/\d{5,7}\s*:\s*\w/.test(l)&&!/winnings|overall/i.test(l))starts.push(i)});
+  const end=lines.findIndex(l=>/potential\s*winnings|overall/i.test(l));
+  const legs=starts.map((st,k)=>{const b=lines.slice(Math.max(0,st-1),k+1<starts.length?starts[k+1]:end<0?lines.length:end).join(' ');
+    const c=b.replace(/\s+/g,'');let code=null;
+    const h=c.match(/Handica?p?([12])\(?([-+]?)(\d+(?:\.\d+)?)\)/i)||(/handica/i.test(c)&&c.match(/p([12])\(([-+]?)/i)&&[0,c.match(/p([12])\(/i)[1],c.match(/p[12]\(([-+]?)/i)[1],([...c.matchAll(/(\d(?:\.\d{1,2})?)\)/g)].pop()||[])[1]]);if(h&&h[3])code=`AH${h[1]}:${h[2]==='-'?'-':''}${+h[3]}`;
+    else{const t=b.match(/total\s*(over|under)\s*\(?\s*(\d+(?:\.\d)?)/i);if(t)code=(/over/i.test(t[1])?'O':'U')+(+t[2]);
+      else if(/\bW1\b/.test(b))code='1';else if(/\bW2\b/.test(b))code='2';else if(/both teams to score\W+yes/i.test(b))code='BTTS-Y';else if(/both teams to score\W+no/i.test(b))code='BTTS-N';else if(/\b1X\b/.test(b))code='1X';else if(/\bX2\b/.test(b))code='X2'}
+    const pr=[...b.matchAll(/(?<![\d.(])(\d{1,2}\.\d{2,3})(?![\d)])/g)].map(m=>+m[1]).filter(v=>v>1&&v<100);
+    const e=findEvent(b.replace(/\d{5,7}\s*:|football|handica\w*/gi,' '),dates);
+    const price=pr.length?pr[pr.length-1]:null;
+    return e&&code?{eid:e.id,slug:e.slug,m:code,label:mLabel(e,code),price,home:e.home.short,away:e.away.short,league:e.league,ts:e.ts,src:b.slice(0,80)}:{label:b.slice(0,60),price,home:e?e.home.short:'',away:e?e.away.short:'',src:b.slice(0,80),eid:e?.id,slug:e?.slug,m:code||undefined}});
+  // one leg's odds unreadable: work it out from the overall odds
+  const miss=legs.filter(l=>!l.price);if(odds&&miss.length===1&&legs.length>1)miss[0].price=+(odds/legs.filter(l=>l.price).reduce((a,l)=>a*l.price,1)).toFixed(3);
+  return {ref,odds,stake,legs};
+}
 function mapMarket(t){
   const s=t.toLowerCase().replace(/\s+/g,' ');
   const n=(s.match(/[-+]?\d+(?:[.,]\d+)?/g)||[]).map(num);
@@ -1237,6 +1271,7 @@ function findEvent(block,dates=[]){
 }
 async function parseShot(text){
   const lines=text.split('\n').map(x=>x.trim()).filter(Boolean),all=lines.join('\n');
+  if(/bet\s*slip/i.test(all)&&/overall/i.test(all))return parsePrinted(lines,all);
   const ref=(all.match(/(?:№|N[o°º]?|#)\s*(\d{8,13})/)||all.match(/\b(\d{10,13})\b/)||[])[1]||'';
   // a label then its number, on the same line or the next one ("Stake 50 EGP", "Bet amount\n50", "Total odds: 3.45")
   const NUMLN=/^[^a-z]*\d[\d\s.,]*\s*[^a-z0-9]{0,8}(egp|e£)?[^a-z0-9]{0,4}$/i;
@@ -1250,7 +1285,7 @@ async function parseShot(text){
   if(odds2==null||stake==null){const head=lines.slice(0,25),lab=[];head.forEach((l,i)=>{const t=l.replace(/[:\s]+$/,'');if(/^(odds|coef\w*|total odds)$/i.test(t))lab.push(['o',i]);else if(/^(stake|bet amount|amount)$/i.test(t))lab.push(['s',i]);else if(/^(potential (winnings|win)|possible win\w*|payout)$/i.test(t))lab.push(['w',i])});
     if(lab.length>=2){const vals=[];for(let i=lab[lab.length-1][1]+1;i<head.length&&vals.length<lab.length;i++){if(NUMLN.test(head[i]))vals.push(n1(head[i]))}
       lab.forEach(([k],j)=>{const v=vals[j];if(v==null)return;if(k==='o'&&odds2==null&&isOdd(v))odds2=v;if(k==='s'&&stake==null&&v>0)stake=v})}}
-  if(stake==null){const m=all.match(/(\d[\d\s.,]*)\s*(?:EGP|E£|جنيه|ج\.م)/i);if(m)stake=n1(m[1])}
+  if(stake==null){for(const l of lines){if(/winning|payout|possible/i.test(l))continue;const m=l.match(/(\d[\d\s.,]*)\s*(?:EGP|E£|جنيه|ج\.م)/i);if(m){stake=n1(m[1]);break}}}
   const dates=[...new Set([...all.matchAll(/(\d{2})[./](\d{2})[./](\d{4})/g)].map(m=>`${m[3]}-${m[2]}-${m[1]}`))];
   for(const d of dates)if(!dayState[d]?.loaded){$('shotmsg').textContent='Finding those matches…';try{await loadDay(d,true)}catch{}}
   const MK=/^(.*?(?:1x2|double chance|both teams|total|handicap|draw no bet|correct score|result|w1|w2)[^\n]*?)\s+(\d{1,3}(?:[.,]\d{1,3})?)\s*$/i;
