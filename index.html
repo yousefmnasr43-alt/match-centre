@@ -186,6 +186,11 @@ input,select,textarea{background:var(--card);border-color:var(--line);border-rad
  #top .nav button[aria-current=page]{box-shadow:inset 0 3px 0 var(--acc)}
  #slipbar{bottom:66px}#toast{bottom:140px}body{padding-bottom:160px}
 }
+/* live tips side column (desktop) */
+@media(min-width:1200px){#top .wrap{max-width:1500px}}
+main.has-side{max-width:1500px;display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:28px;align-items:start}
+#side{position:sticky;top:96px;max-height:calc(100vh - 112px);overflow:auto;margin-top:22px;scrollbar-width:thin}
+#side .card{margin:0}#side .leg{grid-template-columns:minmax(0,1fr)}#side .leg .s{justify-self:start}
 /* sections */
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0 4px}
 .kpis div{background:var(--card2);border-radius:14px;padding:14px 16px}
@@ -233,7 +238,7 @@ input,select,textarea{background:var(--card);border-color:var(--line);border-rad
 </nav>
 <p class="feed" id="feed" role="status">Connecting…</p>
 </div></header>
-<main class="wrap">
+<main class="wrap"><div class="mainc">
 <div class="chips" id="days" aria-label="Day"></div>
 <section id="v-matches"><h1 class="pt">Matches</h1>
 <div class="bar"><div class="chips" id="filters" style="padding:0"></div><input id="q" type="search" placeholder="Find a team" style="max-width:220px" aria-label="Find a team"></div>
@@ -266,7 +271,7 @@ input,select,textarea{background:var(--card);border-color:var(--line);border-rad
 <h2 style="margin-top:22px">Open</h2><div id="open"></div>
 <h2 style="margin-top:22px">Settled</h2><div id="settled"></div>
 </section>
-</main>
+</div><aside id="side" hidden></aside></main>
 <div id="slipbar" hidden><div class="wrap"><div><strong id="sb-n"></strong><p style="font-size:13px;opacity:.8" id="sb-o"></p></div><button id="sb-open">Open slip</button></div></div>
 <div id="sheet" hidden><div class="wrap">
 <div class="row" style="justify-content:space-between"><h2>Your slip</h2><button class="sm" id="sh-close">Close</button></div>
@@ -576,7 +581,9 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-goxbl]')){tab='
 let tips={days:{}};
 async function loadTips(){try{const r=await fetch('tips.json?'+Date.now(),{cache:'no-store'});if(r.ok){tips=await r.json();for(const [d,v] of Object.entries(tips.days||{}))if(Array.isArray(v.slips))RESEARCH[d]=v.slips}}catch{}}
 const matchTips=e=>(tips.days?.[e.day]?.live||[]).filter(t=>t.eid?String(t.eid)===e.id:(t.match||'').toLowerCase().includes(e.home.short.toLowerCase())||(t.match||'').toLowerCase().includes(e.home.name.toLowerCase()));
-function tipsBox(){
+const WIDE=matchMedia('(min-width:1200px)');WIDE.addEventListener?.('change',()=>render());
+function tipsBox(force){
+  if(WIDE.matches&&!force)return '';
   const d=tips.days?.[sel];const list=(d?.live||[]).slice().sort((a,b)=>String(b.at).localeCompare(String(a.at)));
   if(!list.length&&!d?.notes)return '';
   return `<section class="card"><div class="ch" style="grid-template-columns:minmax(0,1fr)"><h3>Claude's live tips</h3><p class="dim">From web research on live commentary, stats and analysts. Updated ${tips.updated?esc(hm.format(new Date(tips.updated))):''}.${d?.notes?' '+esc(d.notes):''}</p></div>${list.slice(0,12).map(t=>`<div class="leg"><div><strong>${esc(t.bet)}</strong><p class="dim">${esc(t.match||'')}${t.at?' · '+esc(t.at):''}</p></div><div class="s">${esc(t.tag||'Tip')}</div>${t.why?`<p class="why">${esc(t.why)}</p>`:''}</div>`).join('')}</section>`;
@@ -1156,6 +1163,7 @@ function render(){
   if(tab==='matches')renderMatches();else if(tab==='slips')renderSlips();else renderBets();
   renderBar();
   navSync();
+  {const sd=$('side'),h=WIDE.matches&&tab!=='bets'?tipsBox(1):'';sd.hidden=!h;if(sd.dataset.h!==h){sd.innerHTML=h;sd.dataset.h=h}document.querySelector('main').classList.toggle('has-side',!!h)}
 }
 function navSync(){
   const LV=tab==='slips'&&['picks','lslips','started','watch'].includes(slipView),cur=tab==='matches'?'matches':tab==='bets'?'bets':LV?'slips:picks':'slips:slips';
