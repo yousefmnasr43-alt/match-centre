@@ -157,6 +157,7 @@ label{display:grid;gap:4px;font-size:13px;font-weight:600}
 <section id="v-bets" hidden>
 <div class="card" style="padding:14px" id="sync"></div>
 <div class="card" style="padding:14px" id="oddsapi"></div>
+<div class="card" style="padding:14px" id="xblcard"></div>
 <div class="tiles" id="tiles"></div>
 <div class="card" style="padding:14px" id="shot"><h3>Add a bet from a screenshot</h3>
 <p class="dim">Copy a screenshot of your 1xBet bet details and paste it here (Ctrl+V, or long-press and Paste), or pick the image. The app reads the legs, odds, stake and bet ID, and starts tracking them live.</p>
@@ -334,10 +335,13 @@ function xbOdds(x){let sp=null,bd=9;for(const l of [-2.5,-1.5,-.5,.5,1.5,2.5])if
   const line=x['O2.5']&&x['U2.5']?2.5:[1.5,3.5,2.25,2.75].find(l=>x['O'+l]&&x['U'+l])??null;
   return {h:x['1'],d:x.X,a:x['2'],line,over:line!=null?x['O'+line]:null,under:line!=null?x['U'+line]:null,sp,spH:sp!=null?x['AH1:'+sp]:null,spA:sp!=null?x['AH2:'+(-sp)]:null}}
 const ntok=s=>new Set(String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\b(fc|cf|afc|sc|ac|cd|ud|sv|club|de|the|and|calcio|1\.)\b/g,' ').split(/[^a-z0-9]+/).filter(w=>w.length>=3));
-const tsim=(a,b)=>{const A=ntok(a),B=ntok(b);let n=0;for(const w of A)if(B.has(w)||[...B].some(x=>x.startsWith(w)||w.startsWith(x)))n++;return n};
+const tsim=(a,b)=>{const A=ntok(a),B=ntok(b);let n=0;for(const w of A)if(B.has(w)||[...B].some(x=>x.startsWith(w)||w.startsWith(x)||(w.length>=5&&x.length>=5&&w.slice(0,5)===x.slice(0,5))))n++;return n};
 function applyXB(){
+  const pg=xblFresh()?xbl.games:[];
   for(const e of events.values()){
-    delete e.xb;delete e.xbLive;
+    delete e.xb;delete e.xbLive;delete e.xbSrc;
+    if(e.state==='in'&&pg.length){let best=null,bs=0;for(const g of pg){if(g.start&&Math.abs(g.start*1000-e.ts)>3*3600e3)continue;const a=tsim(e.home.name,g.home),b=tsim(e.away.name,g.away);if(!a||!b)continue;if(a+b>bs){bs=a+b;best=g}}
+      if(best&&(!best.sc||best.sc[0]+best.sc[1]===(+e.h)+(+e.a))){e.xbLive=best.m;e.xbSrc='page';if(xbPre[e.id]?.['1'])e.odds=xbOdds(xbPre[e.id]);continue}}
     if(e.state==='in'&&xbPre[e.id]?.['1'])e.odds=xbOdds(xbPre[e.id]);
     if(!xbGames.length||(e.state!=='pre'&&e.state!=='in'))continue;
     let best=null,bs=0;
@@ -347,6 +351,65 @@ function applyXB(){
     else if(e.state==='in')e.xbLive=x;
   }
 }
+
+// ============ Live 1xBet odds from Yousef's own browser: a bookmark he taps on 1xBet's website ============
+// It reads the same public live feed the 1xBet page itself uses (no login, nothing placed) and sends the prices here.
+function XBL(APP){
+  if(location.origin===new URL(APP).origin){alert('Tap this bookmark on the 1xBet website, not on Match centre.');return}
+  if(window.__mcx){window.__mcx();return}
+  let B=location.origin+'/service-api/LiveFeed/';const Q='&lng=en&country=1',AO=new URL(APP).origin,f=x=>String(+x);
+  const WANT=/Premier League|La Liga|Serie A|Bundesliga|Ligue 1|Champions League|Europa|Conference League|Saudi|FA Cup|EFL Cup|League Cup|Copa del Rey|Coppa Italia|DFB|Coupe de France|Super Cup|Confederation Cup|CAF|AFC|Nations|World Cup|Africa Cup|Asian Cup|Friendl|Qualif/i;
+  const BAD=/Alternative|Statistic|Team vs Player|Corners|Cards|Bookings|Esport|eSport|Cyber|FIFA\.|eFootball|Fantasy|Special|Short|Penalt|Women|U1\d|U2\d|Reserve|Youth/i;
+  const codes=(ge,o={})=>{const put=(k,c)=>{if(c>1)o[k]=Math.round(c*1000)/1000};
+    for(const g of ge||[])for(const col of g.E||[])for(const e of col){const t=e.T,v=e.P==null?0:e.P,c=e.C;
+      if(t>=1&&t<=3)put(['1','X','2'][t-1],c);else if(t===4)put('1X',c);else if(t===5)put('12',c);else if(t===6)put('X2',c);
+      else if(t===180)put('BTTS-Y',c);else if(t===181)put('BTTS-N',c);else if(t===9||t===3827)put('O'+f(v),c);else if(t===10||t===3828)put('U'+f(v),c);
+      else if((t===7||t===3829)&&!v)put('DNB1',c);else if((t===8||t===3830)&&!v)put('DNB2',c);
+      else if(t===11)put('HO:'+f(v),c);else if(t===12)put('HU:'+f(v),c);else if(t===13)put('AO:'+f(v),c);else if(t===14)put('AU:'+f(v),c)}return o};
+  const get1=async p=>{const r=await fetch(B+p+Q,{headers:{accept:'application/json'}});if(!r.ok)throw new Error('HTTP '+r.status);return (await r.json()).Value};
+  const get=async p=>{try{return await get1(p)}catch(e){if(B.includes('/service-api/')){B=location.origin+'/LiveFeed/';try{return await get1(p)}catch{}B=location.origin+'/service-api/LiveFeed/'}throw e}};
+  const bx=document.createElement('div');bx.style.cssText='position:fixed;left:10px;bottom:10px;z-index:2147483647;background:#111827;color:#fff;font:14px/1.35 system-ui,sans-serif;padding:10px 12px;border-radius:10px;max-width:320px;box-shadow:0 4px 18px rgba(0,0,0,.4)';
+  const say=(t,warn)=>{bx.innerHTML='<b style="color:'+(warn?'#fca5a5':'#86efac')+'">Match centre</b> '+t+' <button style="margin-left:6px;background:#374151;color:#fff;border:0;border-radius:6px;padding:3px 8px">Stop</button>';bx.querySelector('button').onclick=stop};
+  document.body.appendChild(bx);say('reading live odds…');
+  let w=null,last=null,busy=0;
+  const open=()=>{try{w=window.open(APP+'#xbl=wait','matchcentre')}catch{w=null}};
+  const post=()=>{if(w&&!w.closed&&last){try{w.postMessage({mcx:last},AO);return true}catch{}}return false};
+  const onmsg=ev=>{if(ev.origin===AO&&ev.data&&ev.data.mcxReady)post()};window.addEventListener('message',onmsg);
+  async function run(){if(busy)return;busy=1;try{
+    const all=(await get('Get1x2_VZip?sports=1&count=100&mode=4&getEmpty=true'))||[];
+    const gs=all.filter(g=>g.O1&&g.O2&&!/[()]/.test(g.O1+g.O2)&&!BAD.test(g.L||'')).sort((a,b)=>WANT.test(b.L||'')-WANT.test(a.L||'')).slice(0,80);
+    const games=[];let i=0;
+    const one=async g=>{let m={};if(WANT.test(g.L||'')&&i++<30){try{const d=await get('GetGameZip?id='+g.I+'&isSubGames=true&GroupEvents=true&countevents=250&grMode=4');m=codes(d&&d.GE)}catch{}}
+      if(!m['1'])codes([{E:(g.E||[]).map(x=>[x])}],m);
+      const fs=(g.SC&&g.SC.FS)||{};games.push({h:g.O1,a:g.O2,s:g.S,l:g.L,sc:[fs.S1||0,fs.S2||0],m})};
+    for(let k=0;k<gs.length;k+=6)await Promise.all(gs.slice(k,k+6).map(one));
+    last={v:1,at:Date.now(),src:location.host,games:games.filter(g=>Object.keys(g.m).length)};
+    if(!post()){if(w&&w.closed||!w){stop();location.href=APP+'#xbl='+encodeURIComponent(JSON.stringify(last));return}}
+    say('sending 1xBet live odds: '+last.games.length+' games · '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+'. Keep this tab open.');
+  }catch(err){say('could not read 1xBet live odds ('+(err.message||err)+'). Use the 1xBet website in your browser, not the 1xBet app, and tap the bookmark again.',1)}busy=0}
+  const t=setInterval(()=>{if(w&&w.closed){stop();return}run()},30000);
+  function stop(){clearInterval(t);window.removeEventListener('message',onmsg);bx.remove();window.__mcx=null}
+  window.__mcx=()=>{if(!w||w.closed)open();else try{w.focus()}catch{}run()};
+  open();run();
+}
+let xbl=ls.get('mc-xbl',null); // {at,src,games:[{home,away,start,sc,m}]}
+const xblFresh=()=>xbl&&Date.now()-xbl.at<3*60e3;
+function takeXBL(o,quiet){
+  if(!o||!Array.isArray(o.games))return;
+  const clean=m=>{const r={};for(const [k,v] of Object.entries(m||{}))if(/^[0-9A-Za-z:.\-]{1,14}$/.test(k)&&+v>1&&+v<1000)r[k]=+v;return r};
+  xbl={at:Math.min(+o.at||Date.now(),Date.now()),src:String(o.src||'1xBet').slice(0,60),games:o.games.slice(0,150).map(g=>({home:String(g.h||'').slice(0,80),away:String(g.a||'').slice(0,80),start:+g.s||0,sc:Array.isArray(g.sc)?g.sc.map(Number):null,m:clean(g.m)})).filter(g=>g.home&&g.away)};
+  ls.set('mc-xbl',xbl);applyXB();render();
+  if(!quiet){const n=[...events.values()].filter(e=>e.xbSrc==='page').length;toast(`1xBet live odds in: ${n} of your matches`)}
+}
+const xblHref=()=>'javascript:'+encodeURIComponent('('+XBL.toString()+')('+JSON.stringify(location.origin+location.pathname)+')');
+function renderXBLcard(){
+  const el=$('xblcard');if(!el)return;const n=[...events.values()].filter(e=>e.xbSrc==='page').length,ago=xbl?Math.round((Date.now()-xbl.at)/1000):null;
+  el.innerHTML=`<h3>Live 1xBet odds</h3><p class="dim" style="margin-top:4px">${xblFresh()?`<b style="color:var(--win)">On.</b> 1xBet live prices showing on ${n} of your live matches, updated ${ago<60?ago+'s':Math.round(ago/60)+' min'} ago.`:`Off right now${xbl?` (last prices ${ago<3600?Math.round(ago/60)+' min':Math.round(ago/3600)+' h'} ago)`:''}. Turn it on with the bookmark below: it reads the live prices on 1xBet's website and sends them here, so live picks and "Check 1xBet price" use 1xBet's real live odds.`}</p>
+<p style="margin-top:10px"><a class="btn pri" id="xbl-a" href="${xblHref()}" style="display:inline-block;padding:10px 14px;border-radius:8px;text-decoration:none">1xBet live → Match centre</a> <button class="sm" id="xbl-copy">Copy bookmark code</button></p>
+<details style="margin-top:8px"><summary><b>Laptop</b> setup (once)</summary><ol class="dim" style="margin:6px 0 0 18px;padding:0;display:grid;gap:4px"><li>Show the bookmarks bar (Ctrl+Shift+B, or Cmd+Shift+B on a Mac).</li><li>Drag the green button above onto the bookmarks bar.</li><li>Open 1xBet's website, go to live football, tap the bookmark. Match centre opens in a new tab and gets fresh 1xBet live prices every 30 seconds while the 1xBet tab stays open.</li></ol></details>
+<details style="margin-top:6px"><summary><b>Phone</b> setup (once)</summary><ol class="dim" style="margin:6px 0 0 18px;padding:0;display:grid;gap:4px"><li>Tap <b>Copy bookmark code</b>.</li><li>Bookmark this page (Chrome: ⋮ then ☆. iPhone Safari: Share, then Add Bookmark).</li><li>Edit that bookmark: name it <b>mc</b> and replace its address with the code you copied. Save.</li><li>Open 1xBet's <b>website</b> in the same browser (the 1xBet app can't run bookmarks), then tap the address bar, type <b>mc</b> and tap the bookmark. Match centre opens with the live prices. Do it again whenever you want them refreshed.</li></ol></details>`;
+}
+document.addEventListener('click',e=>{if(e.target.id==='xbl-a'){e.preventDefault();toast('Drag this button to your bookmarks bar, or use Copy bookmark code on a phone')}if(e.target.id==='xbl-copy')copy(xblHref(),'Bookmark code copied. Paste it as the bookmark\'s address.')});
 
 let tips={days:{}};
 async function loadTips(){try{const r=await fetch('tips.json?'+Date.now(),{cache:'no-store'});if(r.ok){tips=await r.json();for(const [d,v] of Object.entries(tips.days||{}))if(Array.isArray(v.slips))RESEARCH[d]=v.slips}}catch{}}
@@ -880,7 +943,7 @@ function betCard(x,open){
 ${b.legs.map((l,i)=>{const e=l.eid&&events.get(l.eid),s=r.st[i];return `<div class="leg ${s}"><div><strong>${esc(l.label)}</strong> <span class="dim">@ ${esc(l.price||'')}</span><p class="dim">${esc(e?e.home.short+' v '+e.away.short+' · '+(e.state==='pre'?dayName(e.day)+' '+hm.format(new Date(e.ts)):e.h+'-'+e.a+' '+e.clock):l.home?l.home+' v '+l.away:'')}</p>${open?`<div class="row" style="margin-top:4px"><button class="sm" data-lm="${i}" data-v="won">Won</button><button class="sm" data-lm="${i}" data-v="lost">Lost</button>${l.manual?`<button class="sm" data-lm="${i}" data-v="">Auto</button>`:''}</div>`:''}</div><div class="s">${SL[s]||s}</div></div>`}).join('')}</section>`;
 }
 function renderBets(){
-  renderSync();renderOA();const s=stats();
+  renderSync();renderOA();renderXBLcard();const s=stats();
   $('tiles').innerHTML=[[(s.profit>=0?'+':'')+F(s.profit),'Profit, EGP',s.profit>=0?'pos':'neg'],[F(s.staked),'Staked, settled'],[F(s.ret),'Returned'],[s.staked?((s.profit/s.staked*100>=0?'+':'')+(s.profit/s.staked*100).toFixed(1)+'%'):'–','Return on stake'],[s.set.length?s.won+' of '+s.set.length:'–','Bets won'],[F(s.openStake)+' → '+F(s.pot),'Open stake → could return']].map(([v,t,c])=>`<div><b class="${c||''}">${esc(v)}</b><span>${esc(t)}</span></div>`).join('');
   $('open').innerHTML=s.open.length?s.open.sort((a,b)=>b.b.at-a.b.at).map(x=>betCard(x,1)).join(''):'<p class="note">No open bets.</p>';
   $('settled').innerHTML=s.set.length?s.set.sort((a,b)=>b.b.at-a.b.at).map(x=>betCard(x,0)).join(''):'<p class="note">Nothing settled yet.</p>';
@@ -999,9 +1062,9 @@ let lpc=null;
 function renderLP(){const P=$('lp');if(!lpc){P.hidden=true;return}P.hidden=false;const e=events.get(lpc.eid);
   P.innerHTML=`<div class="wrap"><div class="row" style="justify-content:space-between"><div><p class="dim">${esc(e?e.home.short+' '+e.h+'-'+e.a+' '+e.away.short+' · '+e.clock:'')}</p><h3>${esc(lpc.bet)}</h3></div><button class="sm" data-lpx>Close</button></div>
 <p class="dim" style="margin-top:4px">Fair price right now ${F(lpc.fair)}. Worth it at <b>${F(lpc.min)}</b> or more.</p>
-<label style="margin-top:10px">Price 1xBet shows now<input id="lp-in" type="number" step="0.01" min="1" inputmode="decimal" placeholder="e.g. 1.85"></label><p class="v" id="lp-v"></p>
+<label style="margin-top:10px">Price 1xBet shows now<input id="lp-in" type="number" step="0.01" min="1" inputmode="decimal" placeholder="e.g. 1.85" value="${e?.xbLive?.[lpc.m]||''}"></label>${e?.xbLive?.[lpc.m]?'<p class="dim">Filled in from 1xBet live. Change it if 1xBet shows a different price.</p>':''}<p class="v" id="lp-v"></p>
 <div class="row" style="margin-top:8px"><button class="pri" data-lpadd ${lpc.m?'':'disabled'}>Add to slip at this price</button></div></div>`;
-  $('lp-in').focus();}
+  $('lp-in').focus();lpVerdict();}
 function lpVerdict(){const v=+$('lp-in').value,o=$('lp-v');if(!(v>1)){o.textContent='';return}const edge=(v/lpc.fair-1)*100;
   o.innerHTML=v>=lpc.min?`<span style="color:var(--win)">Take it. ${edge>=0?'+':''}${edge.toFixed(0)}% over fair.</span>`:v>=lpc.fair?`<span style="color:var(--dim)">Thin. Only ${edge.toFixed(0)}% over fair: wait a minute or two for a better price.</span>`:`<span style="color:var(--lose)">Skip. ${Math.abs(edge).toFixed(0)}% under fair: 1xBet is pricing this tighter than the game says.</span>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-lpc]');if(b){const [eid,m,min,...bet]=b.dataset.lpc.split('|');const ev=events.get(eid),i=m&&ev&&findMk(ev,m);lpc={eid,m,min:+min,bet:bet.join('|'),fair:i?(i.fair||1/i.p):+min/1.05};renderLP();return}
@@ -1080,6 +1143,8 @@ document.addEventListener('click',e=>{const id=e.target.id;
 });
 {const k=/#oa=([A-Za-z0-9]+)/.exec(location.hash);if(k){oaKey=k[1];ls.set('mc-oddskey',oaKey);tab='bets';history.replaceState(null,'',location.pathname+location.search)}}
 {const m=/#sync=([^&]+)/.exec(location.hash);if(m){try{const o=JSON.parse(atob(decodeURIComponent(m[1])));if(o.t){sync={token:o.t,gist:o.g||undefined};ls.set('mc-sync',sync);tab='bets'}if(o.k){oaKey=o.k;ls.set('mc-oddskey',o.k)}}catch{}history.replaceState(null,'',location.pathname+location.search)}}
+window.addEventListener('message',ev=>{const d=ev.data;if(d&&d.mcx)takeXBL(d.mcx,!!xbl)});
+{const m=/#xbl=([^&]+)/.exec(location.hash);if(m){if(m[1]==='wait'){try{window.opener&&window.opener.postMessage({mcxReady:1},'*')}catch{}}else{try{takeXBL(JSON.parse(decodeURIComponent(m[1])))}catch{}}tab='slips';history.replaceState(null,'',location.pathname+location.search)}}
 setInterval(()=>{if(!document.hidden)syncNow()},30e3);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncNow()});
 function openSheet(){$('sheet').hidden=false;$('sh-msg').textContent='';render()}
