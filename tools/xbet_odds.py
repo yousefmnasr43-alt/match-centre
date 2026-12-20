@@ -18,7 +18,7 @@ SKIP = re.compile(r'Alternative|Statistics|Team vs Player|Women|U1\d|U2\d|Specia
 
 
 def get(path):
-    req = urllib.request.Request(B + path + Q, headers={'User-Agent': UA, 'Accept': 'application/json'})
+    req = urllib.request.Request(B + path + Q, headers={'User-Agent': UA})
     with urllib.request.urlopen(req, timeout=25) as r:
         return json.load(r).get('Value')
 
@@ -80,6 +80,9 @@ def main(hours=54):
     t0 = time.time()
     champs = [c for c in get('GetChampsZip?sport=1') or [] if any(re.search(w, c.get('L') or '') for w in WANT) and not SKIP.search(c.get('L') or '')]
     print(len(champs), 'competitions', [c.get('L') for c in champs])
+    for v in ('Get1x2_VZip?sports=1&champs=%d&count=50&mode=4&getEmpty=true', 'Get1x2_VZip?sports=1&champs=%d&count=50&mode=4&getEmpty=true&partner=1'):
+        try: print('check', v, len(get(v % champs[0]['LI']) or []))
+        except Exception as e: print('check', v, e)
     now, todo = time.time(), []
     def lst(c):
         try:
