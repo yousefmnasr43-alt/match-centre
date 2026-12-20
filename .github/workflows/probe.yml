@@ -1,0 +1,19 @@
+name: probe-1xbet
+on:
+  push:
+    paths: ['.github/workflows/probe.yml']
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          UA='Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Mobile Safari/537.36'
+          for h in 1xbet.com 1xbet.com.eg eg.1xbet.com 1xbet.mobi 1xlite-01.com 1xbet.ng 1x-bet.com; do
+            for p in "LineFeed/Get1x2_VZip?sports=1&count=5&lng=en&mode=4&country=1&getEmpty=true" "service-api/LineFeed/Get1x2_VZip?sports=1&count=5&lng=en&mode=4&country=1&getEmpty=true" "LiveFeed/Get1x2_VZip?sports=1&count=5&lng=en&mode=4&country=1&getEmpty=true"; do
+              echo "=== $h/$p"
+              curl -s -m 20 -A "$UA" -o /tmp/o -w "%{http_code} %{url_effective} %{size_download}\n" -L "https://$h/$p" || echo fail
+              head -c 300 /tmp/o; echo
+            done
+          done
+          curl -s -m 10 https://ipinfo.io/json | head -c 300
