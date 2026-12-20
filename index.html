@@ -245,7 +245,9 @@ main.has-side{max-width:1500px;display:grid;grid-template-columns:minmax(0,1fr) 
 <header id="top"><div class="tw">
 <div class="brand"><span class="logo" aria-hidden="true"></span><div><b class="bn">Match centre</b><p id="clock">Cairo time</p></div></div>
 <nav class="nav" aria-label="Sections">
-<button data-nav="slips:feed">What to bet<span class="n hot" hidden data-nc="feed"></span></button>
+<button data-nav="slips:feed">What to bet</button>
+<button data-nav="slips:slips">Bets to place<span class="n" hidden data-nc="pre"></span></button>
+<button data-nav="slips:picks">Live<span class="n hot" hidden data-nc="picks"></span></button>
 <button data-nav="matches">All matches</button>
 <button data-nav="bets">My bets<span class="n" hidden data-nc="open"></span></button>
 </nav>
@@ -1112,7 +1114,6 @@ function renderSlips(){
     else h+=`<p class="note">No upcoming slips for ${esc(dayName(sel))}.${started.length?' Slips that kicked off are under Started slips.':''}</p>`;
     if(taken.length)h+=`<p class="note">${taken.length} suggestion${taken.length>1?'s':''} hidden because you already placed ${taken.length>1?'them':'it'}.</p>`;
     $('slips').innerHTML=h;navSync();return}
-  $('slipview').insertAdjacentHTML('afterbegin',`<button data-sv="feed" class="back">← What to bet</button>`);$('slipttl').textContent=VNAME[slipView]||'What to bet';
   const preV=['slips','bold','singles'].includes(slipView);
   $('prebar').hidden=!preV;$('prenote').hidden=!preV;
   shown=[];const card=x=>{x=freshSlip(x);shown.push(x);return slipCard(x,shown.length-1,sel)};
@@ -1210,7 +1211,7 @@ function render(){
   navSync();
 }
 function navSync(){
-  const LV=tab==='slips'&&['picks','lslips','started','watch'].includes(slipView),cur=tab==='matches'?'matches':tab==='bets'?'bets':'slips:feed';
+  const LV=tab==='slips'&&['picks','lslips','started','watch'].includes(slipView),cur=tab==='matches'?'matches':tab==='bets'?'bets':slipView==='feed'?'slips:feed':LV?'slips:picks':'slips:slips';
   for(const b of document.querySelectorAll('#top [data-nav]'))b.setAttribute('aria-current',b.dataset.nav===cur?'page':'false');
   const o=document.querySelector('[data-nc="open"]');if(o){const n=stats().open.length;o.textContent=n||'';o.hidden=!n}
 }
