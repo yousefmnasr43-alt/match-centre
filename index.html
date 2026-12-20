@@ -145,6 +145,7 @@ label{display:grid;gap:4px;font-size:13px;font-weight:600}
 <div id="slips"></div>
 </section>
 <section id="v-bets" hidden>
+<div class="card" style="padding:14px" id="sync"></div>
 <div class="tiles" id="tiles"></div>
 <div class="card" style="padding:14px" id="shot"><h3>Add a bet from a screenshot</h3>
 <p class="dim">Copy a screenshot of your 1xBet bet details and paste it here (Ctrl+V, or long-press and Paste), or pick the image. The app reads the legs, odds, stake and bet ID, and starts tracking them live.</p>
@@ -783,7 +784,7 @@ function betCard(x,open){
 ${b.legs.map((l,i)=>{const e=l.eid&&events.get(l.eid),s=r.st[i];return `<div class="leg ${s}"><div><strong>${esc(l.label)}</strong> <span class="dim">@ ${esc(l.price||'')}</span><p class="dim">${esc(e?e.home.short+' v '+e.away.short+' · '+(e.state==='pre'?dayName(e.day)+' '+hm.format(new Date(e.ts)):e.h+'-'+e.a+' '+e.clock):l.home?l.home+' v '+l.away:'')}</p>${open?`<div class="row" style="margin-top:4px"><button class="sm" data-lm="${i}" data-v="won">Won</button><button class="sm" data-lm="${i}" data-v="lost">Lost</button>${l.manual?`<button class="sm" data-lm="${i}" data-v="">Auto</button>`:''}</div>`:''}</div><div class="s">${SL[s]||s}</div></div>`}).join('')}</section>`;
 }
 function renderBets(){
-  const s=stats();
+  renderSync();const s=stats();
   $('tiles').innerHTML=[[(s.profit>=0?'+':'')+F(s.profit),'Profit, EGP',s.profit>=0?'pos':'neg'],[F(s.staked),'Staked, settled'],[F(s.ret),'Returned'],[s.staked?((s.profit/s.staked*100>=0?'+':'')+(s.profit/s.staked*100).toFixed(1)+'%'):'–','Return on stake'],[s.set.length?s.won+' of '+s.set.length:'–','Bets won'],[F(s.openStake)+' → '+F(s.pot),'Open stake → could return']].map(([v,t,c])=>`<div><b class="${c||''}">${esc(v)}</b><span>${esc(t)}</span></div>`).join('');
   $('open').innerHTML=s.open.length?s.open.sort((a,b)=>b.b.at-a.b.at).map(x=>betCard(x,1)).join(''):'<p class="note">No open bets.</p>';
   $('settled').innerHTML=s.set.length?s.set.sort((a,b)=>b.b.at-a.b.at).map(x=>betCard(x,0)).join(''):'<p class="note">Nothing settled yet.</p>';
@@ -838,7 +839,64 @@ async function copy(t,msg){
   if(!ok){const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.append(ta);ta.select();ta.setSelectionRange(0,t.length);try{ok=document.execCommand('copy')}catch{}ta.remove()}
   toast(ok?(msg||'Copied'):'Your browser blocked copying');
 }
-function saveBets(){ls.set('mc-bets',bets);render()}
+function saveBets(){stamp();ls.set('mc-bets',bets);render();syncSoon()}
+// ============ Sync between devices (a private GitHub gist, with the user's own token) ============
+let sync=ls.get('mc-sync',null),syncMsg='',syncBusy=false,syncTimer=0,linkOpen=false;
+let dels=ls.get('mc-dels',{});           // deleted bet id -> time, so a delete on one device removes it everywhere
+const jsonOf=b=>{const {upd,...r}=b;return JSON.stringify(r)};
+let known=Object.fromEntries(bets.map(b=>[b.id,jsonOf(b)]));
+function stamp(){const ids=new Set(bets.map(b=>b.id));for(const id of Object.keys(known))if(!ids.has(id)&&!dels[id])dels[id]=Date.now();ls.set('mc-dels',dels);
+  for(const b of bets){const j=jsonOf(b);if(known[b.id]!==j){b.upd=Date.now();known[b.id]=j}}}
+const GH='https://api.github.com',FILE='match-centre-sync.json';
+async function gh(path,opt={}){const r=await fetch(GH+path,{...opt,cache:'no-store',headers:{Authorization:'Bearer '+sync.token,Accept:'application/vnd.github+json',...(opt.body?{'Content-Type':'application/json'}:{})}});if(r.status===401)throw Error('token');if(!r.ok)throw Error('http '+r.status);return r.json()}
+function merge(remote){
+  const rd=remote?.dels||{};for(const [id,t] of Object.entries(rd))if(!dels[id]||dels[id]<t)dels[id]=t;
+  const map=new Map();for(const b of [...(remote?.bets||[]),...bets]){const o=map.get(b.id);if(!o||(b.upd||b.at||0)>(o.upd||o.at||0))map.set(b.id,b)}
+  for(const [id,t] of Object.entries(dels)){const b=map.get(id);if(b&&(b.upd||b.at||0)<=t)map.delete(id)}
+  return [...map.values()].sort((a,b)=>a.at-b.at);
+}
+async function syncNow(){
+  if(!sync?.token||syncBusy)return;syncBusy=true;
+  try{
+    if(!sync.gist){const list=await gh('/gists?per_page=100');const g=list.find(x=>x.files?.[FILE]);if(g){sync.gist=g.id}else{const c=await gh('/gists',{method:'POST',body:JSON.stringify({description:'Match centre sync (private)',public:false,files:{[FILE]:{content:JSON.stringify({bets,dels})}}})});sync.gist=c.id}ls.set('mc-sync',sync)}
+    const g=await gh('/gists/'+sync.gist);let f=g.files?.[FILE],txt=f?.content||'';
+    if(f?.truncated)txt=await (await fetch(f.raw_url,{cache:'no-store'})).text();
+    let remote={};try{remote=JSON.parse(txt||'{}')}catch{}
+    const merged=merge(remote),mj=JSON.stringify({bets:merged,dels});
+    const localChanged=JSON.stringify(merged)!==JSON.stringify(bets);
+    bets=merged;known=Object.fromEntries(bets.map(b=>[b.id,jsonOf(b)]));ls.set('mc-bets',bets);ls.set('mc-dels',dels);
+    if(mj!==JSON.stringify({bets:remote.bets||[],dels:remote.dels||{}}))await gh('/gists/'+sync.gist,{method:'PATCH',body:JSON.stringify({files:{[FILE]:{content:mj}}})});
+    sync.at=Date.now();ls.set('mc-sync',sync);syncMsg='';
+    if(localChanged)render();else if(tab==='bets')renderSync();
+  }catch(err){syncMsg=err.message==='token'?'GitHub refused the token. It may have expired: make a new one and connect again.':'Could not reach GitHub just now. Your bets are safe on this device and will sync when it connects.';if(tab==='bets')renderSync()}
+  syncBusy=false;
+}
+function syncSoon(){if(!sync?.token)return;clearTimeout(syncTimer);syncTimer=setTimeout(syncNow,800)}
+const linkURL=()=>location.origin+location.pathname+'#sync='+encodeURIComponent(btoa(JSON.stringify({t:sync.token,g:sync.gist||''})));
+function renderSync(){
+  const el=$('sync');if(!el)return;
+  if(!sync?.token){el.innerHTML=`<h3>Sync your bets across devices</h3>
+<p class="dim" style="margin-top:4px">Right now your bets are saved only in this browser. Connect once and your phone and laptop share the same bets, live. They're stored in a private gist in your own GitHub account; nothing goes anywhere else.</p>
+<ol class="dim" style="margin:8px 0 0 18px;padding:0;display:grid;gap:4px"><li><a href="https://github.com/settings/tokens/new?scopes=gist&description=Match%20centre%20sync" target="_blank" rel="noopener">Open this GitHub page</a> (the "gist" box is already ticked). Set Expiration to "No expiration", scroll down and tap <b>Generate token</b>.</li><li>Copy the token (starts with ghp_) and paste it here.</li></ol>
+<div class="row" style="margin-top:10px"><input id="sync-token" placeholder="Paste token (ghp_...)" autocomplete="off" style="flex:1"><button class="pri" id="sync-go">Connect</button></div>
+<p class="dim" style="margin-top:6px">Already connected on another device? Open My bets there and tap "Link a device" instead; no token needed.</p>${syncMsg?`<p class="note warn">${esc(syncMsg)}</p>`:''}`;return}
+  const ago=sync.at?Math.round((Date.now()-sync.at)/1000):null;
+  el.innerHTML=`<div class="row" style="justify-content:space-between"><div><h3>Synced across devices</h3><p class="dim">${syncMsg?esc(syncMsg):ago==null?'Syncing…':`Last synced ${ago<60?ago+'s':Math.round(ago/60)+' min'} ago · ${bets.length} bets`}</p></div><div class="row"><button class="sm" id="sync-now">Sync now</button><button class="sm" id="sync-link">${linkOpen?'Hide link':'Link a device'}</button><button class="sm" id="sync-off">Disconnect</button></div></div>
+${linkOpen?`<div style="margin-top:10px"><p class="dim">Scan this with the other device's camera, or copy the link and open it there. Keep it private: it's the key to your bets.</p><div id="qr" style="margin:10px 0;background:#fff;padding:10px;border-radius:8px;width:max-content"></div><button class="sm" id="sync-copy">Copy link</button></div>`:''}`;
+  if(linkOpen)drawQR();
+}
+async function drawQR(){const box=$('qr');if(!box||!sync.gist)return;try{if(!window.qrcode)await loadScript('https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js');const q=qrcode(0,'L');q.addData(linkURL());q.make();box.innerHTML=q.createSvgTag({cellSize:4,margin:2})}catch{box.textContent='QR code unavailable; use Copy link.'}}
+async function connect(token){sync={token:token.trim()};syncMsg='';ls.set('mc-sync',sync);renderSync();await syncNow();if(!sync.gist&&syncMsg){sync=null;ls.set('mc-sync',null)}else toast('Sync is on');render()}
+document.addEventListener('click',e=>{const id=e.target.id;
+  if(id==='sync-go'){const v=$('sync-token').value.trim();if(!/^(ghp_|github_pat_)/.test(v)){toast('Paste the token that starts with ghp_');return}connect(v)}
+  if(id==='sync-now')syncNow();
+  if(id==='sync-link'){linkOpen=!linkOpen;renderSync()}
+  if(id==='sync-copy')copy(linkURL(),'Link copied. Open it on the other device.');
+  if(id==='sync-off'){if(e.target.dataset.sure){sync=null;ls.set('mc-sync',null);linkOpen=false;renderSync()}else{e.target.dataset.sure=1;e.target.textContent='Tap again to disconnect'}}
+});
+{const m=/#sync=([^&]+)/.exec(location.hash);if(m){try{const o=JSON.parse(atob(decodeURIComponent(m[1])));if(o.t){sync={token:o.t,gist:o.g||undefined};ls.set('mc-sync',sync);tab='bets'}}catch{}history.replaceState(null,'',location.pathname+location.search)}}
+setInterval(()=>{if(!document.hidden)syncNow()},30e3);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncNow()});
 function openSheet(){$('sheet').hidden=false;render()}
 $('sb-open').onclick=openSheet;$('sh-close').onclick=()=>{$('sheet').hidden=true;render()};
 $('sh-clear').onclick=()=>{builder=[];ls.set('mc-builder',builder);$('sheet').hidden=true;render()};
@@ -931,7 +989,7 @@ $('review').addEventListener('click',e=>{const x=e.target.closest('[data-rx]');i
     bets.push({id:'b'+Date.now().toString(36),at:Date.now(),name:'1xBet '+($('rv-ref').value||'bet'),legs:pending.legs.map(l=>l.m?l:{...l,m:undefined}),stake:st,odds:$('rv-odds').value||'',ref:$('rv-ref').value.trim()});
     pending=null;renderReview();saveBets();toast('Saved. Tracking live.')}});
 // ============ Loop ============
-render();refresh(true);
+render();refresh(true);syncNow();
 setInterval(()=>{
   if(document.hidden)return;
   const live=[...events.values()].some(e=>e.state==='in'||e.state==='pre'&&e.ts-Date.now()<10*60e3&&e.ts>Date.now()-3*3600e3);
