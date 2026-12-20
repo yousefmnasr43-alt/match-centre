@@ -449,13 +449,13 @@
      "match": "SC Freiburg v VfB Stuttgart",
      "eid": "401884697",
      "team": "SC Freiburg",
-     "text": "Freiburg lead 1-0 through Yuito Suzuki's 16th-minute counter (Kübler assist) and are into the second half. Stuttgart have more of the ball (59%) and the corners, but Freiburg had the better shots (7 v 4) before the break, with Stiller booked for Stuttgart. Matanović is missing for Freiburg, so their goals come on the break; Stuttgart concede 2.2 per away game and this derby goes over 2.5 most of the time. Bet one more goal and Stuttgart to score at the minimum odds. Sources: 6"
+     "text": "Freiburg lead 1-0 through Yuito Suzuki's 16th-minute counter (Kübler assist) and it is around half-time. Stuttgart have more of the ball (59%) and the corners, but Freiburg had the better shots (7 v 4) before the break, with Stiller booked for Stuttgart. Matanović is missing for Freiburg, so their goals come on the break; Stuttgart concede 2.2 per away game and this derby goes over 2.5 most of the time. Bet one more goal and Stuttgart to score at the minimum odds. Sources: 6"
     },
     {
      "match": "Celta Vigo v Atlético Madrid",
      "eid": "401882764",
      "team": "Celta Vigo",
-     "text": "Just kicked off at Balaídos. Atlético are missing Julián Álvarez, Sørloth, Lookman, Baena and Hjulmand, so Lee Kang-In and Arnau Ortiz lead the line with Grimaldo starting at left back. Celta (16th, no league win since October, out of the cup to Arosa) are without Aspas and Borja Iglesias and score 1.1 a game. Previews split between BTTS and a tight 1-2 Atlético win. The cleanest angle is under 2.5 goals, with Atlético DNB from the earlier tip. Sources: 6"
+     "text": "Kicking off now at Balaídos. Atlético are missing Julián Álvarez, Sørloth, Lookman, Baena and Hjulmand, so Lee Kang-In and Arnau Ortiz lead the line with Grimaldo starting at left back. Celta (16th, no league win since October, out of the cup to Arosa) are without Aspas and Borja Iglesias and score 1.1 a game. Previews split between BTTS and a tight 1-2 Atlético win. The cleanest angle is under 2.5 goals, with Atlético DNB from the earlier tip. Sources: 6"
     },
     {
      "match": "Arsenal v Manchester United",
@@ -666,7 +666,7 @@
     {
      "match": "SC Freiburg v VfB Stuttgart",
      "eid": "401884697",
-     "at": "17:20 Cairo · ~50' 1-0",
+     "at": "17:15 Cairo · HT 1-0",
      "bet": "Over 1.5 total goals (one more goal)",
      "minOdds": 1.5,
      "tag": "Live",
@@ -675,7 +675,7 @@
     {
      "match": "SC Freiburg v VfB Stuttgart",
      "eid": "401884697",
-     "at": "17:20 Cairo · ~50' 1-0",
+     "at": "17:15 Cairo · HT 1-0",
      "bet": "Stuttgart to score (rest of match)",
      "minOdds": 1.8,
      "tag": "Live",
@@ -684,7 +684,7 @@
     {
      "match": "Celta Vigo v Atlético Madrid",
      "eid": "401882764",
-     "at": "17:20 Cairo · ~5' 0-0",
+     "at": "17:15 Cairo · KO 0-0",
      "bet": "Under 2.5 total goals",
      "minOdds": 1.7,
      "tag": "Live",
@@ -693,7 +693,7 @@
     {
      "match": "Arsenal v Manchester United",
      "eid": "401879204",
-     "at": "17:20 Cairo · KO 18:30",
+     "at": "17:15 Cairo · KO 18:30",
      "bet": "Arsenal win & both teams to score",
      "minOdds": 2.5,
      "tag": "Pre-match",
@@ -702,7 +702,7 @@
     {
      "match": "Arsenal v Manchester United",
      "eid": "401879204",
-     "at": "17:20 Cairo · KO 18:30",
+     "at": "17:15 Cairo · KO 18:30",
      "bet": "Arsenal over 5.5 corners",
      "minOdds": 1.6,
      "tag": "Pre-match",
