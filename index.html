@@ -413,7 +413,8 @@ async function doAddBet(){const q=addQ;addQ=null;
 // ============ 1xBet prices (pulled every few minutes by a GitHub job into the odds branch) ============
 let xbGames=[],xbAt=0,xbUpdated='';
 // The Odds API (bookmaker key "onexbet"): 1xBet's own prices, pre-match and live. Key is the user's, kept in this browser.
-let oaKey=ls.get('mc-oddskey',''),oaSports=null,oaLeft=null,oaUsed=null,oaErr='',oaAt={},oaGames={};
+let oaKey=ls.get('mc-oddskey',''),oaSports=null,oaLeft=ls.get('mc-oaleft',null),oaUsed=null,oaErr='',oaAt={},oaGames={};
+{const c=ls.get('mc-oa',null);if(c&&Date.now()-c.at<14*3600e3){oaGames=c.g||{};oaAt=c.t||{};xbGames=Object.values(oaGames).flat()}} // last 1xBet prices survive reloads and an empty quota
 const OA='https://api.the-odds-api.com/v4/sports';
 const OAMAP={'eng.1':'soccer_epl','esp.1':'soccer_spain_la_liga','ita.1':'soccer_italy_serie_a','ger.1':'soccer_germany_bundesliga','fra.1':'soccer_france_ligue_one','uefa.champions':'soccer_uefa_champs_league','uefa.europa':'soccer_uefa_europa_league','uefa.europa.conf':'soccer_uefa_europa_conference_league','eng.fa':'soccer_fa_cup','eng.league_cup':'soccer_england_efl_cup','esp.copa_del_rey':'soccer_spain_copa_del_rey','ita.coppa_italia':'soccer_italy_coppa_italia','ger.dfb_pokal':'soccer_germany_dfb_pokal','fra.coupe_de_france':'soccer_france_coupe_de_france','ksa.1':'soccer_saudi_arabia_pro_league','caf.nations':'soccer_africa_cup_of_nations','fifa.world':'soccer_fifa_world_cup','uefa.nations':'soccer_uefa_nations_league','uefa.euro':'soccer_uefa_european_championship','fifa.worldq.uefa':'soccer_fifa_world_cup_qualifiers_europe'};
 function oaSportFor(slug){if(!oaSports)return null;const k=OAMAP[slug];if(k&&oaSports.some(x=>x.key===k))return k;
@@ -430,14 +431,16 @@ async function loadXB(){
     if(!oaSports){const r=await fetch(`${OA}?apiKey=${encodeURIComponent(oaKey)}`);if(r.status===401){oaErr='The Odds API refused this key. Check it and paste it again.';return}if(!r.ok)throw 0;oaSports=(await r.json()).filter(x=>x.group==='Soccer'&&x.active)}
     const now=Date.now(),need={};
     for(const e of events.values()){if(!(e.day===today||e.day===sel)||e.state==='post'||e.state==='off'||(e.state==='in'&&xblFresh()))continue;const k=oaSportFor(e.slug);if(!k)continue;
-      const low=oaLeft!=null&&oaLeft<2000,liveOk=(oaGames[k]||[]).some(g=>g.start*1000<now);
-      const every=e.state==='in'?(liveOk?(low?5:1):15)*60e3:e.ts-now<3*3600e3?(low?30:10)*60e3:(low?180:60)*60e3;need[k]=Math.min(need[k]||9e9,every)}
+      if(e.state==='in')continue; // The Odds API has no live 1xBet prices: don't spend credits on live games
+      const low=oaLeft!=null&&oaLeft<2000,out=oaLeft!=null&&oaLeft<15;if(out){need[k]=Math.min(need[k]||9e9,6*3600e3);continue}
+      const every=e.ts-now<3*3600e3?(low?45:15)*60e3:(low?240:90)*60e3;need[k]=Math.min(need[k]||9e9,every)}
     await Promise.allSettled(Object.entries(need).filter(([k,every])=>now-(oaAt[k]||0)>=every).map(async([k])=>{
       const r=await fetch(`${OA}/${k}/odds?apiKey=${encodeURIComponent(oaKey)}&bookmakers=onexbet&markets=h2h,totals,spreads&oddsFormat=decimal`,{cache:'no-store'});
       const left=r.headers.get('x-requests-remaining'),used=r.headers.get('x-requests-used');if(left!=null)oaLeft=+left;if(used!=null)oaUsed=+used;
       if(r.status===401||r.status===429){oaErr=r.status===429?'Out of Odds API requests for this month. Prices fall back to DraftKings until it resets or you upgrade.':'The Odds API refused this key.';return}
       if(!r.ok)return;oaErr='';oaAt[k]=Date.now();oaGames[k]=(await r.json()).map(oaParse).filter(Boolean);
     }));
+    ls.set('mc-oa',{at:Date.now(),g:oaGames,t:oaAt});if(oaLeft!=null)ls.set('mc-oaleft',oaLeft);
     xbGames=Object.values(oaGames).flat();xbUpdated=new Date().toISOString();
   }catch{oaErr='Could not reach The Odds API just now.'}
 }
