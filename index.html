@@ -318,7 +318,7 @@ async function loadXB(){
   try{
     if(!oaSports){const r=await fetch(`${OA}?apiKey=${encodeURIComponent(oaKey)}`);if(r.status===401){oaErr='The Odds API refused this key. Check it and paste it again.';return}if(!r.ok)throw 0;oaSports=(await r.json()).filter(x=>x.group==='Soccer'&&x.active)}
     const now=Date.now(),need={};
-    for(const e of events.values()){if(!(e.day===today||e.day===sel)||e.state==='post'||e.state==='off')continue;const k=oaSportFor(e.slug);if(!k)continue;
+    for(const e of events.values()){if(!(e.day===today||e.day===sel)||e.state==='post'||e.state==='off'||(e.state==='in'&&xblFresh()))continue;const k=oaSportFor(e.slug);if(!k)continue;
       const low=oaLeft!=null&&oaLeft<2000,liveOk=(oaGames[k]||[]).some(g=>g.start*1000<now);
       const every=e.state==='in'?(liveOk?(low?5:1):15)*60e3:e.ts-now<3*3600e3?(low?30:10)*60e3:(low?180:60)*60e3;need[k]=Math.min(need[k]||9e9,every)}
     await Promise.allSettled(Object.entries(need).filter(([k,every])=>now-(oaAt[k]||0)>=every).map(async([k])=>{
