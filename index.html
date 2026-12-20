@@ -6,7 +6,7 @@
 <title>Match centre</title>
 <meta name="description" content="Live scores and odds for every match in the leagues you follow, auto-built slips from safe to bold, a slip builder and a bet tracker. Cairo time.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b100e);--ink:light-dark(#111614,#eef3f0);--dim:light-dark(#56615b,#98a49d);--line:light-dark(#e0e6e2,#222d28);--card:light-dark(#f3f6f4,#121a16);
 --pitch:light-dark(#0f6236,#0c4b2a);--on:#f3fbf6;--acc:light-dark(#1d2bd8,#9aa3ff);--live:light-dark(#d4141f,#ff5a63);
@@ -119,7 +119,7 @@ label{display:grid;gap:4px;font-size:13px;font-weight:600}
 .pkrow .why{grid-column:1/-1}
 .seg{display:flex;gap:6px;padding:12px 0 6px;overflow-x:auto;scrollbar-width:none}
 .seg button{flex:1 0 auto;border-radius:10px;min-height:46px;font-size:15px;padding:0 14px;white-space:nowrap}
-@media (max-width:700px){.seg{flex-wrap:wrap;overflow:visible}.seg .grp{flex-basis:100%;padding:4px 0 0}.seg button{flex:1 1 0;padding:0 8px;font-size:14px}}
+@media (max-width:700px){.seg{flex-wrap:wrap;overflow:visible}.seg .grp{flex-basis:100%;padding:4px 0 0}.seg button{flex:1 1 0;padding:0 6px;font-size:13px}}
 .seg .grp{align-self:center;font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:.06em;padding:0 2px 0 8px;white-space:nowrap}
 .pk2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;padding:16px 18px;border-top:1px solid var(--line);align-items:center}
 .pk2 .nm{font-size:17px;font-weight:700;letter-spacing:.01em}
@@ -150,14 +150,98 @@ label{display:grid;gap:4px;font-size:13px;font-weight:600}
 #pl .mkt{margin-top:14px;background:var(--card);border-radius:12px;padding:14px}#pl .mkt b{font-size:22px;display:block;margin-top:4px}
 .cpt{min-height:30px;font-size:12px;padding:0 8px;margin-inline-start:4px;vertical-align:middle}
 @media(prefers-reduced-motion:reduce){.m.in .k::before{animation:none}}
+/* ===== Theme: Midnight (dark, lime accent) ===== */
+:root{color-scheme:dark;--bg:#0a0c11;--surface:#0e1118;--card:#131722;--card2:#181d2a;--ink:#eef1f6;--dim:#8f97ab;--line:#232a3a;--acc:#c8ff3e;--sel:#c8ff3e;--live:#ff4d5e;--win:#2fe6a5;--lose:#ff5f6e;--winbg:#0d2a22;--losebg:#2c1219;--pitch:#0a0c11;--on:#eef1f6}
+body{background:var(--bg);font-size:15px;padding-bottom:110px}
+h1,h2,h3,.big,.kpis b,.tiles b,.tm b,.lv .sc{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.015em}
+h2{font-size:26px}h3{font-size:20px}
+button{background:var(--card);border-color:var(--line);border-radius:10px;transition:background .15s,border-color .15s}
+button:hover{border-color:#36405a}
+button.pri,.chips button[aria-pressed=true],.seg button[aria-pressed=true]{background:var(--acc);color:#0a0c11;border-color:var(--acc)}
+.od button[aria-pressed=true],.mk button[aria-pressed=true]{background:var(--acc);color:#0a0c11;border-color:var(--acc)}.od button[aria-pressed=true] small,.mk button[aria-pressed=true] small{color:#0a0c11}
+input,select,textarea{background:var(--surface);border-color:var(--line);border-radius:10px}
+.wrap{max-width:1080px}
+/* sidebar */
+#side{background:var(--surface);border-right:1px solid var(--line);padding:22px 16px;display:flex;flex-direction:column;gap:14px}
+.brand{display:flex;gap:10px;align-items:center}
+.logo{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--acc);color:#0a0c11;font:700 16px "Space Grotesk",sans-serif}
+#side h1{font-size:20px}
+.feed{font-size:12px;color:var(--dim);display:flex;align-items:center;gap:6px}.feed::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--win);box-shadow:0 0 0 3px color-mix(in srgb,var(--win) 25%,transparent)}
+#side .kpis{grid-template-columns:1fr 1fr;margin:0;gap:8px}
+#side .kpis div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+#side .kpis b{font-size:22px}#side .kpis span{color:var(--dim);opacity:1;font-size:11px}
+.nav{display:grid;gap:2px}
+.nav .ng{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);margin:12px 10px 4px}
+.nav button{display:flex;justify-content:space-between;align-items:center;border:0;background:transparent;text-align:start;min-height:42px;font-size:15px;font-weight:500;color:var(--dim);border-radius:10px}
+.nav button:hover{background:var(--card);color:var(--ink)}
+.nav button[aria-current=page]{background:var(--card2);color:var(--ink);font-weight:700;box-shadow:inset 3px 0 0 var(--acc)}
+.nav .n{font-size:11px;border-radius:999px;padding:1px 8px;background:var(--line);color:var(--ink);font-weight:700}.nav .n.hot{background:var(--live);color:#fff}
+#bnav{display:none}
+@media(min-width:1000px){
+ body{display:grid;grid-template-columns:270px minmax(0,1fr);align-items:start}
+ #side{position:sticky;top:0;height:100vh;overflow:auto}
+ main.wrap{width:100%;padding:18px 36px 40px}
+ #v-slips .seg{display:none}
+ #slipbar{left:270px}
+}
+@media(max-width:999px){
+ #side{position:sticky;top:0;z-index:5;padding:12px 14px;gap:8px;border-right:0;border-bottom:1px solid var(--line)}
+ #side .nav{display:none}
+ .brand .logo{width:34px;height:34px;border-radius:10px;font-size:14px}#side h1{font-size:18px}
+ #side .kpis{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}#side .kpis div{padding:6px 8px}#side .kpis b{font-size:18px}
+ .feed{position:absolute;top:16px;right:14px}
+ #bnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:7;margin:0;gap:0;background:var(--surface);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+ #bnav button{flex:1;border:0;border-radius:10px;background:transparent;color:var(--dim);font-size:14px;min-height:48px}
+ #bnav button[aria-pressed=true]{background:var(--card2);color:var(--acc)}
+ #bnav .bl{color:var(--live)}
+ #slipbar{bottom:64px}
+ #toast{bottom:140px}
+ body{padding-bottom:150px}
+}
+/* content */
+.chips button{background:var(--card);border-color:var(--line);font-weight:500}
+.bar{border-bottom:0}
+.lg{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:6px 18px 6px;margin-top:16px}
+.lg h3{border-bottom:1px solid var(--line);padding:12px 0 10px}
+.m{padding:14px 0}.m:last-child{border-bottom:0}
+.od button{background:var(--card2);border-color:var(--line)}
+.card,.lv{background:var(--card);border-color:var(--line);border-radius:18px}
+.ch{background:var(--card2);padding:18px}
+.leg,.pk2{border-top-color:var(--line)}
+.note{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.chip{background:var(--card2);border:1px solid var(--line)}
+.chip.v{background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc);border-color:transparent}
+.tiles div{background:var(--card);border:1px solid var(--line);border-radius:14px}
+.sub{font-size:22px;margin-top:26px}
+.det{background:var(--card2)}
+.r1{background:var(--winbg);color:var(--win)}
+#slipbar{background:var(--acc);color:#0a0c11}#slipbar button{background:#0a0c11;color:var(--acc)}
+#toast{background:var(--acc);color:#0a0c11}
+#sheet,#pl,#lp{background:var(--surface)}
+.angles>div{border-inline-start-color:var(--live)}
+.srct.xbt{background:#2b5cff}
 </style>
 </head>
 <body>
-<header><div class="wrap">
-<div class="hrow"><div><h1>Match centre</h1><p class="dim" id="clock">Cairo time</p></div><p class="dim" id="feed" role="status">Connecting to live scores…</p></div>
+<aside id="side">
+<div class="brand"><span class="logo">MC</span><div><h1>Match centre</h1><p class="dim" id="clock">Cairo time</p></div></div>
+<p class="feed" id="feed" role="status">Connecting to live scores…</p>
 <div class="kpis" id="kpis"></div>
-<div class="tabs" role="tablist"><button data-tab="matches" aria-pressed="true">Matches</button><button data-tab="slips" aria-pressed="false">Slips</button><button data-tab="bets" aria-pressed="false">My bets</button></div>
-</div></header>
+<nav class="nav" aria-label="Sections">
+<button data-nav="matches">Matches</button>
+<p class="ng">Before kickoff</p>
+<button data-nav="slips:slips">Slips<span class="n" hidden data-nc="slips"></span></button>
+<button data-nav="slips:bold">Bold<span class="n" hidden data-nc="bold"></span></button>
+<button data-nav="slips:singles">Singles<span class="n" hidden data-nc="singles"></span></button>
+<p class="ng">Live</p>
+<button data-nav="slips:picks">Live picks<span class="n hot" hidden data-nc="picks"></span></button>
+<button data-nav="slips:lslips">Live slips<span class="n" hidden data-nc="lslips"></span></button>
+<button data-nav="slips:watch">Tips &amp; watch<span class="n" hidden data-nc="watch"></span></button>
+<p class="ng">You</p>
+<button data-nav="bets">My bets</button>
+</nav>
+</aside>
+<nav class="tabs" id="bnav" aria-label="Sections"><button data-tab="matches" aria-pressed="true">Matches</button><button data-tab="slips" aria-pressed="false">Slips</button><button data-nav="slips:picks" class="bl">Live</button><button data-tab="bets" aria-pressed="false">My bets</button></nav>
 <main class="wrap">
 <div class="chips" id="days" aria-label="Day"></div>
 <section id="v-matches">
@@ -404,11 +488,13 @@ function XBL(APP){
   const post=()=>{if(w&&!w.closed&&last){try{w.postMessage({mcx:last},AO);return true}catch{}}return false};
   const onmsg=ev=>{if(ev.origin===AO&&ev.data&&ev.data.mcxReady)post()};window.addEventListener('message',onmsg);
   async function prematch(){
-    const champs=((await get('LineFeed','GetChampsZip?sport=1'))||[]).filter(c=>WANT.test(c.L||'')&&!BAD.test(c.L||'')).slice(0,45),now=Date.now()/1000,out=[];
+    const TOP=[/England\. Premier League$/,/Spain\. La ?Liga$/,/Italy\. Serie A$/,/Germany\. Bundesliga$/,/France\. Ligue 1$/,/Champions League/,/Europa League/,/Conference League/,/England\. (FA Cup|EFL Cup|League Cup|Carabao|Community Shield)/,/Spain\. (Copa del Rey|Super ?Cup)/,/Italy\. (Coppa Italia|Super ?Cup|Cup)/,/Germany\. (DFB|Cup|Super ?Cup)/,/France\. (Coupe de France|Cup|Super ?Cup)/,/Saudi Arabia\./,/CAF|Confederation Cup/,/Africa(n)? Cup of Nations|AFCON/,/World Cup/,/Asian Cup/,/Nations League/,/European Championship|EURO \d|Euro \d/,/International|Friendl|National Teams/];
+    const rank=c=>{const L=c.L||'';if(BAD.test(L))return 99;const i=TOP.findIndex(r=>r.test(L));return i<0?99:i};
+    const champs=((await get('LineFeed','GetChampsZip?sport=1'))||[]).map(c=>[rank(c),c]).filter(x=>x[0]<99).sort((a,b)=>a[0]-b[0]).map(x=>x[1]).slice(0,90),now=Date.now()/1000,out=[];
     for(let k=0;k<champs.length;k+=6)await Promise.all(champs.slice(k,k+6).map(async c=>{try{for(const g of (await get('LineFeed','Get1x2_VZip?sports=1&champs='+c.LI+'&count=50&mode=4&getEmpty=true'))||[]){if(!g.O1||!g.O2||/[()]/.test(g.O1+g.O2)||!(g.S>now-600&&g.S<now+56*3600))continue;const m=codes([{E:(g.E||[]).map(x=>[x])}],{},1);if(m['1'])out.push({h:g.O1,a:g.O2,s:g.S,l:c.L,m})}}catch{}}));
     pre=out;preAt=Date.now()}
   async function run(){if(busy)return;busy=1;try{
-    if(Date.now()-preAt>5*60e3){try{await prematch();preErr=''}catch(e){preErr=e.message||String(e)}}
+    if(Date.now()-preAt>8*60e3){try{await prematch();preErr=''}catch(e){preErr=e.message||String(e)}}
     let all=[];try{all=(await get('LiveFeed','Get1x2_VZip?sports=1&count=100&mode=4&getEmpty=true'))||[];liveErr=''}catch(e){liveErr=e.message||String(e)}
     if(liveErr&&!pre.length)throw new Error(liveErr);
     const gs=all.filter(g=>g.O1&&g.O2&&!/[()]/.test(g.O1+g.O2)&&!BAD.test(g.L||'')).sort((a,b)=>WANT.test(b.L||'')-WANT.test(a.L||'')).slice(0,80);
@@ -420,7 +506,7 @@ function XBL(APP){
     last={v:1,at:Date.now(),src:location.host,games:games.filter(g=>Object.keys(g.m).length),pre,preAt};
     if(!post()){if(w&&w.closed||!w){stop();location.href=APP+'#xbl='+encodeURIComponent(JSON.stringify(last));return}}
     say('sending 1xBet odds: '+last.games.length+' live, '+pre.length+' upcoming'+(liveErr?' (live feed: '+liveErr+')':'')+(preErr?' (upcoming feed: '+preErr+')':'')+' · '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+'. Keep this tab open.');
-  }catch(err){say('could not read 1xBet live odds ('+(err.message||err)+'). Use the 1xBet website in your browser, not the 1xBet app, and tap the bookmark again.',1)}busy=0}
+  }catch(err){last=null;if(w&&!w.closed){try{w.postMessage({mcx:{v:1,at:Date.now(),src:location.host,games:[],err:String(err.message||err)}},AO)}catch{}}say('could not read 1xBet live odds ('+(err.message||err)+'). Use the 1xBet website in your browser, not the 1xBet app, and tap the bookmark again.',1)}busy=0}
   const t=setInterval(()=>{if(w&&w.closed){stop();return}run()},30000);
   function stop(){clearInterval(t);window.removeEventListener('message',onmsg);bx.remove();window.__mcx=null}
   window.__mcx=()=>{if(!w||w.closed)open();else try{w.focus()}catch{}run()};
@@ -428,8 +514,10 @@ function XBL(APP){
 }
 let xbl=ls.get('mc-xbl',null); // {at,src,games:[{home,away,start,sc,m}]}
 const xblFresh=()=>xbl&&Date.now()-xbl.at<3*60e3;
+let xblErr=null;
 function takeXBL(o,quiet){
-  if(!o||!Array.isArray(o.games))return;
+  if(o&&o.err){xblErr={at:Date.now(),msg:String(o.err).slice(0,120),src:String(o.src||'').slice(0,60)};render();return}
+  if(!o||!Array.isArray(o.games))return;xblErr=null;
   const clean=m=>{const r={};for(const [k,v] of Object.entries(m||{}))if(/^[0-9A-Za-z:.\-]{1,14}$/.test(k)&&+v>1&&+v<1000)r[k]=+v;return r};
   const G=g=>({home:String(g.h||'').slice(0,80),away:String(g.a||'').slice(0,80),start:+g.s||0,sc:Array.isArray(g.sc)?g.sc.map(Number):null,m:clean(g.m)});
   const pre=Array.isArray(o.pre)&&o.pre.length?o.pre.slice(0,800).map(G).filter(g=>g.home&&g.away):xbl?.pre||[];
@@ -930,7 +1018,9 @@ function pickRow(e,x){return pick2(e,x,e.state==='in')}
 // long reasons show one line; tap to read all (stays open across refreshes)
 const whyOpen=new Set();const WHY=t=>{const k=String(t).slice(0,60);return `<p class="why cl${whyOpen.has(k)?' open':''}" data-cl="${esc(k)}">${esc(t)}</p>`};
 document.addEventListener('click',e=>{const w=e.target.closest('[data-cl]');if(!w)return;const k=w.dataset.cl;w.classList.toggle('open');w.classList.contains('open')?whyOpen.add(k):whyOpen.delete(k)});
-function xblBanner(){if(xblFresh())return `<p class="note" style="border-inline-start:4px solid var(--win)"><b style="color:var(--win)">1xBet live odds on.</b> Prices refresh every 30 seconds while your 1xBet tab is open.</p>`;
+function xblBanner(){const nl=[...events.values()].filter(e=>e.state==='in').length,nm=[...events.values()].filter(e=>e.state==='in'&&e.xbSrc==='page').length;
+  if(xblErr&&Date.now()-xblErr.at<5*60e3)return `<div class="note" style="border:2px solid var(--lose)"><b>Your bookmark ran on ${esc(xblErr.src)}, but 1xBet's feed refused it: ${esc(xblErr.msg)}.</b> Screenshot the box at the bottom of the 1xBet page and send it to Claude.</div>`;
+  if(xblFresh())return `<p class="note" style="border-inline-start:4px solid var(--win)"><b style="color:var(--win)">1xBet live odds on.</b> 1xBet sent ${xbl.games.length} live games; ${nm} of your ${nl} live matches matched. Refreshes every 30 seconds while your 1xBet tab is open.${nm<nl?` Missing: ${[...events.values()].filter(e=>e.state==='in'&&e.xbSrc!=='page').slice(0,6).map(e=>esc(e.home.short+' v '+e.away.short)).join(', ')}.`:''}</p>`;
   return `<div class="note" style="border:2px solid #f59e0b;background:color-mix(in srgb,#f59e0b 12%,transparent);display:flex;gap:12px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:220px"><b style="font-size:16px">No 1xBet live odds yet.</b><br>Open 1xBet's website (live football) and tap your <b>⚡ 1xBet live odds</b> bookmark. Every live pick then shows 1xBet's real price. ${xbl?`Last prices came in ${Math.round((Date.now()-xbl.at)/60000)} min ago.`:'You haven\'t run it yet on this device.'}</div><button class="sm pri" data-goxbl>Set up the bookmark</button></div>`}
 function renderSlips(){
   const s=slipsFor(sel),all=s?.slips||[];
@@ -944,6 +1034,8 @@ function renderSlips(){
   if(!slipView)slipView=nPicks?'picks':'slips';
   const B=(v,t,n,hot)=>`<button data-sv="${v}" aria-pressed="${slipView===v}">${t}<span class="n${hot?' hot':''}">${n}</span></button>`;
   $('slipview').innerHTML=`<span class="grp">Before kickoff</span>${B('slips','Slips',safe.length)}${B('bold','Bold',bold.length)}${B('singles','Singles',singles.length)}<span class="grp">Live</span>${B('picks','Live picks',nPicks,nPicks)}${B('lslips','Live slips',Math.min(2,Math.max(0,nTop-1))+started.length)}${B('watch','Tips & watch',wl.length)}`;
+  const NC={slips:safe.length,bold:bold.length,singles:singles.length,picks:nPicks,lslips:Math.min(2,Math.max(0,nTop-1))+started.length,watch:wl.length};
+  for(const el of document.querySelectorAll('[data-nc]')){const v=NC[el.dataset.nc];el.textContent=v||'';el.hidden=!v}
   const preV=['slips','bold','singles'].includes(slipView);
   $('prebar').hidden=!preV;$('prenote').hidden=!preV;
   shown=[];const card=x=>{x=freshSlip(x);shown.push(x);return slipCard(x,shown.length-1,sel)};
@@ -953,7 +1045,7 @@ function renderSlips(){
     if(!pre.length){$('slipinfo').textContent='';$('slips').innerHTML=`<p class="note">${!dayState[sel]?.loaded?'Loading odds…':all.length?'Every match with a slip has kicked off. Their slips are under In-play.':'No upcoming matches with odds on this day yet. Odds usually appear 1 to 3 days before kickoff.'}</p>`;return}
     $('slipinfo').textContent=`${what} ${list.length} for ${dayName(sel)}, built at ${hm.format(new Date(s.at))}.`;
     if(!list.length){$('slips').innerHTML=`<p class="note">None in this tab for ${dayName(sel)}. Check ${slipView==='bold'?'Slips or Singles':slipView==='singles'?'Slips or Bold':'Bold or Singles'}.</p>`;return}
-    $('slips').innerHTML=(taken.length?`<p class="note">${taken.length} suggestion${taken.length>1?'s are':' is'} hidden because you already placed ${taken.length>1?'them':'it'}. Legs you've already bet are also left out of new slips. <button class="sm" data-showplaced>${showPlaced?'Hide them':'Show them'}</button></p>`:'')+list.map(card).join('');return;
+    navSync();$('slips').innerHTML=(taken.length?`<p class="note">${taken.length} suggestion${taken.length>1?'s are':' is'} hidden because you already placed ${taken.length>1?'them':'it'}. Legs you've already bet are also left out of new slips. <button class="sm" data-showplaced>${showPlaced?'Hide them':'Show them'}</button></p>`:'')+list.map(card).join('');return;
   }
   // In-play
   let h='';
@@ -984,7 +1076,7 @@ function renderSlips(){
     }
   }
   $('slipinfo').textContent='';
-  $('slips').innerHTML=h;
+  $('slips').innerHTML=h;navSync();
 }
 function betReturn(b){
   const st=b.legs.map(legState);
@@ -1031,11 +1123,18 @@ function render(){
   $('v-matches').hidden=tab!=='matches';$('v-slips').hidden=tab!=='slips';$('v-bets').hidden=tab!=='bets';$('days').hidden=tab==='bets';
   if(tab==='matches')renderMatches();else if(tab==='slips')renderSlips();else renderBets();
   renderBar();
+  navSync();
+}
+function navSync(){
+  const cur=tab==='slips'?'slips:'+slipView:tab,live=tab==='slips'&&['picks','lslips','watch'].includes(slipView);
+  for(const b of document.querySelectorAll('#side [data-nav]'))b.setAttribute('aria-current',b.dataset.nav===cur?'page':'false');
+  for(const b of document.querySelectorAll('#bnav button')){const on=b.dataset.nav?live:b.dataset.tab===tab&&!(tab==='slips'&&live);b.setAttribute('aria-pressed',on)}
 }
 // ============ Actions ============
 document.addEventListener('click',e=>{
   const t=e.target;
-  const tb=t.closest('[data-tab]');if(tb){tab=tb.dataset.tab;render();scrollTo({top:0});return}
+  const nv=t.closest('[data-nav]');if(nv){const [a,b]=nv.dataset.nav.split(':');tab=a;if(b)slipView=b;else if(a==='slips'&&['picks','lslips','watch'].includes(slipView))slipView='slips';render();scrollTo({top:0});return}
+  const tb=t.closest('[data-tab]');if(tb){if(tb.dataset.tab==='slips'&&['picks','lslips','watch'].includes(slipView))slipView='slips';tab=tb.dataset.tab;render();scrollTo({top:0});return}
   const d=t.closest('[data-day]');if(d){sel=d.dataset.day;render();if(!dayState[sel]?.loaded)refresh();return}
   const f=t.closest('[data-f]');if(f){filter=f.dataset.f;render();return}
   if(t.closest('[data-showplaced]')){showPlaced=!showPlaced;renderSlips();return}
