@@ -125,6 +125,8 @@ label{display:grid;gap:4px;font-size:13px;font-weight:600}
 .sub{margin-top:22px;font-size:24px}
 .srct{align-self:center;font-size:10px;font-weight:700;border-radius:4px;padding:2px 5px;background:var(--line);color:var(--dim)}.srct.xbt{background:#1a5fb4;color:#fff}
 .xb{font-size:12px;color:var(--dim);margin-top:2px}.xb b{color:var(--ink)}
+#lp{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--bg);border-top:2px solid var(--ink);box-shadow:0 -10px 30px rgba(0,0,0,.35);padding:14px 0 22px}
+#lp .v{font-size:22px;font-weight:700;margin-top:8px}
 #pl{position:fixed;inset:0;z-index:8;background:var(--bg);overflow:auto;padding:16px 0 30px}
 #pl .dots{display:flex;gap:4px;margin:10px 0}#pl .dots i{flex:1;height:6px;border-radius:3px;background:var(--line)}#pl .dots .on{background:var(--ink)}#pl .dots .done{background:var(--win)}
 #pl .big{font-size:34px}#pl .go{width:100%;min-height:64px;font-size:20px;margin-top:14px}
@@ -182,6 +184,7 @@ label{display:grid;gap:4px;font-size:13px;font-weight:600}
 <div class="row" style="margin-top:12px"><button class="pri" id="sh-save">I placed this</button><button id="sh-place">Place on 1xBet</button><button id="sh-copy">Copy</button><button id="sh-clear">Clear</button></div>
 </div></div>
 <div id="pl" hidden></div>
+<div id="lp" hidden></div>
 <div id="toast" role="status"></div>
 <script>
 {
@@ -752,7 +755,7 @@ function analysis(e){
   if(R.notes.length)parts.push(`<div><h4>Claude's research</h4>${R.notes.slice(0,4).map(n=>`<p>${esc(n.why)}</p>`).join('')}</div>`);
   // 3. What to bet
   const picks=betIdeas(e);
-  if(picks.length)parts.push(`<div><h4>${e.state==='in'?'What to bet now':'What to bet'}</h4>${picks.map(x=>`<div class="pk"><div><b>${esc(x.bet)}</b>${x.min?` <span class="dim">· take at ${esc(x.min)} or better</span>`:''}${bk(x)}</div>${x.m&&findMk(e,x.m)?`<button class="sm" data-mk="${esc(e.id)}|${esc(x.m)}">${builder.some(b=>b.eid===e.id&&b.m===x.m)?'Added':'Add'}</button>`:'<span></span>'}<p class="why dim">${esc(x.why)}</p></div>`).join('')}</div>`);
+  if(picks.length)parts.push(`<div><h4>${e.state==='in'?'What to bet now':'What to bet'}</h4>${picks.map(x=>`<div class="pk"><div><b>${esc(x.bet)}</b>${x.min?` <span class="dim">· take at ${esc(x.min)} or better</span>`:''}${bk(x)}${e.state==='in'?chk(e,x):''}</div>${x.m&&findMk(e,x.m)?`<button class="sm" data-mk="${esc(e.id)}|${esc(x.m)}">${builder.some(b=>b.eid===e.id&&b.m===x.m)?'Added':'Add'}</button>`:'<span></span>'}<p class="why dim">${esc(x.why)}</p></div>`).join('')}</div>`);
   else if(e.state!=='post')parts.push(`<div><h4>What to bet</h4><p class="dim">${f?'No market here is clearly worth it right now: the prices are tight on both sides. Watch it live instead; the In-play tab will flag it if it opens up.':'Nothing yet without prices.'}</p></div>`);
   return `<div class="det an">${parts.join('')}</div>`;
 }
@@ -772,7 +775,7 @@ function betIdeas(e){
 function liveBox(e){
   const L=live[e.id];if(!L||e.state!=='in')return '';const H=L.st.home,A=L.st.away,v=x=>isFinite(x)?x:'–';
   const a=angles(e);
-  return `<p class="stat">Shots ${v(H.totalShots)}-${v(A.totalShots)} · on target ${v(H.shotsOnTarget)}-${v(A.shotsOnTarget)} · possession ${v(H.possessionPct)}%-${v(A.possessionPct)}% · corners ${v(H.wonCorners)}-${v(A.wonCorners)}${(H.redCards||A.redCards)?` · red cards ${v(H.redCards)}-${v(A.redCards)}`:''}</p>${a.length?`<div class="angles">${a.map(x=>`<div><b>${esc(x.bet)}</b> · take at ${x.min} or better${bk(x)}${x.m&&findMk(e,x.m)?` <button class="sm" data-mk="${esc(e.id)}|${esc(x.m)}">${builder.some(b=>b.eid===e.id&&b.m===x.m)?'Added':'Add'}</button>`:''}<br><span class="dim">${esc(x.why)}</span></div>`).join('')}</div>`:''}`;
+  return `<p class="stat">Shots ${v(H.totalShots)}-${v(A.totalShots)} · on target ${v(H.shotsOnTarget)}-${v(A.shotsOnTarget)} · possession ${v(H.possessionPct)}%-${v(A.possessionPct)}% · corners ${v(H.wonCorners)}-${v(A.wonCorners)}${(H.redCards||A.redCards)?` · red cards ${v(H.redCards)}-${v(A.redCards)}`:''}</p>${a.length?`<div class="angles">${a.map(x=>`<div><b>${esc(x.bet)}</b> · take at ${x.min} or better${bk(x)}${chk(e,x)}${x.m&&findMk(e,x.m)?` <button class="sm" data-mk="${esc(e.id)}|${esc(x.m)}">${builder.some(b=>b.eid===e.id&&b.m===x.m)?'Added':'Add'}</button>`:''}<br><span class="dim">${esc(x.why)}</span></div>`).join('')}</div>`:''}`;
 }
 function slipCard(s,i,day){
   const PL=placedSet();
@@ -816,8 +819,9 @@ function watchlist(){
   }
   return out.slice(0,10);
 }
+const chk=(e,x)=>x.min?` <button class="sm" data-lpc="${esc(e.id)}|${esc(x.m||'')}|${x.min}|${esc(x.bet)}">Check 1xBet price</button>`:'';
 const bk=x=>x.book?` · 1xBet now <b>${F(x.book)}</b>${x.book>=x.min?' <span class="flag" style="color:var(--win)">value</span>':' <span class="dim">(below, wait)</span>'}`:'';
-function pickRow(e,x){return `<div class="pkrow"><div><b>${esc(x.bet)}</b>${x.min?` <span class="dim">· take at ${esc(x.min)} or better</span>`:''}${bk(x)}</div>${x.m&&findMk(e,x.m)?`<button class="sm" data-mk="${esc(e.id)}|${esc(x.m)}">${builder.some(b=>b.eid===e.id&&b.m===x.m)?'Added':'Add to slip'}</button>`:'<span></span>'}<p class="why dim">${esc(x.why)}</p></div>`}
+function pickRow(e,x){return `<div class="pkrow"><div><b>${esc(x.bet)}</b>${x.min?` <span class="dim">· take at ${esc(x.min)} or better</span>`:''}${bk(x)}${e.state==='in'?chk(e,x):''}</div>${x.m&&findMk(e,x.m)?`<button class="sm" data-mk="${esc(e.id)}|${esc(x.m)}">${builder.some(b=>b.eid===e.id&&b.m===x.m)?'Added':'Add to slip'}</button>`:'<span></span>'}<p class="why dim">${esc(x.why)}</p></div>`}
 function renderSlips(){
   const s=slipsFor(sel),all=s?.slips||[];
   const pl=placedSet(),isTaken=x=>{const k=x.legs.filter(l=>l.eid&&l.m);return k.length>0&&k.every(l=>pl.has(l.eid+'|'+l.m))};
@@ -990,6 +994,20 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-pl]');if(!
 document.addEventListener('change',e=>{if(e.target.id==='xb-url'){let v=e.target.value.trim();if(v&&!/^https?:/.test(v))v='https://'+v;xbURL=v||'https://1xbet.com/en/line/football';ls.set('mc-xb',xbURL)}});
 // Back from 1xBet after copying: move to the next leg.
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&plc?.away){plc.away=false;if(plc.i<plc.legs.length){plc.i++;renderPlace();toast(plc.i<plc.legs.length?`Leg ${plc.i+1} of ${plc.legs.length} ready`:'All legs added')}}});
+// ============ Check a live 1xBet price against the fair price ============
+let lpc=null;
+function renderLP(){const P=$('lp');if(!lpc){P.hidden=true;return}P.hidden=false;const e=events.get(lpc.eid);
+  P.innerHTML=`<div class="wrap"><div class="row" style="justify-content:space-between"><div><p class="dim">${esc(e?e.home.short+' '+e.h+'-'+e.a+' '+e.away.short+' · '+e.clock:'')}</p><h3>${esc(lpc.bet)}</h3></div><button class="sm" data-lpx>Close</button></div>
+<p class="dim" style="margin-top:4px">Fair price right now ${F(lpc.fair)}. Worth it at <b>${F(lpc.min)}</b> or more.</p>
+<label style="margin-top:10px">Price 1xBet shows now<input id="lp-in" type="number" step="0.01" min="1" inputmode="decimal" placeholder="e.g. 1.85"></label><p class="v" id="lp-v"></p>
+<div class="row" style="margin-top:8px"><button class="pri" data-lpadd ${lpc.m?'':'disabled'}>Add to slip at this price</button></div></div>`;
+  $('lp-in').focus();}
+function lpVerdict(){const v=+$('lp-in').value,o=$('lp-v');if(!(v>1)){o.textContent='';return}const edge=(v/lpc.fair-1)*100;
+  o.innerHTML=v>=lpc.min?`<span style="color:var(--win)">Take it. ${edge>=0?'+':''}${edge.toFixed(0)}% over fair.</span>`:v>=lpc.fair?`<span style="color:var(--dim)">Thin. Only ${edge.toFixed(0)}% over fair: wait a minute or two for a better price.</span>`:`<span style="color:var(--lose)">Skip. ${Math.abs(edge).toFixed(0)}% under fair: 1xBet is pricing this tighter than the game says.</span>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lpc]');if(b){const [eid,m,min,...bet]=b.dataset.lpc.split('|');const ev=events.get(eid),i=m&&ev&&findMk(ev,m);lpc={eid,m,min:+min,bet:bet.join('|'),fair:i?(i.fair||1/i.p):+min/1.05};renderLP();return}
+  if(e.target.closest('[data-lpx]')){lpc=null;renderLP();return}
+  if(e.target.closest('[data-lpadd]')&&lpc?.m){const ev=events.get(lpc.eid),i=findMk(ev,lpc.m),v=+$('lp-in').value;if(!i)return;const had=builder.findIndex(x=>x.eid===lpc.eid);if(had>=0)builder.splice(had,1);builder.push({eid:lpc.eid,slug:ev.slug,m:lpc.m,label:mLabel(ev,lpc.m),price:v>1?v:+lpc.min,p:i.p,home:ev.home.short,away:ev.away.short,league:ev.league,ts:ev.ts});ls.set('mc-builder',builder);lpc=null;renderLP();render();toast('Added to your slip')}});
+document.addEventListener('input',e=>{if(e.target.id==='lp-in')lpVerdict()});
 const slipText=(name,legs)=>name+'\n'+legs.map((l,i)=>{const e=events.get(l.eid);return `${i+1}. ${e?e.home.name+' - '+e.away.name:(l.home||'')+' - '+(l.away||'')} | ${l.label} | ${l.price?l.price.toFixed(2):'?'}`}).join('\n')+`\nTotal odds ${F(legs.reduce((x,l)=>x*(l.price||1),1))}`;
 async function copy(t,msg){
   let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch{}
