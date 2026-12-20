@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T15:15:16Z",
+ "updated": "2026-12-20T16:15:02Z",
  "days": {
   "2026-12-20": {
    "notes": "Deep research rebuild, 13:40 Cairo. Fiorentina v Bologna had kicked off, so its live tips and the two slips with Bologna stay. Strongest edges: Rayo v winless Málaga, Hoffenheim v a Union side on five straight losses, Getafe's goal drought and Forest v Everton's one-scorer pattern. Dropped from this morning: Atlético (five attackers out), Schalke goals (sources conflict: no home goal all season v market overs) and Genoa unders (previews split). Kick-offs Cairo: Rayo 15:00; Brighton, Forest, Sunderland, Torino, Venezia 16:00; Freiburg 16:30; Celta 17:15; Arsenal and Union 18:30; Genoa 19:00; Alavés and Getafe 19:30; Schalke 20:30; Atalanta 21:45; Deportivo 22:00. Check lineups an hour before for Matanović (Freiburg), Cunha and De Ligt (United), and Krstović (Atalanta).",
@@ -395,13 +395,13 @@
      "match": "1. FC Union Berlin v TSG Hoffenheim",
      "eid": "401884694",
      "team": "1. FC Union Berlin",
-     "text": "Union are 17th, five straight league defeats, nine without a win, 11 goals in 13 and a defence missing four. Hoffenheim are 13th but just beat Bayern 3-1; they miss Kabak, Burger and Hajdari. Sports Mole 0-2, Football Faithful 1-2 and Hoffenheim at 1.75; BTTS hit in 80% of both sides' recent games. Bet Hoffenheim win (DNB in the safer slip). Sources: 3 read in full + 15 previews scanned."
+     "text": "Union are in freefall, with five straight league defeats, nine without a win and 0.5 points a game at home, and they are missing Juranovic (ill) and Kohn (banned). Hoffenheim beat Bayern 3-1 and are three unbeaten, but their centre-back depth is thin with Hajdari, Kabak, Bernardo and Gendrey out, so Union can still nick a goal. The previews agree on Hoffenheim (0-2 and 0-3). Back the away win and Hlozek, and check the confirmed XI an hour before kickoff. Sources: 4"
     },
     {
      "match": "Genoa v Udinese",
      "eid": "401875045",
      "team": "Genoa",
-     "text": "Genoa are 11th but lost three of four; Udinese are bottom, 33 conceded, two points from six away. Sports Mole says 1-0 and the last four at Marassi had 5 goals total, but Football Whispers tips over 2.5 at 2.30 because Udinese's away games often have 3+. Sources conflict, so skip. Sources: 2 read in full + 19 previews scanned."
+     "text": "This is bottom side Udinese, with one away win all season, Davis and Gueye injured and only Bayo returning up front, against a Genoa side 11th and six points clear of the drop. Genoa have lost one of their last nine against Udinese, and the previews split on goals (Sports Mole 1-0, Football Whispers 2-1 and over 2.5), so the only clean angle is Genoa draw no bet. Sources: 3"
     },
     {
      "match": "Alavés v Elche",
@@ -455,34 +455,16 @@
      "match": "Celta Vigo v Atlético Madrid",
      "eid": "401882764",
      "team": "Celta Vigo",
-     "text": "Kicking off now at Balaídos. Atlético are missing Julián Álvarez, Sørloth, Lookman, Baena and Hjulmand, so Lee Kang-In and Arnau Ortiz lead the line with Grimaldo starting at left back. Celta (16th, no league win since October, out of the cup to Arosa) are without Aspas and Borja Iglesias and score 1.1 a game. Previews split between BTTS and a tight 1-2 Atlético win. The cleanest angle is under 2.5 goals, with Atlético DNB from the earlier tip. Sources: 6"
+     "text": "This kicked off at 17:15 Cairo. Live feeds checked at 18:15 Cairo (ESPN, SofaScore, 365Scores, Atlántico, VAVEL, Eurosport) were still showing cached pre-match pages, and one live-blog headline hints at an Atlético lead (0-1) that I couldn't confirm, so there's no new in-play bet this hour. Check the app's live score: at 0-1 with Celta (13 goals in 16) chasing, Atlético to win the rest of the match is the angle; at 0-0 after 60', the earlier under 2.5 pick stands. Sources: 8"
     },
     {
      "match": "Arsenal v Manchester United",
      "eid": "401879204",
      "team": "Arsenal",
-     "text": "Kicks off 18:30 Cairo. Arsenal are top and have won nine of their last ten home league games, but they have gone seven matches without a clean sheet and Saka is out (Zubimendi doubtful). United are 19th: they have conceded in every away game and have no away win, but they have scored in five of eight trips and lead the league in shots. Šeško, Baleba, Ugarte and Yoro are out, and Cunha, de Ligt and Lisandro are late tests. Most previews call it 3-1 Arsenal. Play Arsenal win and BTTS plus Arsenal corners, and recheck the lineups at 17:30. Sources: 6"
+     "text": "Lineups are in: Arsenal 4-2-3-1 with Havertz up top, Odegaard, Madueke and Tzolis behind him, and Saliba, Calafiori, Eze and Gyokeres on the bench. United start Rashford, Mbeumo and Bruno, but they are 19th, have lost 6 of their last 8 and have conceded in all 15 league games. Opta has Arsenal at 70.6%, and bookmakers set the total at 3.5. The angle is Arsenal winning by two or more with goals at both ends, so play Arsenal -1 AH and Havertz to score on top of the earlier Arsenal win & BTTS pick. Sources: 7"
     }
    ],
    "live": [
-    {
-     "match": "Fiorentina v Bologna",
-     "eid": "401874836",
-     "at": "13:05 Cairo · KO 13:30",
-     "bet": "Both teams to score – Yes",
-     "minOdds": 1.7,
-     "tag": "Pre-match",
-     "why": "Fiorentina have kept zero clean sheets and BTTS has landed in every home game (conceding ~2 per home match), while Bologna have 13 pts from 8 away games. Mastantuono and Pellegrino (6 goals) are back for Fiorentina."
-    },
-    {
-     "match": "Fiorentina v Bologna",
-     "eid": "401874836",
-     "at": "13:05 Cairo · KO 13:30",
-     "bet": "Bologna +0.5 Asian handicap (X2)",
-     "minOdds": 1.65,
-     "tag": "Pre-match",
-     "why": "Fiorentina sit a point above the drop with one home league win all season and have lost 3 of their last 4; Bologna have their best away start this century (13 pts from 8). Market moved toward Fiorentina (2.25 to 2.10), so Bologna's side is better value now; Ferguson and Orsolini are out for Bologna."
-    },
     {
      "match": "Fiorentina v Bologna",
      "eid": "401874836",
@@ -707,6 +689,51 @@
      "minOdds": 1.6,
      "tag": "Pre-match",
      "why": "Arsenal have had 7+ corners in 6 of their last 7 league meetings with United and averaged 7.5 corners in their last four home games. With Saka out they work the ball wide through Madueke and Tzolis and United sit deep away. Check lineups at 17:30 Cairo."
+    },
+    {
+     "match": "Arsenal v Manchester United",
+     "eid": "401879204",
+     "at": "18:15 Cairo · KO 18:30",
+     "bet": "Arsenal -1 Asian handicap",
+     "minOdds": 1.55,
+     "tag": "Pre-match",
+     "why": "Opta gives Arsenal 70.6%; United are 19th, have lost 6 of their last 8 league games, conceded in all 15 and ship 2.4 a game away, while Arsenal average 3.6 total goals at home. Confirmed XI: Havertz leads the line with Odegaard behind, Saliba and Calafiori benched but Gabriel and Konsa start, and United have Martinez, Yoro and Ugarte out. A one-goal win only pushes."
+    },
+    {
+     "match": "Arsenal v Manchester United",
+     "eid": "401879204",
+     "at": "18:15 Cairo · KO 18:30",
+     "bet": "Kai Havertz anytime scorer",
+     "minOdds": 2.0,
+     "tag": "Pre-match",
+     "why": "Gyokeres is on the bench, so Havertz starts as the lone No. 9 against a United back line that has conceded in every league game. Previews price him around 11/10 and footballpredictions names him as the scorer pick."
+    },
+    {
+     "match": "1. FC Union Berlin v TSG Hoffenheim",
+     "eid": "401884694",
+     "at": "18:15 Cairo · KO 18:30",
+     "bet": "Hoffenheim to win",
+     "minOdds": 1.7,
+     "tag": "Pre-match",
+     "why": "Union have lost five straight league games, are winless in nine, have the second-worst attack (11 in 13) and take 0.5 points a game at home. Hoffenheim are three unbeaten, including a 3-1 win over Bayern, and won both meetings last season. Sports Mole and footballpredictions both call it for Hoffenheim (0-2 and 0-3)."
+    },
+    {
+     "match": "1. FC Union Berlin v TSG Hoffenheim",
+     "eid": "401884694",
+     "at": "18:15 Cairo · KO 18:30",
+     "bet": "Adam Hlozek anytime scorer",
+     "minOdds": 2.2,
+     "tag": "Pre-match",
+     "why": "Hlozek is predicted to start up front beside Asllani against a Union side that has conceded 20 in nine and is missing Juranovic and Kohn on the flank. He is priced around 13/10 pre-match, so wait for 2.2+ once lineups confirm him."
+    },
+    {
+     "match": "Genoa v Udinese",
+     "eid": "401875045",
+     "at": "18:15 Cairo · KO 19:00",
+     "bet": "Genoa draw no bet",
+     "minOdds": 1.55,
+     "tag": "Pre-match",
+     "why": "Udinese are bottom, have taken 2 points from their last six away games, have one road win all season and are without Davis and Gueye. Genoa have lost one of their last nine against Udinese, and both Sports Mole (1-0) and Football Whispers (2-1) back Genoa."
     }
    ]
   },
