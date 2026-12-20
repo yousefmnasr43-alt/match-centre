@@ -457,9 +457,9 @@ function applyXB(){
     if(e.state==='in'&&xbPre[e.id]?.['1'])e.odds=xbOdds(xbPre[e.id]);
     if(!pool.length||(e.state!=='pre'&&e.state!=='in'))continue;
     let best=null,bs=0;
-    for(const g of pool){if(Math.abs(g.start*1000-e.ts)>3*3600e3)continue;const a=tsim(e.home.name,g.home),b=tsim(e.away.name,g.away);if(!a||!b)continue;const sc=a+b+(Math.abs(g.start*1000-e.ts)<20*60e3?1:0);if(sc>bs){bs=sc;best=g}}
+    for(const g of pool){if(g.start&&Math.abs(g.start*1000-e.ts)>3*3600e3)continue;const a=tsim(e.home.name,g.home),b=tsim(e.away.name,g.away);if(!a||!b)continue;const sc=a+b+(Math.abs(g.start*1000-e.ts)<20*60e3?1:0);if(sc>bs){bs=sc;best=g}}
     if(!best)continue;const x=best.m;
-    if(e.state==='pre'&&best.start*1000>Date.now()-60e3){e.xb=x;xbPre[e.id]=x;if(x['1']&&x.X&&x['2'])e.odds=xbOdds(x)}
+    if(e.state==='pre'&&(!best.start||best.start*1000>Date.now()-60e3)){e.xb=x;xbPre[e.id]=x;if(x['1']&&x.X&&x['2'])e.odds=xbOdds(x)}
     else if(e.state==='in'&&!best.bk)e.xbLive=x;
   }
 }
@@ -479,16 +479,29 @@ function XBL(APP){
       else if(t===7||t===3829){if(!v)put('DNB1',c);if(ah)put('AH1:'+f(v),c)}else if(t===8||t===3830){if(!v)put('DNB2',c);if(ah)put('AH2:'+f(v),c)}
       else if(t===11)put('HO:'+f(v),c);else if(t===12)put('HU:'+f(v),c);else if(t===13)put('AO:'+f(v),c);else if(t===14)put('AU:'+f(v),c)}return o};
   const good={};const SEEN=window.__mcxSeen||(window.__mcxSeen=new Set());try{performance.setResourceTimingBufferSize(5000)}catch{}
-  try{if(!window.__mcxHook){window.__mcxHook=1;const of=window.fetch;window.fetch=function(u,...a){try{SEEN.add(String(u&&u.url||u))}catch{}return of.call(this,u,...a)};const oo=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u,...a){try{SEEN.add(String(u))}catch{}return oo.call(this,m,u,...a)}}}catch{}
+  try{if(!window.__mcxHook){window.__mcxHook=1;const of=window.fetch;window.fetch=function(u,...a){try{SEEN.add(String(u&&u.url||u))}catch{}return of.call(this,u,...a)};const OW=window.WebSocket;window.__mcxWS=window.__mcxWS||new Set();window.WebSocket=function(u,...a){try{window.__mcxWS.add(String(u))}catch{}return new OW(u,...a)};window.WebSocket.prototype=OW.prototype;const oo=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u,...a){try{SEEN.add(String(u))}catch{}return oo.call(this,m,u,...a)}}}catch{}
   const disc=()=>{const abs=u=>{try{return new URL(u,location.href).href}catch{return ''}};const all=[...new Set([...performance.getEntriesByType('resource').map(e=>e.name),...[...SEEN].map(abs)])].filter(Boolean);
     let pre=null,extra='';for(const u of all){const m=u.match(/^(.*\/)(LiveFeed|LineFeed)\/[^/?]+\?(.*)$/i);if(m){pre=m[1];const q=new URLSearchParams(m[3]);const keep=['partner','gr','country','lng','ref','tz','virtualSports','noFilterBlockEvent'];extra=keep.filter(k=>q.has(k)).map(k=>'&'+k+'='+encodeURIComponent(q.get(k))).join('');break}}
     const api=all.filter(u=>!/\.(js|css|png|jpe?g|svg|gif|webp|woff2?|ico)(\?|$)/i.test(u)&&/api|feed|line|live|zip|odds|event|game|champ|sport/i.test(u)).map(u=>u.replace(/^https?:\/\//,'').slice(0,90));
     return {pre,extra,seen:[...new Set(api)].slice(0,6)}};
   const get=async(feed,p)=>{let err;const d=disc(),q2=d.extra?d.extra.replace(/&lng=[^&]*/,'')+'&lng=en':Q;for(const b of good[feed]?[good[feed]]:[...(d.pre?[d.pre+feed+'/']:[]),location.origin+'/service-api/'+feed+'/',location.origin+'/'+feed+'/']){try{const r=await fetch(b+p+(good[feed]?good.q:q2),{headers:{accept:'application/json'}});if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();good[feed]=b;good.q=q2;return j.Value}catch(e){err=e}}const dd=disc();throw new Error((err&&err.message||err)+(dd.seen.length?'; page uses '+dd.seen.join(' , '):'; no feed calls seen on this page, open live football first'))};
   const bx=document.createElement('div');bx.style.cssText='position:fixed;left:10px;bottom:10px;z-index:2147483647;background:#111827;color:#fff;font:14px/1.35 system-ui,sans-serif;padding:10px 12px;border-radius:10px;max-width:320px;box-shadow:0 4px 18px rgba(0,0,0,.4)';
-  const say=(t,warn)=>{bx.innerHTML='<b style="color:'+(warn?'#fca5a5':'#86efac')+'">Match centre</b> '+t+' <button style="margin-left:6px;background:#374151;color:#fff;border:0;border-radius:6px;padding:3px 8px">Stop</button>';bx.querySelector('button').onclick=stop};
+  const say=(t,warn)=>{bx.innerHTML='<b style="color:'+(warn?'#fca5a5':'#86efac')+'">Match centre</b> '+t+' <button data-s style="margin-left:6px;background:#374151;color:#fff;border:0;border-radius:6px;padding:3px 8px">Stop</button>'+(warn?' <button data-r style="margin-left:6px;background:#c8ff3e;color:#000;border:0;border-radius:6px;padding:3px 8px">Copy report for Claude</button>':'');bx.querySelector('[data-s]').onclick=stop;const rb=bx.querySelector('[data-r]');if(rb)rb.onclick=()=>{const o=[...document.querySelectorAll('body *')].find(e=>!e.children.length&&/^\d{1,3}[.,]\d{2,3}$/.test(e.textContent.trim()));let a=o;for(let i=0;i<6&&a&&a.parentElement;i++)a=a.parentElement;const rep=JSON.stringify({u:location.href,res:[...new Set(performance.getEntriesByType('resource').map(e=>e.name.split('?')[0]))].filter(u=>!/\.(js|css|png|jpe?g|svg|gif|webp|woff2?|ico)$/i.test(u)).slice(-40),ws:[...(window.__mcxWS||[])],row:a?a.outerHTML.replace(/\s(style|src|srcset|d)="[^"]*"/g,'').slice(0,4000):null});navigator.clipboard.writeText(rep).then(()=>{rb.textContent='Copied: paste it to Claude'},()=>{prompt('Copy this and send it to Claude',rep)})}};
   document.body.appendChild(bx);say('reading live odds…');
-  let w=null,last=null,busy=0,pre=[],preAt=0,liveErr='',preErr='';
+  const domScrape=()=>{const isOdd=t=>/^\d{1,3}[.,]\d{2,3}$/.test(t),isLine=t=>/^[+-]?\d{1,2}([.,](5|25|75|0))?$/.test(t);
+    const vis=el=>{const r=el.getBoundingClientRect();return r.width>0&&r.height>0};
+    const NOTNAME=/^(total|handicap|over|under|draw|more|less|live|1x2|double chance|both teams|bet|odds|markets?|\+\d+|[0-9:'’ +.-]+|half|time|corner|card|w1|w2|x|1x|12|x2)$/i;
+    const leaves=[...document.querySelectorAll('body *')].filter(el=>!el.children.length&&el.textContent.trim()&&vis(el));
+    const oddEls=leaves.filter(el=>isOdd(el.textContent.trim()));const rows=new Set();
+    for(const o of oddEls){let a=o.parentElement;for(let d=0;d<12&&a&&a!==document.body;d++,a=a.parentElement){const ls=[...a.querySelectorAll('*')].filter(e=>!e.children.length);const n=ls.filter(e=>isOdd(e.textContent.trim())).length;if(n<3)continue;const names=ls.filter(e=>{const t=e.textContent.trim();return t.length>=3&&t.length<=40&&/\p{L}{3}/u.test(t)&&!NOTNAME.test(t)});if(names.length>=2){rows.add(a);break}}}
+    const small=[...rows].filter(r=>![...rows].some(x=>x!==r&&r.contains(x)));const out=[];
+    for(const r of small){const ls=[...r.querySelectorAll('*')].filter(e=>!e.children.length&&e.textContent.trim());const names=[];for(const e of ls){const t=e.textContent.trim();if(t.length>=3&&t.length<=40&&/\p{L}{3}/u.test(t)&&!NOTNAME.test(t)&&!names.includes(t))names.push(t);if(names.length===2)break}
+      if(names.length<2)continue;const toks=ls.map(e=>e.textContent.trim().replace(',','.')).filter(t=>isOdd(t)||isLine(t));const od=toks.filter(isOdd).map(Number);if(od.length<3||!((1/od[0]+1/od[1]+1/od[2])>.98&&(1/od[0]+1/od[1]+1/od[2])<1.2))continue;
+      const m={'1':od[0],X:od[1],'2':od[2]};if(od.length>=6&&od[3]<od[0]+.01&&od[5]<od[2]+.01){m['1X']=od[3];m['12']=od[4];m['X2']=od[5]}
+      for(let i=1;i+1<toks.length;i++)if(isLine(toks[i])&&!isOdd(toks[i])&&isOdd(toks[i-1])&&isOdd(toks[i+1])&&/\.5$/.test(toks[i])){m['O'+(+toks[i])]=+toks[i-1];m['U'+(+toks[i])]=+toks[i+1];break}
+      out.push({h:names[0],a:names[1],s:0,sc:null,m})}
+    return out};
+  let w=null,last=null,busy=0,pre=[],preAt=0,liveErr='',preErr='',fails=0;
   const open=()=>{try{w=window.open(APP+'#xbl=wait','matchcentre')}catch{w=null}};
   const post=()=>{if(w&&!w.closed&&last){try{w.postMessage({mcx:last},AO);return true}catch{}}return false};
   const onmsg=ev=>{if(ev.origin===AO&&ev.data&&ev.data.mcxReady)post()};window.addEventListener('message',onmsg);
@@ -499,9 +512,12 @@ function XBL(APP){
     for(let k=0;k<champs.length;k+=6)await Promise.all(champs.slice(k,k+6).map(async c=>{try{for(const g of (await get('LineFeed','Get1x2_VZip?sports=1&champs='+c.LI+'&count=50&mode=4&getEmpty=true'))||[]){if(!g.O1||!g.O2||/[()]/.test(g.O1+g.O2)||!(g.S>now-600&&g.S<now+56*3600))continue;const m=codes([{E:(g.E||[]).map(x=>[x])}],{},1);if(m['1'])out.push({h:g.O1,a:g.O2,s:g.S,l:c.L,m})}}catch{}}));
     pre=out;preAt=Date.now()}
   async function run(){if(busy)return;busy=1;try{
-    if(Date.now()-preAt>8*60e3){try{await prematch();preErr=''}catch(e){preErr=e.message||String(e)}}
-    let all=[];try{all=(await get('LiveFeed','Get1x2_VZip?sports=1&count=100&mode=4&getEmpty=true'))||[];liveErr=''}catch(e){liveErr=e.message||String(e)}
-    if(liveErr&&!pre.length)throw new Error(liveErr);
+    if(fails<2&&Date.now()-preAt>8*60e3){try{await prematch();preErr=''}catch(e){preErr=e.message||String(e)}}
+    let all=[];if(fails<2){try{all=(await get('LiveFeed','Get1x2_VZip?sports=1&count=100&mode=4&getEmpty=true'))||[];liveErr='';fails=0}catch(e){liveErr=e.message||String(e);if(!pre.length)fails++}}
+    if((liveErr||fails>=2)&&!pre.length){const d=domScrape();if(d.length){const lv=/live/i.test(location.pathname);last={v:1,at:Date.now(),src:location.host+' (screen)',games:lv?d:[],pre:lv?[]:d,preAt:Date.now()};
+      if(!post()){if(w&&w.closed||!w){stop();location.href=APP+'#xbl='+encodeURIComponent(JSON.stringify(last));return}}
+      say('reading odds off this page: '+d.length+(lv?' live':' upcoming')+' matches · '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+'. Keep this tab open'+(lv?'':' (open Live → Football for live odds)')+'.');busy=0;return}
+      throw new Error(liveErr||'feed not found')}
     const gs=all.filter(g=>g.O1&&g.O2&&!/[()]/.test(g.O1+g.O2)&&!BAD.test(g.L||'')).sort((a,b)=>WANT.test(b.L||'')-WANT.test(a.L||'')).slice(0,80);
     const games=[];let i=0;
     const one=async g=>{let m={};if(WANT.test(g.L||'')&&i++<30){try{const d=await get('LiveFeed','GetGameZip?id='+g.I+'&isSubGames=true&GroupEvents=true&countevents=250&grMode=4');m=codes(d&&d.GE)}catch{}}

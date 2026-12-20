@@ -29,6 +29,19 @@
     }
     const dd = disc(); throw new Error((err && err.message || err) + (dd.seen.length ? '; page uses ' + dd.seen.join(' , ') : '; no feed calls seen on this page'));
   };
+  const domScrape=()=>{const isOdd=t=>/^\d{1,3}[.,]\d{2,3}$/.test(t),isLine=t=>/^[+-]?\d{1,2}([.,](5|25|75|0))?$/.test(t);
+    const vis=el=>{const r=el.getBoundingClientRect();return r.width>0&&r.height>0};
+    const NOTNAME=/^(total|handicap|over|under|draw|more|less|live|1x2|double chance|both teams|bet|odds|markets?|\+\d+|[0-9:'’ +.-]+|half|time|corner|card|w1|w2|x|1x|12|x2)$/i;
+    const leaves=[...document.querySelectorAll('body *')].filter(el=>!el.children.length&&el.textContent.trim()&&vis(el));
+    const oddEls=leaves.filter(el=>isOdd(el.textContent.trim()));const rows=new Set();
+    for(const o of oddEls){let a=o.parentElement;for(let d=0;d<12&&a&&a!==document.body;d++,a=a.parentElement){const ls=[...a.querySelectorAll('*')].filter(e=>!e.children.length);const n=ls.filter(e=>isOdd(e.textContent.trim())).length;if(n<3)continue;const names=ls.filter(e=>{const t=e.textContent.trim();return t.length>=3&&t.length<=40&&/\p{L}{3}/u.test(t)&&!NOTNAME.test(t)});if(names.length>=2){rows.add(a);break}}}
+    const small=[...rows].filter(r=>![...rows].some(x=>x!==r&&r.contains(x)));const out=[];
+    for(const r of small){const ls=[...r.querySelectorAll('*')].filter(e=>!e.children.length&&e.textContent.trim());const names=[];for(const e of ls){const t=e.textContent.trim();if(t.length>=3&&t.length<=40&&/\p{L}{3}/u.test(t)&&!NOTNAME.test(t)&&!names.includes(t))names.push(t);if(names.length===2)break}
+      if(names.length<2)continue;const toks=ls.map(e=>e.textContent.trim().replace(',','.')).filter(t=>isOdd(t)||isLine(t));const od=toks.filter(isOdd).map(Number);if(od.length<3||!((1/od[0]+1/od[1]+1/od[2])>.98&&(1/od[0]+1/od[1]+1/od[2])<1.2))continue;
+      const m={'1':od[0],X:od[1],'2':od[2]};if(od.length>=6&&od[3]<od[0]+.01&&od[5]<od[2]+.01){m['1X']=od[3];m['12']=od[4];m['X2']=od[5]}
+      for(let i=1;i+1<toks.length;i++)if(isLine(toks[i])&&!isOdd(toks[i])&&isOdd(toks[i-1])&&isOdd(toks[i+1])&&/\.5$/.test(toks[i])){m['O'+(+toks[i])]=+toks[i-1];m['U'+(+toks[i])]=+toks[i+1];break}
+      out.push({h:names[0],a:names[1],s:0,sc:null,m})}
+    return out};
   let pre = [], preAt = 0, busy = 0;
   async function prematch() {
     const rank = c => { const L = c.L || ''; if (BAD.test(L)) return 99; const i = TOP.findIndex(r => r.test(L)); return i < 0 ? 99 : i; };
@@ -59,7 +72,9 @@
         };
         for (let k = 0; k < gs.length; k += 6) await Promise.all(gs.slice(k, k + 6).map(one));
       } catch (e) { liveErr = e.message || String(e); }
-      if (liveErr && !pre.length) chrome.runtime.sendMessage({ mcx: { v: 1, at: Date.now(), src: location.host, games: [], err: 'live ' + liveErr + (preErr ? ', upcoming ' + preErr : '') } });
+      const dm = liveErr && !pre.length ? domScrape() : [];
+      if (dm.length) { const lv = /live/i.test(location.pathname); chrome.runtime.sendMessage({ mcx: { v: 1, at: Date.now(), src: location.host + ' (screen, extension)', games: lv ? dm : [], pre: lv ? [] : dm, preAt: Date.now() } }); }
+      else if (liveErr && !pre.length) chrome.runtime.sendMessage({ mcx: { v: 1, at: Date.now(), src: location.host, games: [], err: 'live ' + liveErr + (preErr ? ', upcoming ' + preErr : '') } });
       else chrome.runtime.sendMessage({ mcx: { v: 1, at: Date.now(), src: location.host + ' (extension)', games: games.filter(g => Object.keys(g.m).length), pre, preAt } });
     } catch {}
     busy = 0;
