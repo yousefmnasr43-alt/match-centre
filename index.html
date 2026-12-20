@@ -123,6 +123,7 @@ label{display:grid;gap:4px;font-size:13px;font-weight:600}
 .seg .n{display:inline-block;margin-inline-start:6px;font-size:12px;border-radius:999px;padding:1px 7px;background:var(--line);color:var(--ink)}
 .seg .n.hot{background:var(--live);color:#fff}
 .sub{margin-top:22px;font-size:24px}
+.cpt{min-height:30px;font-size:12px;padding:0 8px;margin-inline-start:4px;vertical-align:middle}
 @media(prefers-reduced-motion:reduce){.m.in .k::before{animation:none}}
 </style>
 </head>
@@ -168,6 +169,8 @@ label{display:grid;gap:4px;font-size:13px;font-weight:600}
 <div id="sh-legs" style="margin-top:8px"></div>
 <div class="row" style="margin-top:12px"><label style="flex:1">Stake (EGP)<input id="sh-stake" type="number" step="any" min="0" inputmode="decimal"></label><label style="flex:1">Odds you got<input id="sh-odds" type="number" step="any" min="1" inputmode="decimal"></label><label style="flex:1">1xBet bet ID<input id="sh-ref" inputmode="numeric"></label></div>
 <p class="dim" id="sh-ret" style="margin-top:6px"></p>
+<div style="margin-top:12px;border:2px dashed var(--line);border-radius:10px;padding:12px" id="sh-shot"><p style="font-weight:600">Placed it on 1xBet? Add the screenshot</p><p class="dim">Paste it here (long-press, Paste) or pick it. The app fills in your stake, odds and bet ID, and uses the exact legs you placed.</p>
+<div class="row" style="margin-top:8px"><div id="sh-paste" contenteditable="true" role="textbox" aria-label="Paste screenshot here" style="flex:1;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:10px;color:var(--dim)">Paste screenshot here</div><label style="display:flex;align-items:center;border:1px solid var(--line);border-radius:8px;padding:0 14px;min-height:44px;cursor:pointer">Pick image<input id="sh-file" type="file" accept="image/*" hidden></label></div><p class="dim" id="sh-msg" style="margin-top:6px" role="status"></p></div>
 <div class="row" style="margin-top:12px"><button class="pri" id="sh-save">I placed this</button><button id="sh-copy">Copy</button><button id="sh-clear">Clear</button></div>
 </div></div>
 <div id="toast" role="status"></div>
@@ -508,7 +511,7 @@ const PLANS=[
  {name:'Draws and dogs',n:3,desc:'Draws and underdogs at 2.5 to 4.5. A real long shot that can pay 20 to 80 times your stake.',ok:c=>(c.m==='X'||(c.m==='1'||c.m==='2')&&c.p<.38)&&c.price>=2.5&&c.price<=4.5},
  {name:'Singles worth a look',single:1,n:5,desc:'Single bets, one match each. Prices in the 1.45 to 2.3 range where the market gives a solid chance.',ok:c=>c.price>=1.45&&c.price<=2.3}];
 function buildSlips(day){
-  const now=Date.now(),pool=[...events.values()].filter(e=>e.day===day&&e.state==='pre'&&e.ts>now+5*60e3).flatMap(markets);
+  const now=Date.now(),pl=placedSet(),pool=[...events.values()].filter(e=>e.day===day&&e.state==='pre'&&e.ts>now+5*60e3).flatMap(markets).filter(c=>!pl.has(c.eid+'|'+c.m));
   const used={},out=[];
   for(const pl of PLANS){
     const cand=pool.filter(pl.ok).map(c=>({...c,score:c.p-.04*(used[c.eid]||0)})).sort((x,y)=>y.score-x.score);
@@ -518,7 +521,7 @@ function buildSlips(day){
     for(const l of legs)used[l.eid]=(used[l.eid]||0)+1;
     out.push({name:pl.name+(legs.length<pl.n?` (${legs.length} legs)`:''),desc:pl.desc,legs:legs.map(l=>legOf(l))});
   }
-  return {at:Date.now(),slips:out};
+  return {at:Date.now(),slips:out,placed:[...placedSet()].sort().join(',')};
 }
 function researchSlips(day){
   const list=[...(RESEARCH[day]||[]),...(tips.days?.[day]?.singles||[]).map(x=>({name:'Single: '+(x.label||x.team),single:1,why:x.why,legs:[{...x,why:x.why}]}))];
@@ -577,7 +580,8 @@ function legOf(c){const e=events.get(c.eid);return {eid:c.eid,slug:e.slug,m:c.m,
 function slipsFor(day){
   let s=ls.get('mc-slips-'+day,null);
   const hasPool=[...events.values()].some(e=>e.day===day&&e.odds&&e.state==='pre');
-  if((!s||!s.slips?.length)&&hasPool){s=buildSlips(day);if(s.slips.length)ls.set('mc-slips-'+day,s)}
+  const sig=[...placedSet()].sort().join(',');
+  if((!s||!s.slips?.length||(s.placed??'')!==sig)&&hasPool){const n=buildSlips(day);if(n.slips.length||s){s=n;ls.set('mc-slips-'+day,s)}}
   const rs=researchSlips(day);
   if(!rs.length)return s;
   return {at:s?.at||Date.now(),slips:[...rs,...(s?.slips||[])]};
@@ -697,16 +701,19 @@ function liveBox(e){
   return `<p class="stat">Shots ${v(H.totalShots)}-${v(A.totalShots)} · on target ${v(H.shotsOnTarget)}-${v(A.shotsOnTarget)} · possession ${v(H.possessionPct)}%-${v(A.possessionPct)}% · corners ${v(H.wonCorners)}-${v(A.wonCorners)}${(H.redCards||A.redCards)?` · red cards ${v(H.redCards)}-${v(A.redCards)}`:''}</p>${a.length?`<div class="angles">${a.map(x=>`<div><b>${esc(x.bet)}</b> · take at ${x.min} or better${x.m&&findMk(e,x.m)?` <button class="sm" data-mk="${esc(e.id)}|${esc(x.m)}">${builder.some(b=>b.eid===e.id&&b.m===x.m)?'Added':'Add'}</button>`:''}<br><span class="dim">${esc(x.why)}</span></div>`).join('')}</div>`:''}`;
 }
 function slipCard(s,i,day){
+  const PL=placedSet();
   const st=s.legs.map(legState),price=s.legs.reduce((x,l)=>x*(l.price||1),1),chance=s.legs.every(l=>l.p)?s.legs.reduce((x,l)=>x*l.p,1):null;
   const lost=st.some(x=>x==='lost'),done=st.every(x=>['won','lost','void','halfwon','halflost'].includes(x));
   const head=lost?'Lost':done?'Won':st.some(x=>x==='win'||x==='lose'||x==='level')?`${st.filter(x=>x==='win'||x==='won').length} of ${st.length} winning`:'@ '+F(price);
   const [rl,rc]=chance!=null?RISK(chance):['Researched','r1'];
   return `<section class="card"><div class="ch"><div><h3>${esc(s.name)}<span class="risk ${rc}">${esc(rl)}</span></h3><p class="big">${esc(head)}</p>
 ${s.desc?`<p class="desc">${esc(s.desc)}</p>`:''}${slipWhy(s)?`<p class="desc dim">${esc(slipWhy(s))}</p>`:''}<p class="dim">${s.single?'Single':s.legs.length+' legs'} · odds ${F(price)}${chance!=null?' · market chance '+(chance*100).toFixed(chance<.05?1:0)+'%':''} · 10 EGP returns ${F(10*price)}</p></div>
-<div class="row" style="justify-content:flex-end"><button class="sm" data-place="${i}">Place on 1xBet</button><button class="sm" data-copyslip="${i}">Copy</button><button class="sm" data-useslip="${i}">Track it</button></div>${placing===day+i?`<div style="grid-column:1/-1"><p class="desc">In 1xBet, tap the search icon and paste. Each button copies a team name, then pick the market shown.</p><div class="place">${s.legs.map(l=>{const e=events.get(l.eid);const team=e?e.home.name:(l.home||'');return `<button class="sm" data-cpy="${esc(team)}">${esc(team)} → ${esc(l.label)}</button>`}).join('')}</div></div>`:''}
+<div class="row" style="justify-content:flex-end"><button class="sm" data-place="${i}">Place on 1xBet</button><button class="sm" data-copyslip="${i}">Copy whole slip</button><button class="sm" data-useslip="${i}">Track it</button></div>${placing===day+i?`<div style="grid-column:1/-1"><p class="desc">In 1xBet, tap the search icon and paste. Each button copies a team name, then pick the market shown.</p><div class="place">${s.legs.map(l=>{const e=events.get(l.eid);const team=e?e.home.name:(l.home||'');return `<button class="sm" data-cpy="${esc(team)}">${esc(team)} → ${esc(l.label)}</button>`}).join('')}</div></div>`:''}
 <div class="strip">${st.map(x=>`<i class="${x}"></i>`).join('')}</div></div>
-${s.legs.map((l,j)=>{const e=events.get(l.eid),x=st[j];return `<div class="leg ${x}"><div><strong>${esc(l.label)}</strong> <span class="dim">@ ${l.price?l.price.toFixed(2):'check price'}${l.est?' (estimate)':''}</span><p class="dim">${esc(e?e.home.short+' v '+e.away.short:(l.home||'')+' v '+(l.away||''))} · ${esc(e?e.league:l.league||'')} · ${esc(e?(e.state==='pre'?hm.format(new Date(e.ts)):e.h+'-'+e.a+' '+e.clock):'')}</p></div><div class="s">${SL[x]||x}</div>${l.why?`<p class="why">${esc(l.why)}</p>`:''}</div>`}).join('')}</section>`;
+${s.legs.map((l,j)=>{const e=events.get(l.eid),x=st[j],tn=e?e.home.name:(l.home||'');return `<div class="leg ${x}"><div><strong>${esc(l.label)}</strong> <span class="dim">@ ${l.price?l.price.toFixed(2):'check price'}${l.est?' (estimate)':''}</span>${PL.has(l.eid+'|'+l.m)?' <span class="flag">Already in your bets</span>':''} <button class="sm cpt" data-cpy="${esc(tn)}" aria-label="Copy ${esc(tn)}">Copy ${esc(tn)}</button><p class="dim">${esc(e?e.home.short+' v '+e.away.short:(l.home||'')+' v '+(l.away||''))} · ${esc(e?e.league:l.league||'')} · ${esc(e?(e.state==='pre'?hm.format(new Date(e.ts)):e.h+'-'+e.a+' '+e.clock):'')}</p></div><div class="s">${SL[x]||x}</div>${l.why?`<p class="why">${esc(l.why)}</p>`:''}</div>`}).join('')}</section>`;
 }
+const placedSet=()=>new Set(bets.flatMap(b=>b.legs.filter(l=>l.eid&&l.m).map(l=>l.eid+'|'+l.m)));
+let showPlaced=false;
 function slipStarted(sl){return sl.legs.some(l=>{const e=l.eid&&events.get(l.eid);return e&&e.state!=='pre'})}
 function livePicks(){
   return [...events.values()].filter(e=>e.state==='in').map(e=>({e,picks:betIdeas(e)})).sort((x,y)=>(y.picks.length?1:0)-(x.picks.length?1:0)||(y.picks[0]?.p||0)-(x.picks[0]?.p||0));
@@ -729,7 +736,8 @@ function watchlist(){
 function pickRow(e,x){return `<div class="pkrow"><div><b>${esc(x.bet)}</b>${x.min?` <span class="dim">· take at ${esc(x.min)} or better</span>`:''}</div>${x.m&&findMk(e,x.m)?`<button class="sm" data-mk="${esc(e.id)}|${esc(x.m)}">${builder.some(b=>b.eid===e.id&&b.m===x.m)?'Added':'Add to slip'}</button>`:'<span></span>'}<p class="why dim">${esc(x.why)}</p></div>`}
 function renderSlips(){
   const s=slipsFor(sel),all=s?.slips||[];
-  const pre=all.filter(x=>!slipStarted(x)),started=all.filter(slipStarted);
+  const pl=placedSet(),isTaken=x=>{const k=x.legs.filter(l=>l.eid&&l.m);return k.length>0&&k.every(l=>pl.has(l.eid+'|'+l.m))};
+  const preAll=all.filter(x=>!slipStarted(x)),taken=preAll.filter(isTaken),pre=showPlaced?preAll:preAll.filter(x=>!isTaken(x)),started=all.filter(slipStarted);
   const lp=sel===today?livePicks():[],nPicks=lp.reduce((a,x)=>a+x.picks.length,0);
   if(!slipView)slipView=nPicks?'live':'pre';
   $('slipview').innerHTML=`<button data-sv="pre" aria-pressed="${slipView==='pre'}">Pre-match<span class="n">${pre.length}</span></button><button data-sv="live" aria-pressed="${slipView==='live'}">In-play<span class="n${lp.length?' hot':''}">${lp.length?lp.length+' live':started.length}</span></button>`;
@@ -738,7 +746,7 @@ function renderSlips(){
   if(slipView==='pre'){
     if(!pre.length){$('slipinfo').textContent='';$('slips').innerHTML=`<p class="note">${!dayState[sel]?.loaded?'Loading odds…':all.length?'Every match with a slip has kicked off. Their slips are under In-play.':'No upcoming matches with odds on this day yet. Odds usually appear 1 to 3 days before kickoff.'}</p>`;return}
     $('slipinfo').textContent=`${pre.length} pre-match slips and singles for ${dayName(sel)}, built at ${hm.format(new Date(s.at))}.`;
-    $('slips').innerHTML=pre.map(card).join('');return;
+    $('slips').innerHTML=(taken.length?`<p class="note">${taken.length} suggestion${taken.length>1?'s are':' is'} hidden because you already placed ${taken.length>1?'them':'it'}. Legs you've already bet are also left out of new slips. <button class="sm" data-showplaced>${showPlaced?'Hide them':'Show them'}</button></p>`:'')+pre.map(card).join('');return;
   }
   // In-play
   let h='';
@@ -814,6 +822,7 @@ document.addEventListener('click',e=>{
   const tb=t.closest('[data-tab]');if(tb){tab=tb.dataset.tab;render();scrollTo({top:0});return}
   const d=t.closest('[data-day]');if(d){sel=d.dataset.day;render();if(!dayState[sel]?.loaded)refresh();return}
   const f=t.closest('[data-f]');if(f){filter=f.dataset.f;render();return}
+  if(t.closest('[data-showplaced]')){showPlaced=!showPlaced;renderSlips();return}
   const sv=t.closest('[data-sv]');if(sv){slipView=sv.dataset.sv;renderSlips();return}
   const inf=t.closest('[data-info]');if(inf){const id=inf.dataset.info;infoM.has(id)?infoM.delete(id):infoM.add(id);renderMatches();return}
   const adv=t.closest('[data-adv]');if(adv){const id=adv.dataset.adv;advM.has(id)?advM.delete(id):advM.add(id);renderMatches();return}
@@ -897,7 +906,7 @@ document.addEventListener('click',e=>{const id=e.target.id;
 {const m=/#sync=([^&]+)/.exec(location.hash);if(m){try{const o=JSON.parse(atob(decodeURIComponent(m[1])));if(o.t){sync={token:o.t,gist:o.g||undefined};ls.set('mc-sync',sync);tab='bets'}}catch{}history.replaceState(null,'',location.pathname+location.search)}}
 setInterval(()=>{if(!document.hidden)syncNow()},30e3);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncNow()});
-function openSheet(){$('sheet').hidden=false;render()}
+function openSheet(){$('sheet').hidden=false;$('sh-msg').textContent='';render()}
 $('sb-open').onclick=openSheet;$('sh-close').onclick=()=>{$('sheet').hidden=true;render()};
 $('sh-clear').onclick=()=>{builder=[];ls.set('mc-builder',builder);$('sheet').hidden=true;render()};
 $('sh-copy').onclick=()=>copy(slipText('My slip',builder));
@@ -978,9 +987,21 @@ async function handleShots(files){
       if(!pending.legs.length)pending=null;renderReview();}catch(err){$('shotmsg').textContent='Could not read that image. Try again, or type the bet below.'}
     break;}
 }
-document.addEventListener('paste',e=>{const files=[...(e.clipboardData?.files||[])].filter(f=>f.type.startsWith('image/'));if(files.length){e.preventDefault();if(tab!=='bets'){tab='bets';render()}handleShots(files)}else if(e.target.id==='paste'){e.preventDefault();toast('That was text, not an image. Copy the screenshot itself.')}});
+document.addEventListener('paste',e=>{const files=[...(e.clipboardData?.files||[])].filter(f=>f.type.startsWith('image/'));if(files.length&&!$('sheet').hidden){e.preventDefault();sheetShot(files[0]);return}if(files.length){e.preventDefault();if(tab!=='bets'){tab='bets';render()}handleShots(files)}else if(e.target.id==='paste'){e.preventDefault();toast('That was text, not an image. Copy the screenshot itself.')}});
 $('paste').addEventListener('input',()=>{$('paste').textContent='Paste screenshot here'});
 $('shotfile').onchange=e=>handleShots([...e.target.files]);
+$('sh-file').onchange=e=>{if(e.target.files[0])sheetShot(e.target.files[0]);e.target.value=''};
+$('sh-paste').addEventListener('input',()=>{$('sh-paste').textContent='Paste screenshot here'});
+async function sheetShot(f){
+  const msg=$('sh-msg');msg.textContent='Reading the screenshot…';
+  try{const p=await parseShot(await ocr(f));
+    if(p.stake)$('sh-stake').value=p.stake;if(p.odds)$('sh-odds').value=p.odds;if(p.ref)$('sh-ref').value=p.ref;
+    const mapped=p.legs.filter(l=>l.eid&&l.m);let note='';
+    if(mapped.length&&mapped.length>=p.legs.length){const same=mapped.length===builder.length&&mapped.every(l=>builder.some(b=>b.eid===l.eid&&b.m===l.m));if(!same){builder=mapped.map(l=>({...l}));ls.set('mc-builder',builder);note=' Legs updated to match what you placed.'}}
+    else if(p.legs.length&&!builder.length){builder=p.legs.map(l=>({...l}));ls.set('mc-builder',builder)}
+    render();msg.textContent=(p.stake||p.odds||p.ref)?`Read: ${p.stake?'stake '+p.stake:''}${p.odds?' · odds '+p.odds:''}${p.ref?' · ID '+p.ref:''}.${note} Check it, then tap I placed this.`:'Couldn\'t read stake or odds. Type them in, or try a sharper screenshot.';
+  }catch{msg.textContent='Could not read that image. Type the stake and odds instead.'}
+}
 $('shot').addEventListener('dragover',e=>e.preventDefault());$('shot').addEventListener('drop',e=>{e.preventDefault();handleShots([...e.dataTransfer.files])});
 $('review').addEventListener('change',e=>{const s=e.target.closest('[data-rv]');if(s){const l=pending.legs[+s.dataset.rv],ev=l.eid&&events.get(l.eid);l.m=s.value||undefined;if(ev&&l.m){l.label=mLabel(ev,l.m);l.home=ev.home.short;l.away=ev.away.short}}const o=e.target.closest('[data-ro]');if(o)pending.legs[+o.dataset.ro].price=num(o.value)});
 $('review').addEventListener('click',e=>{const x=e.target.closest('[data-rx]');if(x){pending.legs.splice(+x.dataset.rx,1);renderReview();return}
