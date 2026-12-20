@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-19T23:54:09Z",
+ "updated": "2026-12-20T08:42:18Z",
  "days": {
   "2026-12-20": {
-   "notes": "Sunday 20 Dec. Strongest edges: Málaga are in freefall (Rayo), Getafe can't score (unders), Union's 5-game losing run (Hoffenheim), and Bundesliga relegation goals at Schalke. Check lineups an hour before for Dunk (Brighton), Zubimendi (Arsenal) and Mbappé (Madrid).",
+   "notes": "Sunday 20 Dec. Strongest edges: Málaga are in freefall (Rayo), Getafe can't score (unders), Union's 5-game losing run (Hoffenheim), and Bundesliga relegation goals at Schalke. Check lineups an hour before for Dunk (Brighton), Zubimendi (Arsenal) and Mbappé (Madrid). Morning update: Zubimendi expected back for Arsenal (Saka out), Napoli lose 4 defenders/keeper so Atalanta added; skip Torino v Cagliari and Venezia v Monza (coin flips, no edge).",
    "slips": [
     {
      "name": "Favourites treble",
@@ -207,6 +207,108 @@
        "why": "Alavés 5-6-5 at home to Elche, who have 2 wins in 16 and are 2-6-8. Chance about 52%. Take 1.70 or better."
       }
      ]
+    },
+    {
+     "name": "Morning double (~2.9)",
+     "why": "Two new edges from this morning's team news: a gutted Napoli defence at Bergamo and a Forest side without its striker and best centre-back. Both are lean, low-variance angles.",
+     "legs": [
+      {
+       "team": "Atalanta",
+       "m": "DNB1",
+       "odds": 1.72,
+       "why": "Atalanta unbeaten in 9 (3-0 Genoa, 4-0 Mjallby). Napoli are without Beukema, Buongiorno, Meret and Vergara, with De Bruyne, Anguissa and Neres doubtful, and have 2 pts from their last 3 league games. Market moved Atalanta +170 to +140 overnight. ~62%, take 1.60+."
+      },
+      {
+       "team": "Nottingham Forest",
+       "m": "U2.5",
+       "odds": 1.7,
+       "why": "Forest lose Chris Wood (injured) and Murillo (banned), last three league games all draws, 15 goals in 15. Forest have scored once in the last six meetings with Everton, who have won 1 of 8 away. Both previews call 1-0. ~60%, take 1.60+."
+      }
+     ]
+    },
+    {
+     "name": "Serie A Sunday treble (~4.2)",
+     "why": "Italy only: Bologna to avoid defeat at a struggling Fiorentina, Atalanta draw-no-bet against a depleted Napoli, and the Genoa unders that the market keeps backing.",
+     "legs": [
+      {
+       "team": "Bologna",
+       "m": "X2",
+       "odds": 1.55,
+       "why": "Fiorentina are a point above the drop with one home league win all season and ship about 2 a game at home. Bologna are depleted (Ferguson, Orsolini, Holm, Vitik out) but still 10 points better and lost only once in 8 before Como. ~66%, take 1.45+. Kicks off 13:30 Cairo."
+      },
+      {
+       "team": "Atalanta",
+       "m": "DNB1",
+       "odds": 1.72,
+       "why": "Atalanta unbeaten in 9 (3-0 Genoa, 4-0 Mjallby). Napoli are without Beukema, Buongiorno, Meret and Vergara, with De Bruyne, Anguissa and Neres doubtful, and have 2 pts from their last 3 league games. Market moved Atalanta +170 to +140 overnight. ~62%, take 1.60+."
+      },
+      {
+       "team": "Genoa",
+       "m": "U2.5",
+       "odds": 1.59,
+       "why": "Same unders read as last night: line pushed to Under -170 by close, Genoa and Udinese both low-event sides. ~63%."
+      }
+     ]
+    },
+    {
+     "name": "Napoli shut-out angle (~2.5)",
+     "why": "Same story told two ways: Atalanta protected by DNB and Napoli held under 2 goals. Both win together if Atalanta control it.",
+     "legs": [
+      {
+       "team": "Atalanta",
+       "m": "DNB1",
+       "odds": 1.72,
+       "why": "Atalanta unbeaten in 9 (3-0 Genoa, 4-0 Mjallby). Napoli are without Beukema, Buongiorno, Meret and Vergara, with De Bruyne, Anguissa and Neres doubtful, and have 2 pts from their last 3 league games. Market moved Atalanta +170 to +140 overnight. ~62%, take 1.60+."
+      },
+      {
+       "team": "Napoli",
+       "m": "AU:1.5",
+       "odds": 1.45,
+       "why": "Napoli failed to score in 3 of their last 4 away league games and are missing De Bruyne/Neres/Anguissa doubts; Atalanta's back line is solid at home. ~70%, take 1.35+."
+      }
+     ]
+    },
+    {
+     "name": "Bold update (~17.5)",
+     "why": "This morning's best six legs in one ticket: new Atalanta, Forest unders and Bologna legs on top of last night's Rayo, Hoffenheim and Arsenal.",
+     "legs": [
+      {
+       "team": "Atalanta",
+       "m": "DNB1",
+       "odds": 1.72,
+       "why": "Atalanta unbeaten in 9 (3-0 Genoa, 4-0 Mjallby). Napoli are without Beukema, Buongiorno, Meret and Vergara, with De Bruyne, Anguissa and Neres doubtful, and have 2 pts from their last 3 league games. Market moved Atalanta +170 to +140 overnight. ~62%, take 1.60+."
+      },
+      {
+       "team": "Nottingham Forest",
+       "m": "U2.5",
+       "odds": 1.7,
+       "why": "Forest lose Chris Wood (injured) and Murillo (banned), last three league games all draws, 15 goals in 15. Forest have scored once in the last six meetings with Everton, who have won 1 of 8 away. Both previews call 1-0. ~60%, take 1.60+."
+      },
+      {
+       "team": "Rayo",
+       "m": "win",
+       "odds": 1.59,
+       "why": "Málaga in freefall (see main slips). ~64%."
+      },
+      {
+       "team": "Hoffenheim",
+       "m": "win",
+       "odds": 1.77,
+       "why": "Union on a 5-game losing run. ~58%."
+      },
+      {
+       "team": "Arsenal",
+       "m": "win",
+       "odds": 1.37,
+       "why": "Zubimendi trained all week and Arteta said he'll be available; Saka out but Arsenal's home record carries it. ~75%."
+      },
+      {
+       "team": "Bologna",
+       "m": "X2",
+       "odds": 1.55,
+       "why": "Fiorentina are a point above the drop with one home league win all season and ship about 2 a game at home. Bologna are depleted (Ferguson, Orsolini, Holm, Vitik out) but still 10 points better and lost only once in 8 before Como. ~66%, take 1.45+. Kicks off 13:30 Cairo."
+      }
+     ]
     }
    ],
    "singles": [
@@ -251,12 +353,33 @@
      "odds": 1.33,
      "why": "Freiburg are 4-2-1 at home and 3rd; Stuttgart 2-1-4 away. Chance about 76%. Take 1.28 or better.",
      "label": "Freiburg or draw"
+    },
+    {
+     "team": "Atalanta",
+     "m": "DNB1",
+     "odds": 1.72,
+     "label": "Atalanta DNB",
+     "why": "Atalanta unbeaten in 9 (3-0 Genoa, 4-0 Mjallby). Napoli are without Beukema, Buongiorno, Meret and Vergara, with De Bruyne, Anguissa and Neres doubtful, and have 2 pts from their last 3 league games. Market moved Atalanta +170 to +140 overnight. ~62%, take 1.60+."
+    },
+    {
+     "team": "Nottingham Forest",
+     "m": "U2.5",
+     "odds": 1.7,
+     "label": "Forest v Everton under 2.5",
+     "why": "Forest lose Chris Wood (injured) and Murillo (banned), last three league games all draws, 15 goals in 15. Forest have scored once in the last six meetings with Everton, who have won 1 of 8 away. Both previews call 1-0. ~60%, take 1.60+."
+    },
+    {
+     "team": "Bologna",
+     "m": "X2",
+     "odds": 1.55,
+     "label": "Bologna or draw",
+     "why": "Fiorentina are a point above the drop with one home league win all season and ship about 2 a game at home. Bologna are depleted (Ferguson, Orsolini, Holm, Vitik out) but still 10 points better and lost only once in 8 before Como. ~66%, take 1.45+. Kicks off 13:30 Cairo."
     }
    ],
    "live": []
   },
   "2026-12-21": {
-   "notes": "Monday 21 Dec early picks (re-check team news Monday morning): Al Riyadh v Al Hilal 16:45, Al Ittihad v Al Shabab 19:00, Chelsea v Villa and Athletic v Betis 22:00 Cairo.",
+   "notes": "Monday 21 Dec early picks (re-check team news Monday morning): Al Riyadh v Al Hilal 16:45, Al Ittihad v Al Shabab 19:00, Chelsea v Villa and Athletic v Betis 22:00 Cairo. Al Shabab drifted in from +285 to +195 (won 5 of 6); Al Ittihad winless in 3.",
    "slips": [
     {
      "name": "Monday goals treble",
@@ -329,6 +452,24 @@
        "why": "71% of Al Ittihad's games have seen both teams score; Al Shabab won 5 of 6 and Ittihad are 3 without a win. Market moved hard toward Shabab, both sides should score. Take 1.50 or better."
       }
      ]
+    },
+    {
+     "name": "Monday value double (~2.4)",
+     "why": "Follow the steam on Al Shabab and pair it with goals at both ends at Stamford Bridge.",
+     "legs": [
+      {
+       "team": "Al Shabab",
+       "m": "X2",
+       "odds": 1.55,
+       "why": "Al Shabab have won 5 of their last 6; Al Ittihad are winless in 3 (draws with Al Khaleej and Al Ahli plus an AFC loss). Money has poured onto Shabab: Ittihad opened -135 and closed +110. ~64%, take 1.45+."
+      },
+      {
+       "team": "Chelsea",
+       "m": "BTTS-Y",
+       "odds": 1.57,
+       "why": "Chelsea 30 scored/27 conceded, Villa 27/23 in 15; Villa drew 3-3 and 2-2 recently, Chelsea 3-3 at City. Caicedo doubtful weakens Chelsea's screen. ~63%."
+      }
+     ]
     }
    ],
    "singles": [
@@ -352,6 +493,13 @@
      "odds": 1.69,
      "why": "Athletic 26-17, Betis 28-23 in 16. Betis score 1.8 a game and concede 1.4; model xG 1.7 vs 1.2 (2.9 total). Chance about 60%. Take 1.60 or better.",
      "label": "Athletic v Betis over 2.5"
+    },
+    {
+     "team": "Al Shabab",
+     "m": "X2",
+     "odds": 1.55,
+     "label": "Al Shabab or draw",
+     "why": "Al Shabab have won 5 of their last 6; Al Ittihad are winless in 3 (draws with Al Khaleej and Al Ahli plus an AFC loss). Money has poured onto Shabab: Ittihad opened -135 and closed +110. ~64%, take 1.45+."
     }
    ],
    "live": []
