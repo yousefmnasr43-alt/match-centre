@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T11:36:36Z",
+ "updated": "2026-12-20T12:11:08Z",
  "days": {
   "2026-12-20": {
    "notes": "Deep research rebuild, 13:40 Cairo. Fiorentina v Bologna had kicked off, so its live tips and the two slips with Bologna stay. Strongest edges: Rayo v winless Málaga, Hoffenheim v a Union side on five straight losses, Getafe's goal drought and Forest v Everton's one-scorer pattern. Dropped from this morning: Atlético (five attackers out), Schalke goals (sources conflict: no home goal all season v market overs) and Genoa unders (previews split). Kick-offs Cairo: Rayo 15:00; Brighton, Forest, Sunderland, Torino, Venezia 16:00; Freiburg 16:30; Celta 17:15; Arsenal and Union 18:30; Genoa 19:00; Alavés and Getafe 19:30; Schalke 20:30; Atalanta 21:45; Deportivo 22:00. Check lineups an hour before for Matanović (Freiburg), Cunha and De Ligt (United), and Krstović (Atalanta).",
@@ -362,12 +362,6 @@
    ],
    "analysis": [
     {
-     "match": "Rayo Vallecano v Málaga",
-     "eid": "401882759",
-     "team": "Rayo Vallecano",
-     "text": "Málaga are bottom with no league win in 16, conceded 12 in their last two and start a new coach today with six players injured and Puga banned. Rayo are 14th and patchy (lost 3 of 4) but 4-1-3 at home, though they lose Palazón to a six-game ban plus Pedro Díaz and keeper Batalla. Market has Rayo at -170 and over 2.5 favoured. Sports Mole says 1-0, Squawka 2-0 and win to nil, under 2.5 at 6/5. Bet Rayo win; skip goals lines because previews split. Sources: 3 read in full + 15 previews scanned."
-    },
-    {
      "match": "Brighton & Hove Albion v Ipswich Town",
      "eid": "401878739",
      "team": "Brighton & Hove Albion",
@@ -456,6 +450,18 @@
      "eid": "401882763",
      "team": "Deportivo",
      "text": "Madrid are 2nd, eight behind Barcelona, won 20 of 24 and rested Mbappé, Bellingham and Güler midweek; Huijsen, Rodrygo and Asencio are out. Depor are 11th, unbeaten in four, scored in six straight, and Aubameyang has 7 in 8 against Madrid. Opta 72% Madrid; SI 1-3, Hard Tackle 0-3, MightyTips Madrid -1.5. Bet Madrid -1.5 and over 2.5. Sources: 4 read in full + 9 previews scanned."
+    },
+    {
+     "match": "Fiorentina v Bologna",
+     "eid": "401874836",
+     "team": "Fiorentina",
+     "text": "Fiorentina lead 1-0 at 41' through Pellegrino (12', from a Gnonto cross after Jiménez's pass), and Atta hit the crossbar at 30'. Bologna are short of attackers, with Dovbyk, Orsolini and Ferguson out and Pobega suspended, so Palladino has gone with Mbangula, Odgaard and Cambiaghi up front with no real number 9. The key detail is that Fiorentina have scored first only 3 times in their last 10 and took just 2 points from those games, and both sides' goals come late. Back Bologna to score in the second half and one more goal overall, and add cards over 4.5 in a derby that has already produced two yellows. Sources: 12"
+    },
+    {
+     "match": "Rayo Vallecano v Málaga",
+     "eid": "401882759",
+     "team": "Rayo Vallecano",
+     "text": "Bottom side Málaga (5 pts, no wins, 40 conceded) play their first game under Paco López, who has switched to a 4-4-2: Herrero; Murillo, Calero, Recio, González; Rafa Rodríguez, Pablo Martínez, Larrubia, Joaquín; Niño, Chupe. Rayo get Unai López back, but they lose Lejeune at centre-back, Pedro Díaz is suspended, and they come in off two defeats without scoring. Previews lean towards a Rayo win (1.57) and split between 2-0 and 2-1. Málaga's defensive collapse plus a new-coach lift up front points to Rayo scoring twice and BTTS rather than the 1X2. Sources: 9"
     }
    ],
    "live": [
@@ -476,6 +482,51 @@
      "minOdds": 1.65,
      "tag": "Pre-match",
      "why": "Fiorentina sit a point above the drop with one home league win all season and have lost 3 of their last 4; Bologna have their best away start this century (13 pts from 8). Market moved toward Fiorentina (2.25 to 2.10), so Bologna's side is better value now; Ferguson and Orsolini are out for Bologna."
+    },
+    {
+     "match": "Fiorentina v Bologna",
+     "eid": "401874836",
+     "at": "14:11 Cairo · 41' 1-0",
+     "bet": "Bologna to score (rest of match)",
+     "minOdds": 1.9,
+     "tag": "Live",
+     "why": "Fiorentina have scored first only 3 times in their last 10 and took just 2 points from those games, and 13 of the 22 goals they've conceded came after the break. Bologna score most between 31' and 60' and have the best away start in decades; Palladino will push with Mbangula, Odgaard and Cambiaghi. This also lands the pre-match BTTS tip."
+    },
+    {
+     "match": "Fiorentina v Bologna",
+     "eid": "401874836",
+     "at": "14:11 Cairo · 41' 1-0",
+     "bet": "Over 1.5 total goals (one more goal)",
+     "minOdds": 1.45,
+     "tag": "Live",
+     "why": "Both teams' goals skew late: Fiorentina have scored 8 after 76' and Bologna have conceded 8 of 12 after 61'. Fiorentina already hit the crossbar (Atta, 30') and look dangerous on the break. Bologna have to open up, so the game should get stretched."
+    },
+    {
+     "match": "Fiorentina v Bologna",
+     "eid": "401874836",
+     "at": "14:11 Cairo · 41' 1-0",
+     "bet": "Over 4.5 total cards",
+     "minOdds": 1.8,
+     "tag": "Live",
+     "why": "It's the Apennine derby, with two yellows already by 34' (Dragusin 20', El Azzouzi 34'). Chiffi let early contact go, which usually means cards come later. A relegation-scared home side defending a lead in the second half means tactical fouls and time-wasting bookings."
+    },
+    {
+     "match": "Rayo Vallecano v Málaga",
+     "eid": "401882759",
+     "at": "14:11 Cairo · KO 15:00",
+     "bet": "Both teams to score – Yes",
+     "minOdds": 1.8,
+     "tag": "Pre-match",
+     "why": "Rayo lose Lejeune (out 2-3 weeks) and have conceded in 15 of their last 17. Málaga's new coach Paco López starts a front two of Niño and Chupe, and BTTS landed in 7 of Málaga's last 9. Sportsgambler's main pick is BTTS too."
+    },
+    {
+     "match": "Rayo Vallecano v Málaga",
+     "eid": "401882759",
+     "at": "14:11 Cairo · KO 15:00",
+     "bet": "Rayo over 1.5 team goals",
+     "minOdds": 1.95,
+     "tag": "Pre-match",
+     "why": "Málaga have the worst defence in the league (40 conceded), have no clean sheet in 12 games and let in 16 goals in their last three. Unai López is back from suspension to run Rayo's midfield. Previews from FootballWhispers and tips.gg go for 2-0, but Málaga's attacking shape makes a 2-1 more likely."
     }
    ]
   },
