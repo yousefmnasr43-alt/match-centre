@@ -97,7 +97,7 @@ label{display:grid;gap:4px;font-size:13px;font-weight:600}
 [hidden]{display:none!important}
 @media(max-width:560px){.ch{grid-template-columns:minmax(0,1fr)}.ch .row{justify-content:flex-start!important}}
 .angles{grid-column:1/-1;display:grid;gap:6px;margin-top:4px}
-.angles div{border-inline-start:3px solid var(--live);padding:2px 0 2px 10px;font-size:13px}
+.angles>div{border-inline-start:3px solid var(--live);padding:2px 0 2px 10px;font-size:13px}
 .angles b{font-weight:700}
 .stat{grid-column:1/-1;font-size:12px;color:var(--dim)}
 .od .info{min-width:40px;font-family:Georgia,serif;font-style:italic;font-size:17px;font-weight:700;border-radius:50%;width:40px;padding:0}
@@ -117,8 +117,20 @@ label{display:grid;gap:4px;font-size:13px;font-weight:600}
 .lv .min{color:var(--live);font-weight:700}
 .pkrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:10px 14px;border-top:1px solid var(--line);align-items:center}
 .pkrow .why{grid-column:1/-1}
-.seg{display:flex;gap:6px;padding:12px 0 6px}
-.seg button{flex:1;border-radius:10px;min-height:48px;font-size:16px}
+.seg{display:flex;gap:6px;padding:12px 0 6px;overflow-x:auto;scrollbar-width:none}
+.seg button{flex:1 0 auto;border-radius:10px;min-height:46px;font-size:15px;padding:0 14px;white-space:nowrap}
+@media (max-width:700px){.seg{flex-wrap:wrap;overflow:visible}.seg .grp{flex-basis:100%;padding:4px 0 0}.seg button{flex:1 1 0;padding:0 8px;font-size:14px}}
+.seg .grp{align-self:center;font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:.06em;padding:0 2px 0 8px;white-space:nowrap}
+.pk2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:12px 14px;border-top:1px solid var(--line);align-items:center}
+.pk2 .nm{font-size:16px;font-weight:700}
+.pk2 .px{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:13px;border-radius:999px;padding:3px 10px;background:var(--line);white-space:nowrap}
+.chip.v{background:color-mix(in srgb,var(--win) 22%,transparent);color:var(--win);font-weight:700}
+.chip.w{color:var(--dim)}
+.pk2 .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.pk2 .why{grid-column:1/-1;font-size:14px;line-height:1.5;color:var(--dim);margin:0}
+.angles .pk2{padding:10px 0 10px 12px;border-top:0;border-inline-start:3px solid var(--live)}
+.lvt{margin-top:6px}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .seg .n{display:inline-block;margin-inline-start:6px;font-size:12px;border-radius:999px;padding:1px 7px;background:var(--line);color:var(--ink)}
 .seg .n.hot{background:var(--live);color:#fff}
@@ -145,7 +157,7 @@ label{display:grid;gap:4px;font-size:13px;font-weight:600}
 <div class="chips" id="days" aria-label="Day"></div>
 <section id="v-matches">
 <div class="bar"><div class="chips" id="filters" style="padding:0"></div><input id="q" type="search" placeholder="Find a team" style="max-width:220px" aria-label="Find a team"></div>
-<p class="dim" style="margin-top:6px">Odds marked 1xBet are 1xBet's own pre-match prices, refreshed every few minutes. If 1xBet hasn't priced a match yet you'll see DK (DraftKings) instead. Once a match starts, the app shows the model's live fair price, since 1xBet's live odds aren't public.</p>
+<p class="dim" style="margin-top:6px">Odds marked 1xBet are 1xBet's own pre-match prices, refreshed every few minutes. If 1xBet hasn't priced a match yet you'll see DK (DraftKings) instead. Once a match starts, live matches show the model's fair price, plus 1xBet's own live price when the 1xBet live bookmark is on (My bets). Tap "Show live picks" on a live match, or open Slips → Live picks for all of them.</p>
 <div id="list"></div>
 </section>
 <section id="v-slips" hidden>
@@ -222,7 +234,7 @@ const LNAME=Object.fromEntries(LEAGUES),LORDER=Object.fromEntries(LEAGUES.map((l
 let today=cairoDay(new Date()),sel=today,tab='matches',filter='all',query='';
 const events=new Map();          // id -> parsed event
 const dayState={};               // iso -> {loaded, at, pairs:Set of "slug|yyyymmdd" with events, full}
-const openM=new Set(),advM=new Set(),infoM=new Set();let slipView='',shown=[];
+const openM=new Set(),advM=new Set(),infoM=new Set(),lvOpen=new Set();let slipView='',shown=[];
 let placing='';
 let builder=ls.get('mc-builder',[]),bets=ls.get('mc-bets',[]),lastOk=0,failing=0,loading=false;
 // ============ Parse the ESPN feed ============
@@ -758,7 +770,7 @@ function renderMatches(){
     return `<section class="lg"><h3>${esc(LNAME[s]||s)}<small>${g.length} match${g.length>1?'es':''}${g.some(e=>e.state==='in')?' · '+g.filter(e=>e.state==='in').length+' live':''}</small></h3>${g.map(e=>`<div class="m ${e.state}">
 <div class="k" data-open="${esc(e.id)}" role="button" tabindex="0">${esc(e.clock)}</div>
 <div class="tm" data-open="${esc(e.id)}" role="button" tabindex="0" aria-expanded="${openM.has(e.id)}">${e.home.logo?`<img src="${esc(e.home.logo)}" alt="" loading="lazy">`:'<span></span>'}<span>${esc(e.home.name)}</span><b>${e.state==='pre'?'':e.h}</b>${e.away.logo?`<img src="${esc(e.away.logo)}" alt="" loading="lazy">`:'<span></span>'}<span>${esc(e.away.name)}</span><b>${e.state==='pre'?'':e.a}</b>${mine.has(e.id)?'<span></span><span class="flag">In your bets</span>':''}</div>
-<div class="od"><button class="info" data-info="${esc(e.id)}" aria-pressed="${infoM.has(e.id)}" aria-label="Match analysis" title="Match analysis">i</button>${oddsBtns(e)}</div>${liveBox(e)}${infoM.has(e.id)?analysis(e):''}${openM.has(e.id)?detail(e):''}${matchTips(e).length?`<div class="angles">${matchTips(e).slice(-2).map(t=>`<div><b>Claude: ${esc(t.bet)}</b>${t.minOdds?' · take at '+esc(t.minOdds)+' or better':''}<br><span class="dim">${esc(t.why||'')}</span></div>`).join('')}</div>`:''}</div>`).join('')}</section>`}).join('');
+<div class="od"><button class="info" data-info="${esc(e.id)}" aria-pressed="${infoM.has(e.id)}" aria-label="Match analysis" title="Match analysis">i</button>${oddsBtns(e)}</div>${liveBox(e)}${infoM.has(e.id)?analysis(e):''}${openM.has(e.id)?detail(e):''}${matchTips(e).length&&e.state!=='in'?`<div class="angles">${matchTips(e).slice(-2).map(t=>`<div><b>Claude: ${esc(t.bet)}</b>${t.minOdds?' · take at '+esc(t.minOdds)+' or better':''}<br><span class="dim">${esc(t.why||'')}</span></div>`).join('')}</div>`:''}</div>`).join('')}</section>`}).join('');
 }
 function detail(e){
   const r=allMarkets(e);
@@ -838,8 +850,8 @@ function betIdeas(e){
 }
 function liveBox(e){
   const L=live[e.id];if(!L||e.state!=='in')return '';const H=L.st.home,A=L.st.away,v=x=>isFinite(x)?x:'–';
-  const a=angles(e);
-  return `<p class="stat">Shots ${v(H.totalShots)}-${v(A.totalShots)} · on target ${v(H.shotsOnTarget)}-${v(A.shotsOnTarget)} · possession ${v(H.possessionPct)}%-${v(A.possessionPct)}% · corners ${v(H.wonCorners)}-${v(A.wonCorners)}${(H.redCards||A.redCards)?` · red cards ${v(H.redCards)}-${v(A.redCards)}`:''}</p>${a.length?`<div class="angles">${a.map(x=>`<div><b>${esc(x.bet)}</b> · take at ${x.min} or better${bk(x)}${chk(e,x)}${x.m&&findMk(e,x.m)?` <button class="sm" data-mk="${esc(e.id)}|${esc(x.m)}">${builder.some(b=>b.eid===e.id&&b.m===x.m)?'Added':'Add'}</button>`:''}<br><span class="dim">${esc(x.why)}</span></div>`).join('')}</div>`:''}`;
+  const a=angles(e),tp=matchTips(e).slice(-2).map(t=>({bet:'Claude: '+t.bet,min:t.minOdds?+t.minOdds:null,why:t.why||'',tag:'Research'})),all=[...a,...tp],open=lvOpen.has(e.id);
+  return `<p class="stat">Shots ${v(H.totalShots)}-${v(A.totalShots)} · on target ${v(H.shotsOnTarget)}-${v(A.shotsOnTarget)} · possession ${v(H.possessionPct)}%-${v(A.possessionPct)}% · corners ${v(H.wonCorners)}-${v(A.wonCorners)}${(H.redCards||A.redCards)?` · red cards ${v(H.redCards)}-${v(A.redCards)}`:''}</p>${all.length?`<div class="angles"><div style="border:0;padding:0"><button class="sm lvt" data-lvt="${esc(e.id)}" aria-expanded="${open}">${open?'Hide live picks ▴':`Show ${all.length} live pick${all.length>1?'s':''} ▾`}</button>${!open&&a[0]?` <span class="dim">Best: <b>${esc(a[0].bet)}</b>${a[0].book?' · 1xBet '+F(a[0].book):' · take at '+a[0].min+'+'}</span>`:''}</div>${open?all.map(x=>pick2(e,x,true)).join(''):''}</div>`:''}`;
 }
 function slipCard(s,i,day){
   const PL=placedSet();
@@ -851,7 +863,7 @@ function slipCard(s,i,day){
 ${s.desc?`<p class="desc">${esc(s.desc)}</p>`:''}${slipWhy(s)?`<p class="desc dim">${esc(slipWhy(s))}</p>`:''}<p class="dim">${s.single?'Single':s.legs.length+' legs'} · odds ${F(price)}${chance!=null?' · market chance '+(chance*100).toFixed(chance<.05?1:0)+'%':''} · 10 EGP returns ${F(10*price)}</p></div>
 <div class="row" style="justify-content:flex-end"><button class="sm pri" data-place="${i}">Place on 1xBet</button><button class="sm" data-copyslip="${i}">Copy whole slip</button><button class="sm" data-useslip="${i}">Track it</button></div>
 <div class="strip">${st.map(x=>`<i class="${x}"></i>`).join('')}</div></div>
-${s.legs.map((l,j)=>{const e=events.get(l.eid),x=st[j],tn=e?e.home.name:(l.home||'');return `<div class="leg ${x}"><div><strong>${esc(l.label)}</strong> <span class="dim">@ ${l.price?l.price.toFixed(2):'check price'}${srcTxt(l)?' · '+srcTxt(l):''}${l.live?` · live fair ${F(l.live)} (${Math.round(l.liveP*100)}% now)`:''}</span>${l.p&&e?.state==='pre'&&l.src!=='xb'?`<p class="xb">On 1xBet take it at <b>${F(1/l.p*1.02)}</b> or better</p>`:''}${PL.has(l.eid+'|'+l.m)?' <span class="flag">Already in your bets</span>':''}<p class="xb">1xBet: <b>${esc(xbName(e,l.m,l.label))}</b></p><p class="dim">${esc(e?e.home.short+' v '+e.away.short:(l.home||'')+' v '+(l.away||''))} · ${esc(e?e.league:l.league||'')} · ${esc(e?(e.state==='pre'?hm.format(new Date(e.ts)):e.h+'-'+e.a+' '+e.clock):'')}</p></div><div class="s">${SL[x]||x}</div>${l.why?`<p class="why">${esc(l.why)}</p>`:''}</div>`}).join('')}</section>`;
+${s.legs.map((l,j)=>{const e=events.get(l.eid),x=st[j],tn=e?e.home.name:(l.home||'');return `<div class="leg ${x}"><div><strong style="font-size:16px">${esc(l.label)}</strong>${PL.has(l.eid+'|'+l.m)?' <span class="flag">Already in your bets</span>':''}<div class="px" style="display:flex;flex-wrap:wrap;gap:6px;margin:5px 0 3px"><span class="chip"><b>@ ${l.price?l.price.toFixed(2):'check price'}</b>${srcTxt(l)?' · '+srcTxt(l):''}</span>${l.live?`<span class="chip">Live fair ${F(l.live)} · ${Math.round(l.liveP*100)}% now</span>`:''}${l.p&&e?.state==='pre'&&l.src!=='xb'?`<span class="chip v">On 1xBet take ${F(1/l.p*1.02)}+</span>`:''}<span class="chip">1xBet: <b>${esc(xbName(e,l.m,l.label))}</b></span></div><p class="dim">${esc(e?e.home.short+' v '+e.away.short:(l.home||'')+' v '+(l.away||''))} · ${esc(e?e.league:l.league||'')} · ${esc(e?(e.state==='pre'?hm.format(new Date(e.ts)):e.h+'-'+e.a+' '+e.clock):'')}</p></div><div class="s">${SL[x]||x}</div>${l.why?`<p class="why">${esc(l.why)}</p>`:''}</div>`}).join('')}</section>`;
 }
 const placedSet=()=>new Set(bets.flatMap(b=>b.legs.filter(l=>l.eid&&l.m).map(l=>l.eid+'|'+l.m)));
 let showPlaced=false;
@@ -885,40 +897,61 @@ function watchlist(){
 }
 const chk=(e,x)=>x.min?` <button class="sm" data-lpc="${esc(e.id)}|${esc(x.m||'')}|${x.min}|${esc(x.bet)}">Check 1xBet price</button>`:'';
 const bk=x=>x.book?` · 1xBet now <b>${F(x.book)}</b>${x.book>=x.min?' <span class="flag" style="color:var(--win)">value</span>':' <span class="dim">(below, wait)</span>'}`:'';
-function pickRow(e,x){return `<div class="pkrow"><div><b>${esc(x.bet)}</b>${x.min?` <span class="dim">· take at ${esc(x.min)} or better</span>`:''}${bk(x)}${e.state==='in'?chk(e,x):''}</div>${x.m&&findMk(e,x.m)?`<button class="sm" data-mk="${esc(e.id)}|${esc(x.m)}">${builder.some(b=>b.eid===e.id&&b.m===x.m)?'Added':'Add to slip'}</button>`:'<span></span>'}<p class="why dim">${esc(x.why)}</p></div>`}
+function pickRowOld(e,x){return `<div class="pkrow"><div><b>${esc(x.bet)}</b>${x.min?` <span class="dim">· take at ${esc(x.min)} or better</span>`:''}${bk(x)}${e.state==='in'?chk(e,x):''}</div>${x.m&&findMk(e,x.m)?`<button class="sm" data-mk="${esc(e.id)}|${esc(x.m)}">${builder.some(b=>b.eid===e.id&&b.m===x.m)?'Added':'Add to slip'}</button>`:'<span></span>'}<p class="why dim">${esc(x.why)}</p></div>`}
+// one pick: name, price chips, buttons on the right, full reason underneath (nothing cut)
+function pick2(e,x,live){const has=x.m&&findMk(e,x.m),on=builder.some(b=>b.eid===e.id&&b.m===x.m);
+  return `<div class="pk2"><div><div class="nm">${esc(x.bet)}</div><div class="px">${x.min?`<span class="chip">Take at ${esc(x.min)}+</span>`:''}${x.book?`<span class="chip ${x.book>=x.min?'v':'w'}">1xBet now ${F(x.book)}${x.book>=x.min?' · value':' · below, wait'}</span>`:''}${x.tag?`<span class="chip">${esc(x.tag)}</span>`:''}</div></div><div class="acts">${live&&x.min?`<button class="sm" data-lpc="${esc(e.id)}|${esc(x.m||'')}|${x.min}|${esc(x.bet)}">Check price</button>`:''}${has?`<button class="sm${on?'':' pri'}" data-mk="${esc(e.id)}|${esc(x.m)}">${on?'Added':'Add to slip'}</button>`:''}</div>${x.why?`<p class="why">${esc(x.why)}</p>`:''}</div>`}
+function pickRow(e,x){return pick2(e,x,e.state==='in')}
 function renderSlips(){
   const s=slipsFor(sel),all=s?.slips||[];
   const pl=placedSet(),isTaken=x=>{const k=x.legs.filter(l=>l.eid&&l.m);return k.length>0&&k.every(l=>pl.has(l.eid+'|'+l.m))};
   const preAll=all.filter(x=>!slipStarted(x)),taken=preAll.filter(isTaken),pre=showPlaced?preAll:preAll.filter(x=>!isTaken(x)),started=all.filter(slipStarted);
   const lp=sel===today?livePicks():[],nPicks=lp.reduce((a,x)=>a+x.picks.length,0);
-  if(!slipView)slipView=nPicks?'live':'pre';
-  $('slipview').innerHTML=`<button data-sv="pre" aria-pressed="${slipView==='pre'}">Pre-match<span class="n">${pre.length}</span></button><button data-sv="live" aria-pressed="${slipView==='live'}">In-play<span class="n${lp.length?' hot':''}">${lp.length?lp.length+' live':started.length}</span></button>`;
-  $('prebar').hidden=slipView!=='pre';$('prenote').hidden=slipView!=='pre';
+  const sp=x=>x.legs.every(l=>l.p)?x.legs.reduce((a,l)=>a*l.p,1):1/x.legs.reduce((a,l)=>a*(+l.price||1),1);
+  const singles=pre.filter(x=>x.legs.length===1),multi=pre.filter(x=>x.legs.length>1),bold=multi.filter(x=>sp(x)<.22),safe=multi.filter(x=>sp(x)>=.22);
+  const wl=sel===today?watchlist():[],tb=sel===today?tipsBox():'',nTop=Math.min(4,lp.filter(x=>x.picks.some(p=>p.m&&p.p)).length);
+  if(slipView==='pre')slipView='slips';if(slipView==='live')slipView='picks';
+  if(!slipView)slipView=nPicks?'picks':'slips';
+  const B=(v,t,n,hot)=>`<button data-sv="${v}" aria-pressed="${slipView===v}">${t}<span class="n${hot?' hot':''}">${n}</span></button>`;
+  $('slipview').innerHTML=`<span class="grp">Before kickoff</span>${B('slips','Slips',safe.length)}${B('bold','Bold',bold.length)}${B('singles','Singles',singles.length)}<span class="grp">Live</span>${B('picks','Live picks',nPicks,nPicks)}${B('lslips','Live slips',Math.min(2,Math.max(0,nTop-1))+started.length)}${B('watch','Tips & watch',wl.length)}`;
+  const preV=['slips','bold','singles'].includes(slipView);
+  $('prebar').hidden=!preV;$('prenote').hidden=!preV;
   shown=[];const card=x=>{x=freshSlip(x);shown.push(x);return slipCard(x,shown.length-1,sel)};
-  if(slipView==='pre'){
+  if(preV){
+    const list=slipView==='slips'?safe:slipView==='bold'?bold:singles;
+    const what={slips:'Slips: 2 or more legs the numbers and research back (low and medium risk).',bold:'Bold: bigger-odds slips (high risk and long shots), each leg still explained.',singles:'Singles: one bet each, best value first.'}[slipView];
     if(!pre.length){$('slipinfo').textContent='';$('slips').innerHTML=`<p class="note">${!dayState[sel]?.loaded?'Loading odds…':all.length?'Every match with a slip has kicked off. Their slips are under In-play.':'No upcoming matches with odds on this day yet. Odds usually appear 1 to 3 days before kickoff.'}</p>`;return}
-    $('slipinfo').textContent=`${pre.length} pre-match slips and singles for ${dayName(sel)}, built at ${hm.format(new Date(s.at))}.`;
-    $('slips').innerHTML=(taken.length?`<p class="note">${taken.length} suggestion${taken.length>1?'s are':' is'} hidden because you already placed ${taken.length>1?'them':'it'}. Legs you've already bet are also left out of new slips. <button class="sm" data-showplaced>${showPlaced?'Hide them':'Show them'}</button></p>`:'')+pre.map(card).join('');return;
+    $('slipinfo').textContent=`${what} ${list.length} for ${dayName(sel)}, built at ${hm.format(new Date(s.at))}.`;
+    if(!list.length){$('slips').innerHTML=`<p class="note">None in this tab for ${dayName(sel)}. Check ${slipView==='bold'?'Slips or Singles':slipView==='singles'?'Slips or Bold':'Bold or Singles'}.</p>`;return}
+    $('slips').innerHTML=(taken.length?`<p class="note">${taken.length} suggestion${taken.length>1?'s are':' is'} hidden because you already placed ${taken.length>1?'them':'it'}. Legs you've already bet are also left out of new slips. <button class="sm" data-showplaced>${showPlaced?'Hide them':'Show them'}</button></p>`:'')+list.map(card).join('');return;
   }
   // In-play
   let h='';
   if(sel!==today)h+=`<p class="note">In-play picks are for today's matches. Switch the day to Today to see them.</p>`;
   else{
     const withP=lp.filter(x=>x.picks.length),quiet=lp.filter(x=>!x.picks.length);
+    if(slipView==='picks'){
     h+=`<h2 class="sub">Live picks right now</h2><p class="dim">From live stats, the score and the clock, Claude's live research, and a goal model that re-prices every market each minute. Any live match can show up here, including ones that had no pre-match pick. Updates every 25 seconds.</p>`;
     if(!lp.length)h+=`<p class="note">No matches in your leagues are live right now.${watchlist()[0]?` Next up: ${esc(watchlist()[0].e.home.short)} v ${esc(watchlist()[0].e.away.short)} at ${hm.format(new Date(watchlist()[0].e.ts))}.`:''}</p>`;
     for(const {e,picks} of withP){const L=live[e.id];
       h+=`<section class="lv"><div class="ch"><div><p class="dim">${esc(e.league)}</p><h3>${esc(e.home.short)} v ${esc(e.away.short)}</h3>${L?`<p class="dim">Shots ${L.st.home.totalShots||0}-${L.st.away.totalShots||0} · on target ${L.st.home.shotsOnTarget||0}-${L.st.away.shotsOnTarget||0} · possession ${L.st.home.possessionPct||'?'}-${L.st.away.possessionPct||'?'}%</p>`:''}</div><div style="text-align:end"><p class="sc">${e.h}-${e.a}</p><p class="min">${esc(e.clock)}</p></div></div>${picks.map(x=>pickRow(e,x)).join('')}</section>`}
+    if(quiet.length)h+=`<p class="note">Live with no strong angle yet: ${quiet.map(({e})=>`${esc(e.home.short)} ${e.h}-${e.a} ${esc(e.away.short)} (${esc(e.clock)})`).join(', ')}. The model re-checks them every refresh.</p>`;
+    }
+    if(slipView==='lslips'){
+    h+=`<h2 class="sub">Live slips</h2><p class="dim">Doubles and trebles built from the strongest live pick in different matches, then your pre-match slips that have kicked off.</p>`;
     // live combo from the best pick in each match
     const top=withP.map(({e,picks})=>({e,x:picks.find(p=>p.m&&p.p)})).filter(y=>y.x).slice(0,4);
     if(top.length>=2){for(const n of [2,3].filter(n=>top.length>=n)){const legs=top.slice(0,n).map(({e,x})=>({eid:e.id,slug:e.slug,m:x.m,label:x.bet,price:x.min,p:x.p,home:e.home.short,away:e.away.short,league:e.league,ts:e.ts,why:x.why}));
       h+=card({name:n===2?'Live double':'Live treble',desc:`The strongest live pick from ${n} different matches. Prices are the minimum worth taking; 1xBet's live price should be at or above them.`,legs})}}
-    if(quiet.length)h+=`<p class="note">Live with no strong angle yet: ${quiet.map(({e})=>`${esc(e.home.short)} ${e.h}-${e.a} ${esc(e.away.short)} (${esc(e.clock)})`).join(', ')}. The model re-checks them every refresh.</p>`;
-    const tb=tipsBox();if(tb)h+=tb;
-    const wl=watchlist();
+    if(top.length<2&&!started.length)h+=`<p class="note">Live slips need strong picks in at least 2 live matches. ${top.length?'Only one live match has one right now.':'None right now.'}</p>`;
+    if(started.length)h+=`<h2 class="sub">Started pre-match slips</h2><p class="dim">Slips from before kickoff whose matches have started, tracked live.</p>`+started.map(card).join('');
+    }
+    if(slipView==='watch'){
+    if(tb)h+=tb;
+    if(!tb&&!wl.length)h+=`<p class="note">No live tips or watchlist matches right now.</p>`;
     if(wl.length)h+=`<h2 class="sub">In-play watchlist</h2><p class="dim">Matches where waiting for kickoff beats betting now. Each line says what to look for and what it's worth when it happens.</p>`+wl.map(({e,ideas})=>`<section class="lv"><div class="ch"><div><p class="dim">${esc(e.league)} · ${hm.format(new Date(e.ts))}</p><h3>${esc(e.home.short)} v ${esc(e.away.short)}</h3></div></div>${ideas.map(t=>`<div class="pkrow"><p class="why">${esc(t)}</p></div>`).join('')}</section>`).join('');
+    }
   }
-  if(started.length)h+=`<h2 class="sub">Started pre-match slips</h2><p class="dim">Slips from the Pre-match tab whose matches have kicked off, tracked live.</p>`+started.map(card).join('');
   $('slipinfo').textContent='';
   $('slips').innerHTML=h;
 }
@@ -976,6 +1009,7 @@ document.addEventListener('click',e=>{
   const f=t.closest('[data-f]');if(f){filter=f.dataset.f;render();return}
   if(t.closest('[data-showplaced]')){showPlaced=!showPlaced;renderSlips();return}
   const sv=t.closest('[data-sv]');if(sv){slipView=sv.dataset.sv;renderSlips();return}
+  const lvt=t.closest('[data-lvt]');if(lvt){const id=lvt.dataset.lvt;lvOpen.has(id)?lvOpen.delete(id):lvOpen.add(id);renderMatches();return}
   const inf=t.closest('[data-info]');if(inf){const id=inf.dataset.info;infoM.has(id)?infoM.delete(id):infoM.add(id);renderMatches();return}
   const adv=t.closest('[data-adv]');if(adv){const id=adv.dataset.adv;advM.has(id)?advM.delete(id):advM.add(id);renderMatches();return}
   const op=t.closest('[data-open]');if(op&&!t.closest('button')){const id=op.dataset.open;openM.has(id)?openM.delete(id):openM.add(id);renderMatches();return}
@@ -1065,7 +1099,7 @@ function renderLP(){const P=$('lp');if(!lpc){P.hidden=true;return}P.hidden=false
 <p class="dim" style="margin-top:4px">Fair price right now ${F(lpc.fair)}. Worth it at <b>${F(lpc.min)}</b> or more.</p>
 <label style="margin-top:10px">Price 1xBet shows now<input id="lp-in" type="number" step="0.01" min="1" inputmode="decimal" placeholder="e.g. 1.85" value="${e?.xbLive?.[lpc.m]||''}"></label>${e?.xbLive?.[lpc.m]?'<p class="dim">Filled in from 1xBet live. Change it if 1xBet shows a different price.</p>':''}<p class="v" id="lp-v"></p>
 <div class="row" style="margin-top:8px"><button class="pri" data-lpadd ${lpc.m?'':'disabled'}>Add to slip at this price</button></div></div>`;
-  $('lp-in').focus();lpVerdict();}
+  $('lp-in').focus();$('lp-in').select();lpVerdict();}
 function lpVerdict(){const v=+$('lp-in').value,o=$('lp-v');if(!(v>1)){o.textContent='';return}const edge=(v/lpc.fair-1)*100;
   o.innerHTML=v>=lpc.min?`<span style="color:var(--win)">Take it. ${edge>=0?'+':''}${edge.toFixed(0)}% over fair.</span>`:v>=lpc.fair?`<span style="color:var(--dim)">Thin. Only ${edge.toFixed(0)}% over fair: wait a minute or two for a better price.</span>`:`<span style="color:var(--lose)">Skip. ${Math.abs(edge).toFixed(0)}% under fair: 1xBet is pricing this tighter than the game says.</span>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-lpc]');if(b){const [eid,m,min,...bet]=b.dataset.lpc.split('|');const ev=events.get(eid),i=m&&ev&&findMk(ev,m);lpc={eid,m,min:+min,bet:bet.join('|'),fair:i?(i.fair||1/i.p):+min/1.05};renderLP();return}
@@ -1171,8 +1205,11 @@ function loadScript(src){return new Promise((ok,no)=>{const x=document.createEle
 async function ocr(file){
   if(!window.Tesseract){$('shotmsg').textContent='Loading the text reader (first time only)…';await loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js')}
   if(!ocrWorker)ocrWorker=await Tesseract.createWorker('eng');
-  const img=await createImageBitmap(file),k=img.width<900?2:1,c=document.createElement('canvas');c.width=img.width*k;c.height=img.height*k;
-  const x=c.getContext('2d');x.filter='grayscale(1) contrast(1.4)';x.drawImage(img,0,0,c.width,c.height);
+  const img=await createImageBitmap(file),k=img.width<700?3:img.width<1400?2:1,c=document.createElement('canvas');c.width=img.width*k;c.height=img.height*k;
+  const x=c.getContext('2d');
+  // dark screenshots (1xBet's dark theme) read badly: measure brightness and invert to dark-on-light
+  const t=document.createElement('canvas');t.width=64;t.height=64;const tx=t.getContext('2d');tx.drawImage(img,0,0,64,64);const px=tx.getImageData(0,0,64,64).data;let lum=0;for(let i=0;i<px.length;i+=4)lum+=px[i]*.3+px[i+1]*.59+px[i+2]*.11;lum/=4096;
+  x.filter=(lum<128?'invert(1) ':'')+'grayscale(1) contrast(1.6)';x.imageSmoothingQuality='high';x.drawImage(img,0,0,c.width,c.height);
   const parts=[],step=4000;
   for(let y=0;y<c.height;y+=step){const h=Math.min(step+120,c.height-y),cc=document.createElement('canvas');cc.width=c.width;cc.height=h;cc.getContext('2d').drawImage(c,0,y,c.width,h,0,0,c.width,h);
     $('shotmsg').textContent=`Reading the screenshot… ${Math.round(y/c.height*100)}%`;
@@ -1201,8 +1238,19 @@ function findEvent(block,dates=[]){
 async function parseShot(text){
   const lines=text.split('\n').map(x=>x.trim()).filter(Boolean),all=lines.join('\n');
   const ref=(all.match(/(?:№|N[o°º]?|#)\s*(\d{8,13})/)||all.match(/\b(\d{10,13})\b/)||[])[1]||'';
-  const odds=num((all.match(/odds\s*:?\s*([\d.,]+)/i)||[])[1]);
-  const stake=num((all.match(/stake\s*:?\s*([\d.,]+)/i)||[])[1]);
+  // a label then its number, on the same line or the next one ("Stake 50 EGP", "Bet amount\n50", "Total odds: 3.45")
+  const NUMLN=/^[^a-z]*\d[\d\s.,]*\s*[^a-z0-9]{0,8}(egp|e£)?[^a-z0-9]{0,4}$/i;
+  const after=(re,pick)=>{for(let i=0;i<lines.length;i++){if(!re.test(lines[i]))continue;const rest=lines[i].replace(re,' ');let m=pick(rest);if(m!=null)return m;const nx=lines[i+1]||'';if(NUMLN.test(nx)){m=pick(nx);if(m!=null)return m}}return null};
+  const n1=t=>{const m=String(t).replace(/(\d)\s+(\d{3})\b/g,'$1$2').match(/(\d+(?:[.,]\d+)?)/);return m?num(m[1]):null};
+  const isOdd=v=>v!=null&&v>1&&v<100000;
+  const odds=after(/total\s*odds|overall\s*odds|\bcoef+(icient)?s?\b|\bodds\b|المعامل|الاحتمال/i,t=>{const v=n1(t);return isOdd(v)?v:null});
+  let stake=after(/\bstake\b|bet\s*amount|\bamount\b|\bwager\b|المبلغ|قيمة الرهان/i,t=>{const v=n1(t);return v!=null&&v>0?v:null});
+  // 1xBet's Bet details: labels on the left, values far right; OCR often reads them as two columns ("Odds:","Stake:","Potential winnings:" then "70.398","3 EGP","211.2")
+  let odds2=odds;
+  if(odds2==null||stake==null){const head=lines.slice(0,25),lab=[];head.forEach((l,i)=>{const t=l.replace(/[:\s]+$/,'');if(/^(odds|coef\w*|total odds)$/i.test(t))lab.push(['o',i]);else if(/^(stake|bet amount|amount)$/i.test(t))lab.push(['s',i]);else if(/^(potential (winnings|win)|possible win\w*|payout)$/i.test(t))lab.push(['w',i])});
+    if(lab.length>=2){const vals=[];for(let i=lab[lab.length-1][1]+1;i<head.length&&vals.length<lab.length;i++){if(NUMLN.test(head[i]))vals.push(n1(head[i]))}
+      lab.forEach(([k],j)=>{const v=vals[j];if(v==null)return;if(k==='o'&&odds2==null&&isOdd(v))odds2=v;if(k==='s'&&stake==null&&v>0)stake=v})}}
+  if(stake==null){const m=all.match(/(\d[\d\s.,]*)\s*(?:EGP|E£|جنيه|ج\.م)/i);if(m)stake=n1(m[1])}
   const dates=[...new Set([...all.matchAll(/(\d{2})[./](\d{2})[./](\d{4})/g)].map(m=>`${m[3]}-${m[2]}-${m[1]}`))];
   for(const d of dates)if(!dayState[d]?.loaded){$('shotmsg').textContent='Finding those matches…';try{await loadDay(d,true)}catch{}}
   const MK=/^(.*?(?:1x2|double chance|both teams|total|handicap|draw no bet|correct score|result|w1|w2)[^\n]*?)\s+(\d{1,3}(?:[.,]\d{1,3})?)\s*$/i;
@@ -1213,7 +1261,8 @@ async function parseShot(text){
     const e=findEvent(block,dates),code=mapMarket(m[1]),price=fixOdds(m[2]);
     legs.push(e&&code?{eid:e.id,slug:e.slug,m:code,label:mLabel(e,code),price,home:e.home.short,away:e.away.short,league:e.league,ts:e.ts,src:m[1]}:{label:m[1],price,home:e?e.home.short:block.slice(0,40),away:e?e.away.short:'',src:m[1],eid:e?.id,slug:e?.slug});
   });
-  return {ref,odds,stake,legs};
+  const prod=legs.length&&legs.every(l=>l.price>1)?+legs.reduce((x,l)=>x*l.price,1).toFixed(2):null;
+  return {ref,odds:odds2??prod,stake,legs};
 }
 function renderReview(){
   if(!pending){$('review').innerHTML='';return}
