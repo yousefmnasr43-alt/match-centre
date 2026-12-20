@@ -134,6 +134,7 @@ label{display:grid;gap:4px;font-size:13px;font-weight:600}
 .chip.w{color:var(--dim)}
 .pk2 .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 .pk2 .why{grid-column:1/-1;font-size:14px;line-height:1.5;color:var(--dim);margin:0}
+@media(max-width:560px){.pk2{grid-template-columns:minmax(0,1fr)}.pk2 .acts{justify-content:flex-start}}
 .angles .pk2{padding:10px 0 10px 12px;border-top:0;border-inline-start:3px solid var(--live)}
 .lvt{margin-top:6px}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -186,8 +187,21 @@ input,select,textarea{background:var(--card);border-color:var(--line);border-rad
  #top .nav button[aria-current=page]{box-shadow:inset 0 3px 0 var(--acc)}
  #slipbar{bottom:66px}#toast{bottom:140px}body{padding-bottom:160px}
 }
+/* What to bet feed + side boxes */
+.fsec{font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:var(--dim);margin:26px 0 10px;font-weight:800}
+.fsec.live{color:var(--acc)}.fsec.live::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--acc);margin-inline-end:8px;vertical-align:1px}
+.mrow{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+button.more{background:none;border:1px solid var(--line);border-radius:999px;min-height:38px;padding:0 14px;font-weight:600;font-size:14px}
+.seg .back{background:none;border:1px solid var(--ink);font-weight:700}
+#side{display:grid;gap:16px;align-content:start}
+.sbox{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.sbox h3{font-size:15px;padding:13px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.sbox h3 span{font-size:13px;color:var(--dim);font-weight:500}
+.sb{padding:11px 16px;border-bottom:1px solid var(--line);font-size:14px}.sb .strip{margin-top:6px}
+.sb.row2{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.sbp{padding:12px 16px}.sbox button.more{margin:10px 16px}.sbbtn{display:block;width:calc(100% - 32px);margin:12px 16px}
 /* live tips side column (desktop) */
-@media(min-width:1200px){#top .wrap{max-width:1500px}}
+@media(min-width:1200px){#top .tw{max-width:1500px}}
 main.has-side{max-width:1500px;display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:28px;align-items:start}
 #side{position:sticky;top:96px;max-height:calc(100vh - 112px);overflow:auto;margin-top:22px;scrollbar-width:thin}
 #side .card{margin:0}#side .leg{grid-template-columns:minmax(0,1fr)}#side .leg .s{justify-self:start}
@@ -231,16 +245,15 @@ main.has-side{max-width:1500px;display:grid;grid-template-columns:minmax(0,1fr) 
 <header id="top"><div class="tw">
 <div class="brand"><span class="logo" aria-hidden="true"></span><div><b class="bn">Match centre</b><p id="clock">Cairo time</p></div></div>
 <nav class="nav" aria-label="Sections">
-<button data-nav="matches">Today</button>
-<button data-nav="slips:slips">Bets to place<span class="n" hidden data-nc="pre"></span></button>
-<button data-nav="slips:picks">Live<span class="n hot" hidden data-nc="picks"></span></button>
+<button data-nav="slips:feed">What to bet<span class="n hot" hidden data-nc="feed"></span></button>
+<button data-nav="matches">All matches</button>
 <button data-nav="bets">My bets<span class="n" hidden data-nc="open"></span></button>
 </nav>
 <p class="feed" id="feed" role="status">Connecting…</p>
 </div></header>
 <main class="wrap"><div class="mainc">
 <div class="chips" id="days" aria-label="Day"></div>
-<section id="v-matches"><h1 class="pt">Matches</h1>
+<section id="v-matches"><h1 class="pt">All matches</h1>
 <div class="bar"><div class="chips" id="filters" style="padding:0"></div><input id="q" type="search" placeholder="Find a team" style="max-width:220px" aria-label="Find a team"></div>
 <details class="how"><summary>How prices work</summary><p class="dim">Every price shown is 1xBet's own, read from eg1xbet.com by the Match centre extension (My bets), with its time, 1xBet match id and market id on hover. Where 1xBet has no price you'll see ODDS UNAVAILABLE: no estimates, no other bookmaker. No computed "fair" prices and no "take at" prices: the percentages you see are the model's chance, never a price. Tap "Show live picks" on a live match, or open Slips → Live picks for all of them.</p></details>
 <div id="list"></div>
@@ -252,11 +265,10 @@ main.has-side{max-width:1500px;display:grid;grid-template-columns:minmax(0,1fr) 
 <details class="how" id="prenote"><summary>How these slips work</summary><p class="dim">Pre-match only: matches that haven't kicked off. Prices are 1xBet's own pre-match odds, refreshed every few minutes (ODDS UNAVAILABLE where 1xBet has no price), and every leg says why it's there. Once a match kicks off, its slips move to In-play.</p></details>
 <div id="slips"></div>
 </section>
-<section id="v-bets" hidden><h1 class="pt">My bets</h1><div class="kpis" id="kpis"></div>
-<div class="card" style="padding:14px" id="sync"></div>
-<div class="card" style="padding:14px" id="oddsapi"></div>
-<div class="card" style="padding:14px" id="xblcard"></div>
+<section id="v-bets" hidden><h1 class="pt">My bets</h1><div class="kpis" id="kpis" hidden></div>
 <div class="tiles" id="tiles"></div>
+<h2 style="margin-top:18px">Open</h2><div id="open"></div>
+<h2 style="margin-top:22px">Add a bet</h2>
 <div class="card" style="padding:14px" id="shot"><h3>Add a bet from a screenshot</h3>
 <p class="dim">Copy a screenshot of your 1xBet bet details and paste it here (Ctrl+V, or long-press and Paste), or pick the image. The app reads the legs, odds, stake and bet ID, and starts tracking them live.</p>
 <div class="row" style="margin-top:10px"><div id="paste" contenteditable="true" role="textbox" aria-label="Paste screenshot here" style="flex:1;min-height:56px;border:2px dashed var(--line);border-radius:10px;padding:14px;color:var(--dim)">Paste screenshot here</div><label class="btn" style="display:flex;align-items:center;border:1px solid var(--line);border-radius:8px;padding:0 14px;min-height:44px;cursor:pointer">Pick image<input id="shotfile" type="file" accept="image/*" multiple hidden></label></div>
@@ -268,8 +280,11 @@ main.has-side{max-width:1500px;display:grid;grid-template-columns:minmax(0,1fr) 
 <label>Legs, one per line: match, pick, odds<textarea id="mf-legs" rows="3" placeholder="Lyon v Lens, Over 2.5, 1.62"></textarea></label>
 <div class="row"><label style="flex:1">Stake (EGP)<input id="mf-stake" type="number" step="any" min="0" inputmode="decimal"></label><label style="flex:1">Total odds<input id="mf-odds" type="number" step="any" min="1" inputmode="decimal"></label><label style="flex:1">1xBet bet ID<input id="mf-ref" inputmode="numeric"></label></div>
 <button class="pri" type="submit">Save bet</button></form></div>
-<h2 style="margin-top:22px">Open</h2><div id="open"></div>
 <h2 style="margin-top:22px">Settled</h2><div id="settled"></div>
+<h2 style="margin-top:28px">Setup: sync and 1xBet odds</h2>
+<div class="card" style="padding:14px" id="sync"></div>
+<div class="card" style="padding:14px" id="oddsapi"></div>
+<div class="card" style="padding:14px" id="xblcard"></div>
 </section>
 </div><aside id="side" hidden></aside></main>
 <div id="slipbar" hidden><div class="wrap"><div><strong id="sb-n"></strong><p style="font-size:13px;opacity:.8" id="sb-o"></p></div><button id="sb-open">Open slip</button></div></div>
@@ -317,10 +332,10 @@ const dayName=iso=>new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',weekday:'shor
 const am=v=>{if(v==null||v==='')return null;const s=String(v).trim().toUpperCase();if(s==='EVEN'||s==='EV')return 2;const n=parseFloat(s);if(!isFinite(n)||n===0)return null;return +(n>0?1+n/100:1+100/-n).toFixed(2)};
 const LNAME=Object.fromEntries(LEAGUES),LORDER=Object.fromEntries(LEAGUES.map((l,i)=>[l[0],i]));
 // ============ State ============
-let today=cairoDay(new Date()),sel=today,tab='matches',filter='all',query='';
+let today=cairoDay(new Date()),sel=today,tab='slips',filter='all',query='';
 const events=new Map();          // id -> parsed event
 const dayState={};               // iso -> {loaded, at, pairs:Set of "slug|yyyymmdd" with events, full}
-const openM=new Set(),advM=new Set(),infoM=new Set(),lvOpen=new Set();let slipView='',shown=[];
+const openM=new Set(),advM=new Set(),infoM=new Set(),lvOpen=new Set();let slipView='feed',shown=[];
 let placing='';
 let builder=ls.get('mc-builder',[]),bets=ls.get('mc-bets',[]),lastOk=0,failing=0,loading=false;
 // ============ Parse the ESPN feed ============
@@ -914,7 +929,7 @@ function renderMatches(){
   if(!ds?.loaded){$('list').innerHTML='<p class="note">Loading every match in your leagues…</p>';return}
   if(!list.length){$('list').innerHTML=`<p class="note">${all.length?'No matches in this filter.':'No matches in your leagues on this day.'}</p>`;return}
   const groups={};for(const e of list)(groups[e.slug]||(groups[e.slug]=[])).push(e);
-  $('list').innerHTML=tipsBox()+Object.keys(groups).sort((a,b)=>(LORDER[a]??99)-(LORDER[b]??99)).map(s=>{
+  $('list').innerHTML=Object.keys(groups).sort((a,b)=>(LORDER[a]??99)-(LORDER[b]??99)).map(s=>{
     const g=groups[s].sort((x,y)=>(x.state==='in'?-1:0)-(y.state==='in'?-1:0)||x.ts-y.ts);
     return `<section class="lg"><h3>${esc(LNAME[s]||s)}<small>${g.length} match${g.length>1?'es':''}${g.some(e=>e.state==='in')?' · '+g.filter(e=>e.state==='in').length+' live':''}</small></h3>${g.map(e=>`<div class="m ${e.state}">
 <div class="k" data-open="${esc(e.id)}" role="button" tabindex="0">${esc(e.clock)}</div>
@@ -1059,6 +1074,9 @@ function xblBanner(){const nl=[...events.values()].filter(e=>e.state==='in').len
   if(xblErr&&Date.now()-xblErr.at<5*60e3)return `<div class="note" style="border:2px solid var(--lose)"><b>Your bookmark ran on ${esc(xblErr.src)}, but 1xBet's feed refused it: ${esc(xblErr.msg)}.</b> On the 1xBet page, click <b>Copy report for Claude</b> in the box at the bottom left and paste it to Claude. If the box doesn't say <b>v6</b>, your bookmark is old: re-drag it from My bets.</div>`;
   if(xblFresh())return `<p class="note" style="border-inline-start:4px solid var(--win)"><b style="color:var(--win)">1xBet live odds on.</b> 1xBet sent ${xbl.games.length} live games; ${nm} of your ${nl} live matches matched. Refreshes every 30 seconds while your 1xBet tab is open.${nm<nl?` Missing: ${[...events.values()].filter(e=>e.state==='in'&&e.xbSrc!=='page').slice(0,6).map(e=>esc(e.home.short+' v '+e.away.short)).join(', ')}.`:''}</p>`;
   return `<div class="note" style="border:2px solid #f59e0b;background:color-mix(in srgb,#f59e0b 12%,transparent);display:flex;gap:12px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:220px"><b style="font-size:16px">No 1xBet live odds yet.</b><br>Open 1xBet's website (live football) and tap your <b>⚡ 1xBet live odds</b> bookmark. Every live pick then shows 1xBet's real price. ${xbl?`Last prices came in ${Math.round((Date.now()-xbl.at)/60000)} min ago.`:'You haven\'t run it yet on this device.'}</div><button class="sm pri" data-goxbl>Set up the bookmark</button></div>`}
+function lvSec(e,picks){const L=live[e.id];
+  return `<section class="lv"><div class="ch"><div><p class="dim">${esc(e.league)}</p><h3>${esc(e.home.short)} v ${esc(e.away.short)}</h3>${L?`<p class="dim">Shots ${L.st.home.totalShots||0}-${L.st.away.totalShots||0} · on target ${L.st.home.shotsOnTarget||0}-${L.st.away.shotsOnTarget||0} · possession ${L.st.home.possessionPct||'?'}-${L.st.away.possessionPct||'?'}%</p>`:''}</div><div style="text-align:end"><p class="sc">${e.h}-${e.a}</p><p class="min">${esc(e.clock)}</p></div></div>${picks.map(x=>pickRow(e,x)).join('')}</section>`}
+const VNAME={picks:'Live picks',lslips:'Live slips',started:'Started slips',watch:'Tips & watchlist',slips:'Slips',bold:'Bold slips',singles:'Singles'};
 function renderSlips(){
   const s=slipsFor(sel),all=s?.slips||[];
   const pl=placedSet(),isTaken=x=>{const k=x.legs.filter(l=>l.eid&&l.m);return k.length>0&&k.every(l=>pl.has(l.eid+'|'+l.m))};
@@ -1072,8 +1090,29 @@ function renderSlips(){
   const B=(v,t,n,hot)=>`<button data-sv="${v}" aria-pressed="${slipView===v}">${t}<span class="n${hot?' hot':''}">${n}</span></button>`;
   const LV=['picks','lslips','started','watch'].includes(slipView);$('slipttl').textContent=LV?'Live':'Bets to place';
   $('slipview').innerHTML=LV?`${B('picks','Live picks',nPicks,nPicks)}${B('lslips','Live slips',Math.min(2,Math.max(0,nTop-1)))}${B('started','Started slips',started.length)}${B('watch','Tips & watch',wl.length)}`:`${B('slips','Slips',safe.length)}${B('bold','Bold',bold.length)}${B('singles','Singles',singles.length)}`;
-  const NC={pre:safe.length+bold.length+singles.length,slips:safe.length,bold:bold.length,singles:singles.length,picks:nPicks,lslips:Math.min(2,Math.max(0,nTop-1)),started:started.length,watch:wl.length};
+  const NC={feed:nPicks,pre:safe.length+bold.length+singles.length,slips:safe.length,bold:bold.length,singles:singles.length,picks:nPicks,lslips:Math.min(2,Math.max(0,nTop-1)),started:started.length,watch:wl.length};
   for(const el of document.querySelectorAll('[data-nc]')){const v=NC[el.dataset.nc];el.textContent=v||'';el.hidden=!v}
+  if(slipView==='feed'){$('slipttl').textContent='What to bet';$('slipview').innerHTML='';$('prebar').hidden=$('prenote').hidden=true;$('slipinfo').textContent='';
+    shown=[];const card=x=>{x=freshSlip(x);shown.push(x);return slipCard(x,shown.length-1,sel)};
+    const more=(v,n,t)=>n?`<button class="more" data-sv="${v}">${t||'See all '+n} →</button>`:'';
+    const withP=lp.filter(x=>x.picks.length);let h='';
+    if(sel===today){
+      h+=`<h2 class="fsec live">Live now</h2>`;
+      if(withP.length){h+=xblBanner()+withP.slice(0,3).map(({e,picks})=>lvSec(e,picks.slice(0,2))).join('');h+=`<div class="mrow">${more('picks',nPicks,'All '+nPicks+' live picks')}${more('lslips',NC.lslips,'Live slips')}${more('started',started.length,'Started slips ('+started.length+')')}</div>`}
+      else h+=`<p class="note">${lp.length?'Live, no strong angle yet: '+lp.map(({e})=>`${esc(e.home.short)} ${e.h}-${e.a} ${esc(e.away.short)}`).join(', ')+'.':'Nothing in your leagues is live right now.'}</p><div class="mrow">${more('started',started.length,'Started slips ('+started.length+')')}</div>`;
+      if(tb)h+=tb;
+      if(wl.length)h+=`<div class="mrow">${more('watch',wl.length,'In-play watchlist ('+wl.length+')')}</div>`;
+    }
+    h+=`<h2 class="fsec">${sel===today?'Starting soon':'Singles · '+esc(dayName(sel))}</h2>`;
+    if(!dayState[sel]?.loaded&&!pre.length)h+=`<p class="note">Loading odds…</p>`;
+    else if(!singles.length)h+=`<p class="note">No upcoming singles for ${esc(dayName(sel))}.</p>`;
+    else h+=singles.slice(0,4).map(card).join('')+`<div class="mrow">${more('singles',singles.length>4?singles.length:0)}</div>`;
+    h+=`<h2 class="fsec">Ready-made slips</h2>`;
+    if(safe.length||bold.length)h+=safe.slice(0,2).map(card).join('')+bold.slice(0,1).map(card).join('')+`<div class="mrow">${more('slips',safe.length,'All slips ('+safe.length+')')}${more('bold',bold.length,'Bold slips ('+bold.length+')')}</div>`;
+    else h+=`<p class="note">No upcoming slips for ${esc(dayName(sel))}.${started.length?' Slips that kicked off are under Started slips.':''}</p>`;
+    if(taken.length)h+=`<p class="note">${taken.length} suggestion${taken.length>1?'s':''} hidden because you already placed ${taken.length>1?'them':'it'}.</p>`;
+    $('slips').innerHTML=h;navSync();return}
+  $('slipview').insertAdjacentHTML('afterbegin',`<button data-sv="feed" class="back">← What to bet</button>`);$('slipttl').textContent=VNAME[slipView]||'What to bet';
   const preV=['slips','bold','singles'].includes(slipView);
   $('prebar').hidden=!preV;$('prenote').hidden=!preV;
   shown=[];const card=x=>{x=freshSlip(x);shown.push(x);return slipCard(x,shown.length-1,sel)};
@@ -1094,8 +1133,7 @@ function renderSlips(){
     if(slipView==='picks'){
     h+=`<details class="how"><summary>How live picks work</summary><p class="dim">From live stats, the score and the clock, Claude's live research, and a goal model that re-prices every market each minute. Any live match can show up here, including ones that had no pre-match pick. Updates every 25 seconds.</p></details>`;
     if(!lp.length)h+=`<p class="note">No matches in your leagues are live right now.${watchlist()[0]?` Next up: ${esc(watchlist()[0].e.home.short)} v ${esc(watchlist()[0].e.away.short)} at ${hm.format(new Date(watchlist()[0].e.ts))}.`:''}</p>`;
-    for(const {e,picks} of withP){const L=live[e.id];
-      h+=`<section class="lv"><div class="ch"><div><p class="dim">${esc(e.league)}</p><h3>${esc(e.home.short)} v ${esc(e.away.short)}</h3>${L?`<p class="dim">Shots ${L.st.home.totalShots||0}-${L.st.away.totalShots||0} · on target ${L.st.home.shotsOnTarget||0}-${L.st.away.shotsOnTarget||0} · possession ${L.st.home.possessionPct||'?'}-${L.st.away.possessionPct||'?'}%</p>`:''}</div><div style="text-align:end"><p class="sc">${e.h}-${e.a}</p><p class="min">${esc(e.clock)}</p></div></div>${picks.map(x=>pickRow(e,x)).join('')}</section>`}
+    for(const {e,picks} of withP){h+=lvSec(e,picks)}
     if(quiet.length)h+=`<p class="note">Live with no strong angle yet: ${quiet.map(({e})=>`${esc(e.home.short)} ${e.h}-${e.a} ${esc(e.away.short)} (${esc(e.clock)})`).join(', ')}. The model re-checks them every refresh.</p>`;
     }
     if(slipView==='lslips'){
@@ -1143,9 +1181,16 @@ function renderBets(){
   $('open').innerHTML=s.open.length?s.open.sort((a,b)=>b.b.at-a.b.at).map(x=>betCard(x,1)).join(''):'<p class="note">No open bets.</p>';
   $('settled').innerHTML=s.set.length?s.set.sort((a,b)=>b.b.at-a.b.at).map(x=>betCard(x,0)).join(''):'<p class="note">Nothing settled yet.</p>';
 }
+function sideHTML(){
+  const s=stats(),n=builder.length,o=builder.reduce((x,l)=>x*l.price,1);
+  let h=`<section class="sbox"><h3>My open bets<span>${s.open.length}</span></h3>`+(s.open.length?s.open.sort((a,b)=>b.b.at-a.b.at).slice(0,6).map(({b,r})=>`<div class="sb"><b>${esc(b.name||'Bet')} · ${F(+b.stake)} EGP → ${F(r.pot||0)}</b><p class="dim">${r.st.filter(x=>x==='won').length} of ${r.st.length} leg${r.st.length>1?'s':''} won</p><div class="strip">${r.st.map(x=>`<i class="${x}"></i>`).join('')}</div></div>`).join('')+`<button class="more" data-nav="bets">All my bets →</button>`:'<p class="dim sbp">No open bets. Add one under My bets.</p>')+'</section>';
+  h+=`<section class="sbox"><h3>Your slip<span>${n?n+' pick'+(n>1?'s':''):'empty'}</span></h3>`+(n?builder.map(l=>`<div class="sb row2"><span>${esc(l.label)}<br><small class="dim">${esc(l.home+' v '+l.away)}</small></span><b>${l.price.toFixed(2)}</b></div>`).join('')+`<div class="sb row2"><span>Total odds</span><b>${F(o)}</b></div><button class="pri sbbtn" data-openslip>Open slip</button>`:'<p class="dim sbp">Tap "Add to slip" on any pick.</p>')+'</section>';
+  return h+tipsBox(1);
+}
+function renderSide(){const sd=$('side'),on=WIDE.matches&&tab!=='bets',h=on?sideHTML():'';sd.hidden=!on;if(sd.dataset.h!==h){sd.innerHTML=h;sd.dataset.h=h}document.querySelector('main').classList.toggle('has-side',on)}
 function renderBar(){
   const n=builder.length,o=builder.reduce((x,l)=>x*l.price,1);
-  $('slipbar').hidden=!n;$('sb-n').textContent=`Your slip: ${n} leg${n===1?'':'s'}`;$('sb-o').textContent=`Odds ${F(o)} · 10 EGP returns ${F(10*o)}`;
+  renderSide();$('slipbar').hidden=!n||(WIDE.matches&&tab!=='bets');$('sb-n').textContent=`Your slip: ${n} leg${n===1?'':'s'}`;$('sb-o').textContent=`Odds ${F(o)} · 10 EGP returns ${F(10*o)}`;
   if(!$('sheet').hidden){
     $('sh-legs').innerHTML=builder.map((l,i)=>{const s=legState(l);return `<div class="leg ${s}" style="padding-inline:0"><div><strong>${esc(l.label)}</strong> <span class="dim">@ ${l.price.toFixed(2)}</span><p class="dim">${esc(l.home+' v '+l.away+' · '+l.league)}</p></div><button class="sm" data-rm="${i}">Remove</button></div>`}).join('')||'<p class="dim">Empty.</p>';
     if(!$('sh-odds').matches(':focus'))$('sh-odds').placeholder=F(o);
@@ -1163,17 +1208,16 @@ function render(){
   if(tab==='matches')renderMatches();else if(tab==='slips')renderSlips();else renderBets();
   renderBar();
   navSync();
-  {const sd=$('side'),h=WIDE.matches&&tab!=='bets'?tipsBox(1):'';sd.hidden=!h;if(sd.dataset.h!==h){sd.innerHTML=h;sd.dataset.h=h}document.querySelector('main').classList.toggle('has-side',!!h)}
 }
 function navSync(){
-  const LV=tab==='slips'&&['picks','lslips','started','watch'].includes(slipView),cur=tab==='matches'?'matches':tab==='bets'?'bets':LV?'slips:picks':'slips:slips';
+  const LV=tab==='slips'&&['picks','lslips','started','watch'].includes(slipView),cur=tab==='matches'?'matches':tab==='bets'?'bets':'slips:feed';
   for(const b of document.querySelectorAll('#top [data-nav]'))b.setAttribute('aria-current',b.dataset.nav===cur?'page':'false');
   const o=document.querySelector('[data-nc="open"]');if(o){const n=stats().open.length;o.textContent=n||'';o.hidden=!n}
 }
 // ============ Actions ============
 document.addEventListener('click',e=>{
   const t=e.target;
-  const nv=t.closest('[data-nav]');if(nv){const [a,b]=nv.dataset.nav.split(':');tab=a;if(b)slipView=b;else if(a==='slips'&&['picks','lslips','started','watch'].includes(slipView))slipView='slips';render();scrollTo({top:0});return}
+  if(t.closest('[data-openslip]')){openSheet();return}const nv=t.closest('[data-nav]');if(nv){const [a,b]=nv.dataset.nav.split(':');tab=a;if(b)slipView=b;render();scrollTo({top:0});return}
   const tb=t.closest('[data-tab]');if(tb){if(tb.dataset.tab==='slips'&&['picks','lslips','started','watch'].includes(slipView))slipView='slips';tab=tb.dataset.tab;render();scrollTo({top:0});return}
   const d=t.closest('[data-day]');if(d){sel=d.dataset.day;render();if(!dayState[sel]?.loaded)refresh();return}
   const f=t.closest('[data-f]');if(f){filter=f.dataset.f;render();return}
