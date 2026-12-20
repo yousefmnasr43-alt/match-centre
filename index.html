@@ -315,7 +315,8 @@ async function loadXB(){
     if(!oaSports){const r=await fetch(`${OA}?apiKey=${encodeURIComponent(oaKey)}`);if(r.status===401){oaErr='The Odds API refused this key. Check it and paste it again.';return}if(!r.ok)throw 0;oaSports=(await r.json()).filter(x=>x.group==='Soccer'&&x.active)}
     const now=Date.now(),need={};
     for(const e of events.values()){if(!(e.day===today||e.day===sel)||e.state==='post'||e.state==='off')continue;const k=oaSportFor(e.slug);if(!k)continue;
-      const every=e.state==='in'?60e3:e.ts-now<3*3600e3?10*60e3:60*60e3;need[k]=Math.min(need[k]||9e9,every)}
+      const low=oaLeft!=null&&oaLeft<2000,liveOk=(oaGames[k]||[]).some(g=>g.start*1000<now);
+      const every=e.state==='in'?(liveOk?(low?5:1):15)*60e3:e.ts-now<3*3600e3?(low?30:10)*60e3:(low?180:60)*60e3;need[k]=Math.min(need[k]||9e9,every)}
     await Promise.allSettled(Object.entries(need).filter(([k,every])=>now-(oaAt[k]||0)>=every).map(async([k])=>{
       const r=await fetch(`${OA}/${k}/odds?apiKey=${encodeURIComponent(oaKey)}&bookmakers=onexbet&markets=h2h,totals,spreads&oddsFormat=decimal`,{cache:'no-store'});
       const left=r.headers.get('x-requests-remaining'),used=r.headers.get('x-requests-used');if(left!=null)oaLeft=+left;if(used!=null)oaUsed=+used;
@@ -1032,7 +1033,7 @@ const linkURL=()=>location.origin+location.pathname+'#sync='+encodeURIComponent(
 function renderOA(){
   const el=$('oddsapi');if(!el)return;
   const n=[...events.values()].filter(e=>e.xb||e.xbLive).length;
-  el.innerHTML=oaKey?`<div class="row" style="justify-content:space-between"><div><h3>1xBet odds</h3><p class="dim">${oaErr?esc(oaErr):`${n} matches showing 1xBet prices${oaLeft!=null?` · ${oaLeft} Odds API requests left this month`:''}. Live matches refresh every minute, upcoming ones every 10 to 60 minutes.`}</p></div><button class="sm" id="oa-off">Remove key</button></div>`
+  el.innerHTML=oaKey?`<div class="row" style="justify-content:space-between"><div><h3>1xBet odds</h3><p class="dim">${oaErr?esc(oaErr):`${n} matches showing 1xBet prices${oaLeft!=null?` · ${oaLeft} Odds API requests left this month`:''}. ${oaLeft!=null&&oaLeft<2000?'Saving requests: live every 5 minutes, upcoming every 30 to 180 minutes.':'Live matches refresh every minute, upcoming ones every 10 to 60 minutes.'}`}</p></div><button class="sm" id="oa-off">Remove key</button></div>`
   :`<h3>Get 1xBet's own odds</h3><p class="dim" style="margin-top:4px">Paste a key from <a href="https://the-odds-api.com/" target="_blank" rel="noopener">The Odds API</a> (sign up, then copy the key from the email or your account page). The app then shows 1xBet's prices for your leagues, pre-match and live, instead of DraftKings.</p>
 <div class="row" style="margin-top:10px"><input id="oa-key" placeholder="Paste Odds API key" autocomplete="off" style="flex:1"><button class="pri" id="oa-go">Save key</button></div>`;
 }
