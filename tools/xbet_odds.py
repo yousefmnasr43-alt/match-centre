@@ -58,33 +58,42 @@ def codes(ge, prefix=''):
     return out
 
 
-def main(hours=72):
+def game_odds(g):
+    try:
+        d = get('GetGameZip?id=%d&isSubGames=true&GroupEvents=true&countevents=500&grMode=4&topGroups=' % g['I'])
+        m = codes(d.get('GE'))
+        if g.get('S', 0) < time.time() + 30 * 3600:
+            for sg in d.get('SG') or []:
+                if sg.get('PN') == '1st half':
+                    try:
+                        m.update(codes((get('GetGameZip?id=%d&isSubGames=true&GroupEvents=true&countevents=200&grMode=4&topGroups=' % sg['I']) or {}).get('GE'), '1H:'))
+                    except Exception:
+                        pass
+        return m
+    except Exception as e:
+        print('game fail', g.get('I'), e, file=sys.stderr)
+        return codes([{'E': [[x] for x in g.get('E', [])]}])
+
+
+def main(hours=54):
+    from concurrent.futures import ThreadPoolExecutor
+    t0 = time.time()
     champs = [c for c in get('GetChampsZip?sport=1') or [] if any(re.search(w, c.get('L') or '') for w in WANT) and not SKIP.search(c.get('L') or '')]
-    now, games = time.time(), []
-    for c in champs:
+    print(len(champs), 'competitions', [c.get('L') for c in champs])
+    now, todo = time.time(), []
+    def lst(c):
         try:
-            lst = get('Get1x2_VZip?sports=1&champs=%d&count=100&mode=4&getEmpty=true' % c['LI']) or []
+            return [(c, g) for g in get('Get1x2_VZip?sports=1&champs=%d&count=100&mode=4&getEmpty=true' % c['LI']) or []]
         except Exception as e:
             print('champ fail', c.get('L'), e, file=sys.stderr)
-            continue
-        for g in lst:
-            if not g.get('O1') or not g.get('O2') or g.get('S', 0) > now + hours * 3600 or g.get('S', 0) < now - 3 * 3600:
-                continue
-            try:
-                d = get('GetGameZip?id=%d&isSubGames=true&GroupEvents=true&countevents=500&grMode=4&topGroups=' % g['I'])
-                m = codes(d.get('GE'))
-                for sg in d.get('SG') or []:
-                    if sg.get('PN') == '1st half':
-                        try:
-                            m.update(codes((get('GetGameZip?id=%d&isSubGames=true&GroupEvents=true&countevents=200&grMode=4&topGroups=' % sg['I']) or {}).get('GE'), '1H:'))
-                        except Exception:
-                            pass
-            except Exception as e:
-                print('game fail', g.get('I'), e, file=sys.stderr)
-                m = codes([{'E': [[x] for x in g.get('E', [])]}])
-            if m:
-                games.append({'id': g['I'], 'home': g['O1'], 'away': g['O2'], 'start': g['S'], 'champ': c.get('L'), 'm': m})
-            time.sleep(0.15)
+            return []
+    with ThreadPoolExecutor(6) as ex:
+        for part in ex.map(lst, champs):
+            todo += [(c, g) for c, g in part if g.get('O1') and g.get('O2') and now - 3 * 3600 < g.get('S', 0) < now + hours * 3600]
+        print(len(todo), 'games', round(time.time() - t0), 's')
+        res = list(ex.map(lambda cg: game_odds(cg[1]), todo))
+    games = [{'id': g['I'], 'home': g['O1'], 'away': g['O2'], 'start': g['S'], 'champ': c.get('L'), 'm': m} for (c, g), m in zip(todo, res) if m]
+    print('done', round(time.time() - t0), 's')
     return {'updated': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'source': '1xBet pre-match line', 'games': games}
 
 
