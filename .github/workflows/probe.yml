@@ -9,11 +9,9 @@ jobs:
     steps:
       - run: |
           UA='Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Mobile Safari/537.36'
-          for h in 1xbet.com 1xbet.com.eg eg.1xbet.com 1xbet.mobi 1xlite-01.com 1xbet.ng 1x-bet.com; do
-            for p in "LineFeed/Get1x2_VZip?sports=1&count=5&lng=en&mode=4&country=1&getEmpty=true" "service-api/LineFeed/Get1x2_VZip?sports=1&count=5&lng=en&mode=4&country=1&getEmpty=true" "LiveFeed/Get1x2_VZip?sports=1&count=5&lng=en&mode=4&country=1&getEmpty=true"; do
-              echo "=== $h/$p"
-              curl -s -m 20 -A "$UA" -o /tmp/o -w "%{http_code} %{url_effective} %{size_download}\n" -L "https://$h/$p" || echo fail
-              head -c 300 /tmp/o; echo
-            done
-          done
-          curl -s -m 10 https://ipinfo.io/json | head -c 300
+          B=https://1xbet.com/service-api
+          echo "=== CORS line"; curl -s -m 20 -A "$UA" -H 'Origin: https://yousefmnasr43-alt.github.io' -D - -o /dev/null "$B/LineFeed/Get1x2_VZip?sports=1&count=5&lng=en&mode=4&country=1&getEmpty=true" | grep -i "access-control\|^HTTP"
+          echo "=== live"; curl -s -m 20 -A "$UA" -w "\n%{http_code}\n" "$B/LiveFeed/Get1x2_VZip?sports=1&count=3&lng=en&mode=4&country=1&getEmpty=true" | head -c 600; echo
+          echo "=== champs"; curl -s -m 20 -A "$UA" "$B/LineFeed/GetChampsZip?sport=1&lng=en&country=1" | python3 -c "import json,sys;d=json.load(sys.stdin);v=d.get('Value') or [];print(len(v));[print(c.get('LI'),c.get('L'),c.get('GC')) for c in v if any(k in (c.get('L') or '') for k in ['England. Premier','Spain. La Liga','Saudi','Italy. Serie A','Germany. Bundesliga','France. Ligue 1','UEFA','CAF'])]" | head -40
+          echo "=== game"; curl -s -m 20 -A "$UA" "$B/LineFeed/GetGameZip?id=777074198&lng=en&isSubGames=true&GroupEvents=true&countevents=250&grMode=4&partner=1&topGroups=&country=1" | head -c 1500; echo
+          echo "=== champ games"; curl -s -m 20 -A "$UA" "$B/LineFeed/Get1x2_VZip?sports=1&champs=88637&count=50&lng=en&mode=4&country=1&getEmpty=true" | python3 -c "import json,sys;d=json.load(sys.stdin);[print(g.get('I'),g.get('O1'),'-',g.get('O2'),g.get('S'),[ (e['T'],e['C'],e.get('P')) for e in g.get('E',[])][:12]) for g in d.get('Value',[])[:6]]"
