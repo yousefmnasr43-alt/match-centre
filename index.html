@@ -239,6 +239,7 @@ input,select,textarea{background:var(--surface);border-color:var(--line);border-
 <p class="ng">Live</p>
 <button data-nav="slips:picks">Live picks<span class="n hot" hidden data-nc="picks"></span></button>
 <button data-nav="slips:lslips">Live slips<span class="n" hidden data-nc="lslips"></span></button>
+<button data-nav="slips:started">Started slips<span class="n" hidden data-nc="started"></span></button>
 <button data-nav="slips:watch">Tips &amp; watch<span class="n" hidden data-nc="watch"></span></button>
 <p class="ng">You</p>
 <button data-nav="bets">My bets</button>
@@ -1074,8 +1075,8 @@ function renderSlips(){
   if(slipView==='pre')slipView='slips';if(slipView==='live')slipView='picks';
   if(!slipView)slipView=nPicks?'picks':'slips';
   const B=(v,t,n,hot)=>`<button data-sv="${v}" aria-pressed="${slipView===v}">${t}<span class="n${hot?' hot':''}">${n}</span></button>`;
-  $('slipview').innerHTML=`<span class="grp">Before kickoff</span>${B('slips','Slips',safe.length)}${B('bold','Bold',bold.length)}${B('singles','Singles',singles.length)}<span class="grp">Live</span>${B('picks','Live picks',nPicks,nPicks)}${B('lslips','Live slips',Math.min(2,Math.max(0,nTop-1))+started.length)}${B('watch','Tips & watch',wl.length)}`;
-  const NC={slips:safe.length,bold:bold.length,singles:singles.length,picks:nPicks,lslips:Math.min(2,Math.max(0,nTop-1))+started.length,watch:wl.length};
+  $('slipview').innerHTML=`<span class="grp">Before kickoff</span>${B('slips','Slips',safe.length)}${B('bold','Bold',bold.length)}${B('singles','Singles',singles.length)}<span class="grp">Live</span>${B('picks','Live picks',nPicks,nPicks)}${B('lslips','Live slips',Math.min(2,Math.max(0,nTop-1)))}${B('started','Started slips',started.length)}${B('watch','Tips & watch',wl.length)}`;
+  const NC={slips:safe.length,bold:bold.length,singles:singles.length,picks:nPicks,lslips:Math.min(2,Math.max(0,nTop-1)),started:started.length,watch:wl.length};
   for(const el of document.querySelectorAll('[data-nc]')){const v=NC[el.dataset.nc];el.textContent=v||'';el.hidden=!v}
   const preV=['slips','bold','singles'].includes(slipView);
   $('prebar').hidden=!preV;$('prenote').hidden=!preV;
@@ -1102,13 +1103,12 @@ function renderSlips(){
     if(quiet.length)h+=`<p class="note">Live with no strong angle yet: ${quiet.map(({e})=>`${esc(e.home.short)} ${e.h}-${e.a} ${esc(e.away.short)} (${esc(e.clock)})`).join(', ')}. The model re-checks them every refresh.</p>`;
     }
     if(slipView==='lslips'){
-    h+=`<h2 class="sub">Live slips</h2><p class="dim">Doubles and trebles built from the strongest live pick in different matches, then your pre-match slips that have kicked off.</p>`;
+    h+=`<h2 class="sub">Live slips</h2><p class="dim">Doubles and trebles built from the strongest live pick in different matches. Pre-match slips that have kicked off are in Started slips.</p>`;
     // live combo from the best pick in each match
     const top=withP.map(({e,picks})=>({e,x:picks.find(p=>p.m&&p.p)})).filter(y=>y.x).slice(0,4);
     if(top.length>=2){for(const n of [2,3].filter(n=>top.length>=n)){const legs=top.slice(0,n).map(({e,x})=>({eid:e.id,slug:e.slug,m:x.m,label:x.bet,price:x.bq?x.book:null,src:x.bq?'xb':'none',from:x.bq?.src,gid:x.bq?.gid,mk:x.bq?.mk,at:x.bq?.at,min:x.min,p:x.p,home:e.home.short,away:e.away.short,league:e.league,ts:e.ts,why:x.why}));
       h+=card({name:n===2?'Live double':'Live treble',desc:`The strongest live pick from ${n} different matches. Prices are 1xBet's live prices (ODDS UNAVAILABLE where 1xBet has none); each pick says the minimum worth taking.`,legs})}}
-    if(top.length<2&&!started.length)h+=`<p class="note">Live slips need strong picks in at least 2 live matches. ${top.length?'Only one live match has one right now.':'None right now.'}</p>`;
-    if(started.length)h+=`<h2 class="sub">Started pre-match slips</h2><p class="dim">Slips from before kickoff whose matches have started, tracked live.</p>`+started.map(card).join('');
+    if(top.length<2)h+=`<p class="note">Live slips need strong picks in at least 2 live matches. ${top.length?'Only one live match has one right now.':'None right now.'}</p>`;
     }
     if(slipView==='watch'){
     if(tb)h+=tb;
@@ -1116,6 +1116,7 @@ function renderSlips(){
     if(wl.length)h+=`<h2 class="sub">In-play watchlist</h2><p class="dim">Matches where waiting for kickoff beats betting now. Each line says what to look for and what it's worth when it happens.</p>`+wl.map(({e,ideas})=>`<section class="lv"><div class="ch"><div><p class="dim">${esc(e.league)} · ${hm.format(new Date(e.ts))}</p><h3>${esc(e.home.short)} v ${esc(e.away.short)}</h3></div></div>${ideas.map(t=>`<div class="pkrow"><p class="why">${esc(t)}</p></div>`).join('')}</section>`).join('');
     }
   }
+  if(slipView==='started'){h=`<h2 class="sub">Started slips</h2><p class="dim">Slips from before kickoff whose matches have started, tracked live leg by leg.</p>`+(started.length?started.map(card).join(''):`<p class="note">None of ${sel===today?"today's":dayName(sel)+"'s"} pre-match slips have kicked off yet.</p>`)}
   $('slipinfo').textContent='';
   $('slips').innerHTML=h;navSync();
 }
@@ -1167,15 +1168,15 @@ function render(){
   navSync();
 }
 function navSync(){
-  const cur=tab==='slips'?'slips:'+slipView:tab,live=tab==='slips'&&['picks','lslips','watch'].includes(slipView);
+  const cur=tab==='slips'?'slips:'+slipView:tab,live=tab==='slips'&&['picks','lslips','started','watch'].includes(slipView);
   for(const b of document.querySelectorAll('#side [data-nav]'))b.setAttribute('aria-current',b.dataset.nav===cur?'page':'false');
   for(const b of document.querySelectorAll('#bnav button')){const on=b.dataset.nav?live:b.dataset.tab===tab&&!(tab==='slips'&&live);b.setAttribute('aria-pressed',on)}
 }
 // ============ Actions ============
 document.addEventListener('click',e=>{
   const t=e.target;
-  const nv=t.closest('[data-nav]');if(nv){const [a,b]=nv.dataset.nav.split(':');tab=a;if(b)slipView=b;else if(a==='slips'&&['picks','lslips','watch'].includes(slipView))slipView='slips';render();scrollTo({top:0});return}
-  const tb=t.closest('[data-tab]');if(tb){if(tb.dataset.tab==='slips'&&['picks','lslips','watch'].includes(slipView))slipView='slips';tab=tb.dataset.tab;render();scrollTo({top:0});return}
+  const nv=t.closest('[data-nav]');if(nv){const [a,b]=nv.dataset.nav.split(':');tab=a;if(b)slipView=b;else if(a==='slips'&&['picks','lslips','started','watch'].includes(slipView))slipView='slips';render();scrollTo({top:0});return}
+  const tb=t.closest('[data-tab]');if(tb){if(tb.dataset.tab==='slips'&&['picks','lslips','started','watch'].includes(slipView))slipView='slips';tab=tb.dataset.tab;render();scrollTo({top:0});return}
   const d=t.closest('[data-day]');if(d){sel=d.dataset.day;render();if(!dayState[sel]?.loaded)refresh();return}
   const f=t.closest('[data-f]');if(f){filter=f.dataset.f;render();return}
   if(t.closest('[data-showplaced]')){showPlaced=!showPlaced;renderSlips();return}
