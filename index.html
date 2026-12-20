@@ -123,6 +123,11 @@ label{display:grid;gap:4px;font-size:13px;font-weight:600}
 .seg .n{display:inline-block;margin-inline-start:6px;font-size:12px;border-radius:999px;padding:1px 7px;background:var(--line);color:var(--ink)}
 .seg .n.hot{background:var(--live);color:#fff}
 .sub{margin-top:22px;font-size:24px}
+.xb{font-size:12px;color:var(--dim);margin-top:2px}.xb b{color:var(--ink)}
+#pl{position:fixed;inset:0;z-index:8;background:var(--bg);overflow:auto;padding:16px 0 30px}
+#pl .dots{display:flex;gap:4px;margin:10px 0}#pl .dots i{flex:1;height:6px;border-radius:3px;background:var(--line)}#pl .dots .on{background:var(--ink)}#pl .dots .done{background:var(--win)}
+#pl .big{font-size:34px}#pl .go{width:100%;min-height:64px;font-size:20px;margin-top:14px}
+#pl .mkt{margin-top:14px;background:var(--card);border-radius:12px;padding:14px}#pl .mkt b{font-size:22px;display:block;margin-top:4px}
 .cpt{min-height:30px;font-size:12px;padding:0 8px;margin-inline-start:4px;vertical-align:middle}
 @media(prefers-reduced-motion:reduce){.m.in .k::before{animation:none}}
 </style>
@@ -171,8 +176,9 @@ label{display:grid;gap:4px;font-size:13px;font-weight:600}
 <p class="dim" id="sh-ret" style="margin-top:6px"></p>
 <div style="margin-top:12px;border:2px dashed var(--line);border-radius:10px;padding:12px" id="sh-shot"><p style="font-weight:600">Placed it on 1xBet? Add the screenshot</p><p class="dim">Paste it here (long-press, Paste) or pick it. The app fills in your stake, odds and bet ID, and uses the exact legs you placed.</p>
 <div class="row" style="margin-top:8px"><div id="sh-paste" contenteditable="true" role="textbox" aria-label="Paste screenshot here" style="flex:1;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:10px;color:var(--dim)">Paste screenshot here</div><label style="display:flex;align-items:center;border:1px solid var(--line);border-radius:8px;padding:0 14px;min-height:44px;cursor:pointer">Pick image<input id="sh-file" type="file" accept="image/*" hidden></label></div><p class="dim" id="sh-msg" style="margin-top:6px" role="status"></p></div>
-<div class="row" style="margin-top:12px"><button class="pri" id="sh-save">I placed this</button><button id="sh-copy">Copy</button><button id="sh-clear">Clear</button></div>
+<div class="row" style="margin-top:12px"><button class="pri" id="sh-save">I placed this</button><button id="sh-place">Place on 1xBet</button><button id="sh-copy">Copy</button><button id="sh-clear">Clear</button></div>
 </div></div>
+<div id="pl" hidden></div>
 <div id="toast" role="status"></div>
 <script>
 {
@@ -708,9 +714,9 @@ function slipCard(s,i,day){
   const [rl,rc]=chance!=null?RISK(chance):['Researched','r1'];
   return `<section class="card"><div class="ch"><div><h3>${esc(s.name)}<span class="risk ${rc}">${esc(rl)}</span></h3><p class="big">${esc(head)}</p>
 ${s.desc?`<p class="desc">${esc(s.desc)}</p>`:''}${slipWhy(s)?`<p class="desc dim">${esc(slipWhy(s))}</p>`:''}<p class="dim">${s.single?'Single':s.legs.length+' legs'} · odds ${F(price)}${chance!=null?' · market chance '+(chance*100).toFixed(chance<.05?1:0)+'%':''} · 10 EGP returns ${F(10*price)}</p></div>
-<div class="row" style="justify-content:flex-end"><button class="sm" data-place="${i}">Place on 1xBet</button><button class="sm" data-copyslip="${i}">Copy whole slip</button><button class="sm" data-useslip="${i}">Track it</button></div>${placing===day+i?`<div style="grid-column:1/-1"><p class="desc">In 1xBet, tap the search icon and paste. Each button copies a team name, then pick the market shown.</p><div class="place">${s.legs.map(l=>{const e=events.get(l.eid);const team=e?e.home.name:(l.home||'');return `<button class="sm" data-cpy="${esc(team)}">${esc(team)} → ${esc(l.label)}</button>`}).join('')}</div></div>`:''}
+<div class="row" style="justify-content:flex-end"><button class="sm pri" data-place="${i}">Place on 1xBet</button><button class="sm" data-copyslip="${i}">Copy whole slip</button><button class="sm" data-useslip="${i}">Track it</button></div>
 <div class="strip">${st.map(x=>`<i class="${x}"></i>`).join('')}</div></div>
-${s.legs.map((l,j)=>{const e=events.get(l.eid),x=st[j],tn=e?e.home.name:(l.home||'');return `<div class="leg ${x}"><div><strong>${esc(l.label)}</strong> <span class="dim">@ ${l.price?l.price.toFixed(2):'check price'}${l.est?' (estimate)':''}</span>${PL.has(l.eid+'|'+l.m)?' <span class="flag">Already in your bets</span>':''} <button class="sm cpt" data-cpy="${esc(tn)}" aria-label="Copy ${esc(tn)}">Copy ${esc(tn)}</button><p class="dim">${esc(e?e.home.short+' v '+e.away.short:(l.home||'')+' v '+(l.away||''))} · ${esc(e?e.league:l.league||'')} · ${esc(e?(e.state==='pre'?hm.format(new Date(e.ts)):e.h+'-'+e.a+' '+e.clock):'')}</p></div><div class="s">${SL[x]||x}</div>${l.why?`<p class="why">${esc(l.why)}</p>`:''}</div>`}).join('')}</section>`;
+${s.legs.map((l,j)=>{const e=events.get(l.eid),x=st[j],tn=e?e.home.name:(l.home||'');return `<div class="leg ${x}"><div><strong>${esc(l.label)}</strong> <span class="dim">@ ${l.price?l.price.toFixed(2):'check price'}${l.est?' (estimate)':''}</span>${PL.has(l.eid+'|'+l.m)?' <span class="flag">Already in your bets</span>':''}<p class="xb">1xBet: <b>${esc(xbName(e,l.m,l.label))}</b></p><p class="dim">${esc(e?e.home.short+' v '+e.away.short:(l.home||'')+' v '+(l.away||''))} · ${esc(e?e.league:l.league||'')} · ${esc(e?(e.state==='pre'?hm.format(new Date(e.ts)):e.h+'-'+e.a+' '+e.clock):'')}</p></div><div class="s">${SL[x]||x}</div>${l.why?`<p class="why">${esc(l.why)}</p>`:''}</div>`}).join('')}</section>`;
 }
 const placedSet=()=>new Set(bets.flatMap(b=>b.legs.filter(l=>l.eid&&l.m).map(l=>l.eid+'|'+l.m)));
 let showPlaced=false;
@@ -830,7 +836,7 @@ document.addEventListener('click',e=>{
   const mk=t.closest('[data-mk]');if(mk){const [eid,m]=mk.dataset.mk.split('|');const ev=events.get(eid),i=ev&&findMk(ev,m);if(!i)return;const had=builder.findIndex(b=>b.eid===eid);const same=had>=0&&builder[had].m===m;if(had>=0)builder.splice(had,1);if(!same)builder.push({eid,slug:ev.slug,m,label:i.full&&i.full!==i.label?i.full:mLabel(ev,m),price:+(i.book||i.fair||1/i.p).toFixed(2),p:i.p,est:!i.book,home:ev.home.short,away:ev.away.short,league:ev.league,ts:ev.ts});ls.set('mc-builder',builder);render();return}
   const p=t.closest('[data-pick]');if(p){const [eid,m]=p.dataset.pick.split('|');const ev=events.get(eid),c=markets(ev).find(c=>c.m===m);if(!c)return;
     const had=builder.findIndex(b=>b.eid===eid);const same=had>=0&&builder[had].m===m;if(had>=0)builder.splice(had,1);if(!same)builder.push(legOf(c));ls.set('mc-builder',builder);render();return}
-  const pc=t.closest('[data-place]');if(pc){const k=sel+pc.dataset.place;placing=placing===k?'':k;renderSlips();return}
+  const pc=t.closest('[data-place]');if(pc){const sl=shown[+pc.dataset.place];if(sl)startPlace(sl.legs,sl.name);return}
   const cp=t.closest('[data-cpy]');if(cp){copy(cp.dataset.cpy,'Copied '+cp.dataset.cpy+'. Paste it in 1xBet search.');cp.style.opacity=.5;return}
   const cs=t.closest('[data-copyslip]');if(cs){const s=shown[+cs.dataset.copyslip];if(!s)return;copy(slipText(s.name,s.legs));return}
   const us=t.closest('[data-useslip]');if(us){const s=shown[+us.dataset.useslip];if(!s)return;builder=s.legs.filter(l=>l.price).map(l=>({...l}));ls.set('mc-builder',builder);openSheet();return}
@@ -842,6 +848,70 @@ document.addEventListener('click',e=>{
     if(t.closest('[data-reopen]')){delete b.settled;saveBets();return}
     const dl=t.closest('[data-del]');if(dl){if(dl.dataset.sure){bets=bets.filter(x=>x!==b);saveBets()}else{dl.dataset.sure=1;dl.textContent='Tap again to delete';setTimeout(()=>{if(dl.isConnected){delete dl.dataset.sure;dl.textContent='Delete'}},4000)}}}
 });
+// ============ Place on 1xBet: one leg at a time ============
+// The name to type in 1xBet search: short and distinctive, so it matches however 1xBet spells the club.
+function searchName(e,l){const n=(e?e.home.name:(l.home||'')).replace(/\b(FC|CF|AFC|SC|SV|AC|CD|SD|UD|RC)\b\.?/g,'').replace(/\s+/g,' ').trim();const w=n.split(' ');return (n.includes('&')||w.length>=3)?w.find(x=>x.length>=4)||w[0]:n}
+function xbName(e,m,label){
+  if(!m)return label||'';const H='W1',A='W2',sg=v=>(v>0?'+':'')+v;
+  const R={'1':'W1','X':'X','2':'W2','1X':'1X','X2':'X2','12':'12'};
+  if(m.startsWith('1H:'))return '1st half · '+xbName(e,m.slice(3));
+  if(m.startsWith('2H:'))return '2nd half · '+xbName(e,m.slice(3));
+  if(m==='1'||m==='X'||m==='2')return '1X2 → '+R[m];
+  if(['1X','X2','12'].includes(m))return 'Double Chance → '+m;
+  if(m[0]==='O'||m[0]==='U'){const x=+m.slice(1);return (x*2%1?'Asian Total → ':'Total → ')+(m[0]==='O'?'Over ':'Under ')+x}
+  if(m==='BTTS-Y'||m==='BTTS-N')return 'Both Teams To Score → '+(m==='BTTS-Y'?'Yes':'No');
+  if(m==='DNB1'||m==='DNB2')return 'Draw No Bet → '+(m==='DNB1'?H:A)+'  (or Handicap '+(m==='DNB1'?1:2)+' (0))';
+  if(m.startsWith('AH')){const v=+m.split(':')[1];return (v*2%1?'Asian Handicap → ':'Handicap → ')+'Handicap '+m[2]+' ('+sg(v)+')'}
+  if(/^[HA][OU]:/.test(m))return 'Individual Total '+(m[0]==='H'?1:2)+' → '+(m[1]==='O'?'Over ':'Under ')+m.slice(3);
+  if(m==='WTN1'||m==='WTN2')return 'Win To Nil → '+(m==='WTN1'?'Team 1':'Team 2')+' Yes';
+  if(m.startsWith('EX:'))return 'Total → Exact '+m.slice(3);
+  if(m==='ODD'||m==='EVEN')return 'Even/Odd → '+(m==='ODD'?'Odd':'Even');
+  if(m.startsWith('CS:'))return 'Correct Score → '+m.slice(3);
+  if(m.startsWith('HTFT:')){const [x,y]=m.slice(5).split('/');return 'HT/FT → '+R[x]+R[y]}
+  if(m.startsWith('C:')){const p=m.slice(2).split('&');return 'Result + Total / Both Teams To Score → '+p.map(x=>R[x]||xbName(e,x).split('→ ').pop()).join(' and ')}
+  if(m.startsWith('WM:')){const [t,n]=m.slice(3).split(':');return 'Winning Margin → Team '+t+' by '+n}
+  if(m.startsWith('GR:'))return 'Total → '+m.slice(3)+' goals';
+  if(m.startsWith('TE:')){const [t,n]=m.slice(3).split(':');return 'Individual Total '+(t==='H'?1:2)+' → Exact '+n}
+  if(m.startsWith('NG'))return 'Next Goal → '+(m==='NG1'?'Team 1':m==='NG2'?'Team 2':'None');
+  if(m.startsWith('HSH:'))return 'Half With Most Goals → '+({'1':'1st','2':'2nd','X':'Equal'}[m.slice(4)]);
+  if(m.startsWith('BH:'))return m==='BH:G'?'Goal In Both Halves → Yes':'Team '+(m==='BH:H'?1:2)+' To Score In Both Halves → Yes';
+  if(m.startsWith('WEH:'))return 'Team '+m.slice(4)+' To Win Either Half → Yes';
+  if(m.startsWith('WBH:'))return 'Team '+m.slice(4)+' To Win Both Halves → Yes';
+  return label||m;
+}
+let plc=null;let xbURL=ls.get('mc-xb','https://1xbet.com/en/line/football');
+function startPlace(legs,name){plc={legs:legs.map(l=>({...l})),name,i:0,away:false};$('pl').hidden=false;renderPlace();scrollTo({top:0})}
+function renderPlace(){
+  const P=$('pl');if(!plc){P.hidden=true;return}
+  const n=plc.legs.length;
+  if(plc.i>=n){P.innerHTML=`<div class="wrap"><div class="row" style="justify-content:space-between"><h2>All ${n} legs added</h2><button class="sm" data-pl="close">Close</button></div>
+<p style="margin-top:10px">In 1xBet, open the bet slip, check the odds, enter your stake and place it. Then come back here to track it.</p>
+<button class="pri go" data-pl="track">Track this bet (paste the screenshot)</button><button class="go" data-pl="back">Back to the last leg</button></div>`;return}
+  const l=plc.legs[plc.i],e=events.get(l.eid),sn=searchName(e,l);
+  P.innerHTML=`<div class="wrap">
+<div class="row" style="justify-content:space-between"><p class="dim">${esc(plc.name||'Your slip')} · leg ${plc.i+1} of ${n}</p><button class="sm" data-pl="close">Close</button></div>
+<div class="dots">${plc.legs.map((_,j)=>`<i class="${j<plc.i?'done':j===plc.i?'on':''}"></i>`).join('')}</div>
+<p class="dim" style="margin-top:8px">${esc(e?e.league+' · '+(e.state==='pre'?hm.format(new Date(e.ts)):e.h+'-'+e.a+' '+e.clock):l.league||'')}</p>
+<p class="big">${esc(e?e.home.name:l.home||'')}<br><span class="dim" style="font-size:20px">v</span> ${esc(e?e.away.name:l.away||'')}</p>
+<button class="pri go" data-pl="copy">1. Copy "${esc(sn)}"</button>
+<p class="dim" style="margin-top:6px">2. In 1xBet tap the search icon, paste, and open the match.</p>
+<div class="mkt"><span class="dim">3. Tap this market</span><b>${esc(xbName(e,l.m,l.label))}</b><span class="dim">${esc(l.label)}${l.price?` · about ${l.price.toFixed(2)} here`:''}${l.p?`, worth it at ${F(1/l.p*1.0)} or more`:''}</span></div>
+<p class="dim" style="margin-top:10px">${plc.i<n-1?'Come back to this tab and the next leg is ready.':'That\'s the last one.'}</p>
+<div class="row" style="margin-top:10px"><button data-pl="prev" ${plc.i?'':'disabled'}>Back</button><button data-pl="next" style="flex:1">${plc.i<n-1?'Next leg':'Done'}</button><button data-pl="open">Open 1xBet website</button></div>
+<label style="margin-top:16px">Your 1xBet website address (if you use a mirror)<input id="xb-url" value="${esc(xbURL)}"></label></div>`;
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pl]');if(!b||!plc)return;const a=b.dataset.pl;
+  if(a==='close'){plc=null;renderPlace();return}
+  if(a==='copy'){const l=plc.legs[plc.i],sn=searchName(events.get(l.eid),l);copy(sn,`Copied "${sn}". Paste it in 1xBet search.`);plc.away=true;return}
+  if(a==='open'){window.open(xbURL,'_blank','noopener');plc.away=true;return}
+  if(a==='next'){plc.i++;renderPlace();return}
+  if(a==='prev'){plc.i=Math.max(0,plc.i-1);renderPlace();return}
+  if(a==='back'){plc.i=plc.legs.length-1;renderPlace();return}
+  if(a==='track'){builder=plc.legs.filter(l=>l.price||l.m).map(l=>({...l}));ls.set('mc-builder',builder);plc=null;renderPlace();openSheet();return}
+});
+document.addEventListener('change',e=>{if(e.target.id==='xb-url'){let v=e.target.value.trim();if(v&&!/^https?:/.test(v))v='https://'+v;xbURL=v||'https://1xbet.com/en/line/football';ls.set('mc-xb',xbURL)}});
+// Back from 1xBet after copying: move to the next leg.
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&plc?.away){plc.away=false;if(plc.i<plc.legs.length){plc.i++;renderPlace();toast(plc.i<plc.legs.length?`Leg ${plc.i+1} of ${plc.legs.length} ready`:'All legs added')}}});
 const slipText=(name,legs)=>name+'\n'+legs.map((l,i)=>{const e=events.get(l.eid);return `${i+1}. ${e?e.home.name+' - '+e.away.name:(l.home||'')+' - '+(l.away||'')} | ${l.label} | ${l.price?l.price.toFixed(2):'?'}`}).join('\n')+`\nTotal odds ${F(legs.reduce((x,l)=>x*(l.price||1),1))}`;
 async function copy(t,msg){
   let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch{}
@@ -909,6 +979,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncNow()}
 function openSheet(){$('sheet').hidden=false;$('sh-msg').textContent='';render()}
 $('sb-open').onclick=openSheet;$('sh-close').onclick=()=>{$('sheet').hidden=true;render()};
 $('sh-clear').onclick=()=>{builder=[];ls.set('mc-builder',builder);$('sheet').hidden=true;render()};
+$('sh-place').onclick=()=>{if(!builder.length)return;$('sheet').hidden=true;startPlace(builder,'Your slip')};
 $('sh-copy').onclick=()=>copy(slipText('My slip',builder));
 $('sh-stake').oninput=renderBar;$('sh-odds').oninput=renderBar;
 $('sh-save').onclick=()=>{const st=+$('sh-stake').value;if(!(st>0)){toast('Enter your stake');$('sh-stake').focus();return}
