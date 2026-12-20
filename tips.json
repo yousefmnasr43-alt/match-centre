@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T14:16:06Z",
+ "updated": "2026-12-20T15:15:16Z",
  "days": {
   "2026-12-20": {
    "notes": "Deep research rebuild, 13:40 Cairo. Fiorentina v Bologna had kicked off, so its live tips and the two slips with Bologna stay. Strongest edges: Rayo v winless Málaga, Hoffenheim v a Union side on five straight losses, Getafe's goal drought and Forest v Everton's one-scorer pattern. Dropped from this morning: Atlético (five attackers out), Schalke goals (sources conflict: no home goal all season v market overs) and Genoa unders (previews split). Kick-offs Cairo: Rayo 15:00; Brighton, Forest, Sunderland, Torino, Venezia 16:00; Freiburg 16:30; Celta 17:15; Arsenal and Union 18:30; Genoa 19:00; Alavés and Getafe 19:30; Schalke 20:30; Atalanta 21:45; Deportivo 22:00. Check lineups an hour before for Matanović (Freiburg), Cunha and De Ligt (United), and Krstović (Atalanta).",
@@ -392,24 +392,6 @@
      "text": "0-0 at 11' with no shots on target: Virgilio's feed shows a cagey start, Monza's back three (Kouadio, Ziolkowski, Carboni) shutting down Adams and Fernandez. Monza go 3-4-2-1 with Pessina and Robinson behind Varela. Nothing to add in-play; Venezia DNB from earlier stands. Sources: 4"
     },
     {
-     "match": "SC Freiburg v VfB Stuttgart",
-     "eid": "401884697",
-     "team": "SC Freiburg",
-     "text": "Confirmed XIs (kicker): Freiburg with Backhaus; Treu, Ginter, Lienhart, Kübler; Eggestein, Engelhardt; Beste, Suzuki, Grifo; Höler, as Matanović misses out. Stuttgart start Seimen behind a makeshift back four (Jeltsch, Jaquez) with Zagadou, Stergiou and Diehl banned and Chabot, Hendriks, Spalt injured. Freiburg have won 8 of 10 and go 2nd with a win; the fixture averages well over 2.5 goals. Back Freiburg DNB and BTTS. Sources: 8"
-    },
-    {
-     "match": "Celta Vigo v Atlético Madrid",
-     "eid": "401882764",
-     "team": "Celta Vigo",
-     "text": "Both attacks are short: Celta lose Aspas, Núñez, Román and the banned Febas; Atlético have no Álvarez, Sørloth, Lookman or Baena, with Jonathan David and Lee leading. Celta have drawn 8 of 16 and won 2; Atlético are strong away (21 pts) but have 1 point from their last 3. Previews split between 0-1 (Hard Tackle) and 1-1 (Khelnow, Sportsgambler), so Atlético DNB and the earlier under 2.5 fit together. Check the XIs at 16:15 Cairo. Sources: 7"
-    },
-    {
-     "match": "Arsenal v Manchester United",
-     "eid": "401879204",
-     "team": "Arsenal",
-     "text": "Arsenal are top, six clear, won 9 of 10 at home, beat Bournemouth 4-1; Saka is out, Zubimendi back. United are 19th, the only team without an away win, conceded in all 15 league games and miss Sesko, Ugarte, Yoro and Martínez with Cunha and De Ligt doubts. Opta: Arsenal 70.6%, draw 16.7%. Sportsgambler picks -1.5, The Hard Tackle says 2-0/2-1. Bet Arsenal win, -1.5 as the value angle. Sources: 6 read in full + 18 previews scanned."
-    },
-    {
      "match": "1. FC Union Berlin v TSG Hoffenheim",
      "eid": "401884694",
      "team": "1. FC Union Berlin",
@@ -462,6 +444,24 @@
      "eid": "401882759",
      "team": "Rayo Vallecano",
      "text": "Málaga led through Adrián Niño on 3' and hit the woodwork twice, but a Herrero error let Rayo level on 23', Pedrosa made it 2-1 on 50' and De Frutos 3-1 soon after. Málaga (0 wins, 40 conceded) have three yellows and must chase, which opens them up further. Both earlier live tips (Rayo next goal, over 2.5) have landed. Now: one more goal (over 4.5) and Rayo next goal. Sources: 6"
+    },
+    {
+     "match": "SC Freiburg v VfB Stuttgart",
+     "eid": "401884697",
+     "team": "SC Freiburg",
+     "text": "Freiburg lead 1-0 through Yuito Suzuki's 16th-minute counter (Kübler assist) and are into the second half. Stuttgart have more of the ball (59%) and the corners, but Freiburg had the better shots (7 v 4) before the break, with Stiller booked for Stuttgart. Matanović is missing for Freiburg, so their goals come on the break; Stuttgart concede 2.2 per away game and this derby goes over 2.5 most of the time. Bet one more goal and Stuttgart to score at the minimum odds. Sources: 6"
+    },
+    {
+     "match": "Celta Vigo v Atlético Madrid",
+     "eid": "401882764",
+     "team": "Celta Vigo",
+     "text": "Just kicked off at Balaídos. Atlético are missing Julián Álvarez, Sørloth, Lookman, Baena and Hjulmand, so Lee Kang-In and Arnau Ortiz lead the line with Grimaldo starting at left back. Celta (16th, no league win since October, out of the cup to Arosa) are without Aspas and Borja Iglesias and score 1.1 a game. Previews split between BTTS and a tight 1-2 Atlético win. The cleanest angle is under 2.5 goals, with Atlético DNB from the earlier tip. Sources: 6"
+    },
+    {
+     "match": "Arsenal v Manchester United",
+     "eid": "401879204",
+     "team": "Arsenal",
+     "text": "Kicks off 18:30 Cairo. Arsenal are top and have won nine of their last ten home league games, but they have gone seven matches without a clean sheet and Saka is out (Zubimendi doubtful). United are 19th: they have conceded in every away game and have no away win, but they have scored in five of eight trips and lead the league in shots. Šeško, Baleba, Ugarte and Yoro are out, and Cunha, de Ligt and Lisandro are late tests. Most previews call it 3-1 Arsenal. Play Arsenal win and BTTS plus Arsenal corners, and recheck the lineups at 17:30. Sources: 6"
     }
    ],
    "live": [
@@ -662,6 +662,51 @@
      "minOdds": 1.5,
      "tag": "Pre-match",
      "why": "Celta have 2 wins in 16, are winless in three at home and lose Aspas, Núñez, Román and the banned Febas; Atlético have the second-best away record (21 pts from 9). Atlético are thin up front (no Álvarez, Sørloth, Lookman, Baena) and have 1 point from 3, so DNB covers the 1-1 that Khelnow and Sportsgambler fear; Hard Tackle calls 0-1, the most common score in this fixture."
+    },
+    {
+     "match": "SC Freiburg v VfB Stuttgart",
+     "eid": "401884697",
+     "at": "17:20 Cairo · ~50' 1-0",
+     "bet": "Over 1.5 total goals (one more goal)",
+     "minOdds": 1.5,
+     "tag": "Live",
+     "why": "Suzuki's 16' counter goal leaves Freiburg sitting deep while Stuttgart hold 59% of the ball (4 shots v 7 at 40'). Stuttgart concede 2.2 per away game and 25 of the last 32 meetings went over 2.5, so the game should open up as Stuttgart commit bodies."
+    },
+    {
+     "match": "SC Freiburg v VfB Stuttgart",
+     "eid": "401884697",
+     "at": "17:20 Cairo · ~50' 1-0",
+     "bet": "Stuttgart to score (rest of match)",
+     "minOdds": 1.8,
+     "tag": "Live",
+     "why": "Stuttgart are controlling possession and corners (3-1) and have Undav and Demirović to chase it; Freiburg are without their top scorer Matanović, so they lean on counters and invite pressure. Take it only at 1.80 or better."
+    },
+    {
+     "match": "Celta Vigo v Atlético Madrid",
+     "eid": "401882764",
+     "at": "17:20 Cairo · ~5' 0-0",
+     "bet": "Under 2.5 total goals",
+     "minOdds": 1.7,
+     "tag": "Live",
+     "why": "Both attacks are gutted: Atlético start Lee and Arnau Ortiz up top with Julián Álvarez, Sørloth, Lookman and Baena all out, and Celta are without Aspas and Borja Iglesias and average 1.1 goals per game. Celta have not won a league game since October and Simeone's side away tends to manage games once ahead."
+    },
+    {
+     "match": "Arsenal v Manchester United",
+     "eid": "401879204",
+     "at": "17:20 Cairo · KO 18:30",
+     "bet": "Arsenal win & both teams to score",
+     "minOdds": 2.5,
+     "tag": "Pre-match",
+     "why": "Arsenal have no clean sheet in seven games in all competitions, and United have conceded in all eight away games but scored in five. Goal, Football Whispers and WhoScored all call 3-1 Arsenal; Covers backs Arsenal -1.5 and over 3.5."
+    },
+    {
+     "match": "Arsenal v Manchester United",
+     "eid": "401879204",
+     "at": "17:20 Cairo · KO 18:30",
+     "bet": "Arsenal over 5.5 corners",
+     "minOdds": 1.6,
+     "tag": "Pre-match",
+     "why": "Arsenal have had 7+ corners in 6 of their last 7 league meetings with United and averaged 7.5 corners in their last four home games. With Saka out they work the ball wide through Madueke and Tzolis and United sit deep away. Check lineups at 17:30 Cairo."
     }
    ]
   },
