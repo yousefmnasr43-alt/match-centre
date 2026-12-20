@@ -6,7 +6,7 @@
   "background": {"service_worker": "background.js"},
   "action": {"default_title": "Match centre 1xBet feed"},
   "content_scripts": [
-    {"matches": ["*://1xbet.com/*","*://*.1xbet.com/*","*://*.1xbet.com.eg/*","*://1xbet.com.eg/*","*://*.1xbet.eg/*","*://*.1xbet.org/*","*://*.1x-bet.com/*","*://*.1xbet.mobi/*","*://*.1xbet.bet/*","*://*.1xbet.net/*","*://*.1xbet-egypt.com/*","*://*.1xbet.ae/*","*://*.1xbet.co/*","*://*.1xbet.lk/*","*://*.1xbet.kz/*","*://*.1xbet.ng/*","*://*.1xbet.cm/*"], "js": ["xbet.js"], "run_at": "document_idle"},
+    {"matches": ["*://eg1xbet.com/*","*://*.eg1xbet.com/*","*://1xbet.com/*","*://*.1xbet.com/*","*://*.1xbet.com.eg/*","*://1xbet.com.eg/*","*://*.1xbet.eg/*","*://*.1xbet.org/*","*://*.1x-bet.com/*","*://*.1xbet.mobi/*","*://*.1xbet.bet/*","*://*.1xbet.net/*","*://*.1xbet-egypt.com/*","*://*.1xbet.ae/*","*://*.1xbet.co/*","*://*.1xbet.lk/*","*://*.1xbet.kz/*","*://*.1xbet.ng/*","*://*.1xbet.cm/*"], "js": ["xbet.js"], "run_at": "document_idle"},
     {"matches": ["https://yousefmnasr43-alt.github.io/match-centre/*"], "js": ["app.js"], "run_at": "document_start"}
   ]
 }
