@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T19:14:26Z",
+ "updated": "2026-12-21T20:14:56Z",
  "days": {
   "2026-12-20": {
    "notes": "Deep research rebuild, 13:40 Cairo. Fiorentina v Bologna had kicked off, so its live tips and the two slips with Bologna stay. Strongest edges: Rayo v winless Málaga, Hoffenheim v a Union side on five straight losses, Getafe's goal drought and Forest v Everton's one-scorer pattern. Dropped from this morning: Atlético (five attackers out), Schalke goals (sources conflict: no home goal all season v market overs) and Genoa unders (previews split). Kick-offs Cairo: Rayo 15:00; Brighton, Forest, Sunderland, Torino, Venezia 16:00; Freiburg 16:30; Celta 17:15; Arsenal and Union 18:30; Genoa 19:00; Alavés and Getafe 19:30; Schalke 20:30; Atalanta 21:45; Deportivo 22:00. Check lineups an hour before for Matanović (Freiburg), Cunha and De Ligt (United), and Krstović (Atalanta).",
@@ -878,13 +878,13 @@
      "match": "Chelsea v Aston Villa",
      "eid": "401879202",
      "team": "Chelsea",
-     "text": "Lineups confirmed, and the big news is Palmer on the bench. Estêvão, Rogers and Neto play behind Welbeck, Gusto starts at right-back, and João Pedro is back on the bench for the first time since October. Villa are at full strength apart from Goretzka, Lindelöf and Onana: Cash, Torres and Alysson return, with Jackson up front. This is 8th v 9th, one point apart. Chelsea concede at home (13 in 8) and Villa are unbeaten in 11, so BTTS is the main bet and Villa or Draw is the value side. In-play: if it's 0-0 at 60', expect Palmer and João Pedro on, so look at over 0.5 goals late or a Chelsea next goal. The referee is John Brooks, and Colwill and Neto are one card from bans. Sources: 11"
+     "text": "At 14' Villa lead 1-0 through Alysson's header on 9 minutes, set up by Manzambi. FotMob has Chelsea on 63% possession but behind on xG (0.06 v 0.56) and shots (1 v 3), so they have the ball without creating much. The key detail is the bench: Palmer had a cold this week and Alonso said he can be ready for the second half, and João Pedro is back too. Bet Chelsea to score (BTTS) or Villa draw no bet now. If it is still 0-1 around the hour and Palmer comes on, look at Chelsea to score next. Sources: 13"
     },
     {
      "match": "Athletic Club v Real Betis",
      "eid": "401882765",
      "team": "Athletic Club",
-     "text": "Lineups confirmed. Athletic start Simón; Rincón, Vivian, Laporte, Yuri; Gerenabarrena, Galarreta; Navarro, Sancet, Nico; Iñaki. That is seven of the side that won 6-0 at Granada, plus Laporte and Sancet. Yuri starts despite a knock (he was off at half-time in Granada and missed Saturday's training), which is a weak spot Betis's Ruibal can attack. Betis are without Lo Celso, Fornals, Ceballos, Antony and Valentín Gómez, so Isco and Abde carry the creativity. Athletic draw no bet is the play. In-play: if Athletic lead at half-time, look at Athletic over 1.5 team goals, because Betis will have to open up. Sources: 7"
+     "text": "At 12' Betis lead 1-0 through Deossa's goal on 10 minutes, set up by Ruibal. FotMob has Betis on 62% possession and ahead on xG (0.44 v 0.08), with one shot each, so Athletic have barely started. The pre-match Athletic draw no bet is behind; don't add to it until they start creating chances. Both teams have scored in the last six league meetings, so BTTS is the way to back an Athletic response, and Betis draw no bet is the cover. Sources: 14"
     },
     {
      "match": "Al Riyadh v Al Hilal",
@@ -1034,6 +1034,51 @@
      "minOdds": 1.45,
      "tag": "Pre-match",
      "why": "Terzić picked his strongest XI. Laporte is back, both Williams brothers start, Sancet returns and Navarro starts after scoring twice at Granada. Betis are missing four creators (Lo Celso, Fornals, Ceballos, Antony) and start Bellerín and Firpo at full-back. Athletic have won the last two meetings, and Betis are winless in four at this fixture. Squawka, Football Faithful and scoreGPT all have Athletic winning, typically 2-1."
+    },
+    {
+     "match": "Chelsea v Aston Villa",
+     "eid": "401879202",
+     "at": "22:14 Cairo · 14'",
+     "bet": "Both teams to score: Yes (Villa lead 0-1, Chelsea need one)",
+     "minOdds": 1.42,
+     "tag": "Live",
+     "why": "Alysson headed Villa in front on 9 minutes from Manzambi's assist. Chelsea have the ball (63%) but only 0.06 xG so far, so this bet is about the 75 minutes left: they have the league's most home goals (19), and Alonso said Palmer can be ready for the second half, with João Pedro also on the bench. Sports Mole, LiveScore and footballpredictions.com all predicted 2-2."
+    },
+    {
+     "match": "Chelsea v Aston Villa",
+     "eid": "401879202",
+     "at": "22:14 Cairo · 14'",
+     "bet": "Aston Villa draw no bet (Villa lead 0-1)",
+     "minOdds": 1.5,
+     "tag": "Live",
+     "why": "Villa have been the better side early, with xG 0.56 v 0.06 and shots 3 v 1. They are unbeaten in 11 league games and have won three of their last four at Stamford Bridge, and Chelsea have conceded 13 in eight at home. SportsGambler and footballpredictions.com were already on Villa +0.5 before kick-off. If you hold Villa or Draw from earlier, keep that instead of doubling up."
+    },
+    {
+     "match": "Chelsea v Aston Villa",
+     "eid": "401879202",
+     "at": "22:14 Cairo · 14'",
+     "bet": "Over 3.5 total goals (0-1 now, three more needed)",
+     "minOdds": 2.25,
+     "tag": "Live",
+     "why": "An early Villa goal forces Chelsea to open up, and Jackson is built for the space behind them. Over 2.5 has landed in 73% of Chelsea's games and 67% of Villa's, and Villa have already had a 4-4 and a 6-0 away this season. This is the bolder one: only take it at 2.25 or bigger."
+    },
+    {
+     "match": "Athletic Club v Real Betis",
+     "eid": "401882765",
+     "at": "22:14 Cairo · 12'",
+     "bet": "Real Betis draw no bet (Betis lead 0-1)",
+     "minOdds": 1.5,
+     "tag": "Live",
+     "why": "Deossa scored on 10 minutes from Ruibal's assist, and Betis have controlled the start with 62% possession and xG 0.44 v 0.08. They have lost only one of eight away league games and sit seven points above Athletic. This goes against our pre-match Athletic draw no bet, so use it as cover if you hold that one."
+    },
+    {
+     "match": "Athletic Club v Real Betis",
+     "eid": "401882765",
+     "at": "22:14 Cairo · 12'",
+     "bet": "Both teams to score: Yes (Athletic need one)",
+     "minOdds": 1.45,
+     "tag": "Live",
+     "why": "Both teams have scored in each of the last six league meetings, and Betis have conceded 13 in eight away games. Athletic start both Williams brothers, Sancet and Navarro and have about 80 minutes to find one. Squawka, Scores24 and Telecomasia all picked this before kick-off. Athletic have been slow so far (one shot), so don't go under 1.45."
     }
    ]
   },
