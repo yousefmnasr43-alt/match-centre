@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T08:43:22Z",
+ "updated": "2026-12-21T14:14:22Z",
  "days": {
   "2026-12-20": {
    "notes": "Deep research rebuild, 13:40 Cairo. Fiorentina v Bologna had kicked off, so its live tips and the two slips with Bologna stay. Strongest edges: Rayo v winless Málaga, Hoffenheim v a Union side on five straight losses, Getafe's goal drought and Forest v Everton's one-scorer pattern. Dropped from this morning: Atlético (five attackers out), Schalke goals (sources conflict: no home goal all season v market overs) and Genoa unders (previews split). Kick-offs Cairo: Rayo 15:00; Brighton, Forest, Sunderland, Torino, Venezia 16:00; Freiburg 16:30; Celta 17:15; Arsenal and Union 18:30; Genoa 19:00; Alavés and Getafe 19:30; Schalke 20:30; Atalanta 21:45; Deportivo 22:00. Check lineups an hour before for Matanović (Freiburg), Cunha and De Ligt (United), and Krstović (Atalanta).",
@@ -875,12 +875,6 @@
    ],
    "analysis": [
     {
-     "match": "Al Riyadh v Al Hilal",
-     "eid": "401900900",
-     "team": "Al Riyadh",
-     "text": "Al Hilal (40 pts, game in hand, 13 wins in 15, fewest conceded) visit a Riyadh side with one point from five, beaten 6-0 and 6-2 in that run and with the league's worst defence (34 conceded). Riyadh lose Trezeguet (red) and Lekhal (ban); Hilal are only missing Bouabre, with Summerville and Tambakti back. DraftKings has Hilal -1200 and -2.5 at -130; Sports Mole predicts 1-4 and DailySports backs Hilal over 2.5 team goals. I bet Hilal -1.5 for the slips and Hilal over 2.5 team goals as a single. Sources: 5"
-    },
-    {
      "match": "Al Ittihad v Al Shabab",
      "eid": "401900903",
      "team": "Al Ittihad",
@@ -897,9 +891,43 @@
      "eid": "401882765",
      "team": "Athletic Club",
      "text": "Athletic (8th, 24 pts) are unbeaten in six with 19 goals and won 6-0 at Granada in the cup; only Yeray and Guruzeta are out, Yuri a doubt. Betis (4th race) travel without Antony, Ceballos, Lo Celso, Fornals and Valentín Gómez, but have scored in eight straight away games. Market: Athletic -110, overs -150. Previews split on result (Khel Now 1-1, RatingBet Betis X2, Football Faithful Athletic 2-1), so I take Athletic draw-no-bet plus overs rather than the outright. Referee Gil Manzano. Sources: 8"
+    },
+    {
+     "match": "Al Riyadh v Al Hilal",
+     "eid": "401900900",
+     "team": "Al Riyadh",
+     "text": "Kick-off 16:45 Cairo. Hilal's official XI is full strength in attack (Watkins, Martinelli, Summerville, Milinkovic-Savic, Neves, Kanno) with captain Salem Al-Dawsari on the bench after missing two training sessions; Riyadh are without Trezeguet (red card) and Lekhal is serving the last game of a ban. Riyadh are 15th with one point from five and the league's worst defence, Hilal are joint top with 13 wins in 15, and the prediction market has Hilal at 92%. Every preview read backs Hilal by two or more (1-4, 0-3, 0-2), so the angle is Hilal goals rather than the 1.08 moneyline; Hilal team over 2.5 at 1.55+, BTTS No at 1.70+, and wait for a slow first half to hit Hilal second-half goals. Sources: 15"
     }
    ],
-   "live": []
+   "live": [
+    {
+     "match": "Al Riyadh v Al Hilal",
+     "eid": "401900900",
+     "at": "16:20 Cairo · pre-KO 16:45",
+     "bet": "Al Hilal over 2.5 team goals",
+     "minOdds": 1.55,
+     "tag": "Pre-match",
+     "why": "Inzaghi named his full front line (Watkins, Martinelli, Summerville, Milinkovic-Savic) against the league's worst defence (34 conceded in 15). Hilal's xG over the last five is about 3.1 and Riyadh lose Trezeguet, their main outlet, to suspension, so they can't push up and leave space. Sports Mole has 1-4, Goal.mu and 22Bet 0-3, Dailysports backs this exact line."
+    },
+    {
+     "match": "Al Riyadh v Al Hilal",
+     "eid": "401900900",
+     "at": "16:20 Cairo · pre-KO 16:45",
+     "bet": "Both teams to score: No",
+     "minOdds": 1.7,
+     "tag": "Pre-match",
+     "why": "Riyadh failed to score in four of their last five, have 13 goals all season and are without Trezeguet; Hilal have the best defence (12 conceded) and Koulibaly, Theo Hernandez and Bounou all start. The one warning is H2H, where Riyadh scored in the last two meetings, so take it only at 1.70 or better."
+    },
+    {
+     "match": "Al Riyadh v Al Hilal",
+     "eid": "401900900",
+     "at": "16:20 Cairo · live plan",
+     "bet": "If 0-0 or 0-1 at HT: Al Hilal 2nd half over 1.5 team goals",
+     "minOdds": 2.1,
+     "tag": "Live",
+     "why": "Hilal average 3.4 goals away and Riyadh's legs go late; Salem Al-Dawsari and Mandash on the bench give Inzaghi fresh attacking subs around the hour. A slow first half will push the price over 2.10, which is the value point."
+    }
+   ]
   },
   "2026-12-22": {
    "notes": "Supercoppa final, one match at San Siro 22:00 Cairo; bets settle on 90 minutes (extra time and pens don't count). Skipped Inter to win: league leaders Lazio are unbeaten and 1X2 sources disagree.",
