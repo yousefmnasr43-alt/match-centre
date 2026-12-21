@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T18:14:48Z",
+ "updated": "2026-12-21T19:14:26Z",
  "days": {
   "2026-12-20": {
    "notes": "Deep research rebuild, 13:40 Cairo. Fiorentina v Bologna had kicked off, so its live tips and the two slips with Bologna stay. Strongest edges: Rayo v winless Málaga, Hoffenheim v a Union side on five straight losses, Getafe's goal drought and Forest v Everton's one-scorer pattern. Dropped from this morning: Atlético (five attackers out), Schalke goals (sources conflict: no home goal all season v market overs) and Genoa unders (previews split). Kick-offs Cairo: Rayo 15:00; Brighton, Forest, Sunderland, Torino, Venezia 16:00; Freiburg 16:30; Celta 17:15; Arsenal and Union 18:30; Genoa 19:00; Alavés and Getafe 19:30; Schalke 20:30; Atalanta 21:45; Deportivo 22:00. Check lineups an hour before for Matanović (Freiburg), Cunha and De Ligt (United), and Krstović (Atalanta).",
@@ -878,13 +878,13 @@
      "match": "Chelsea v Aston Villa",
      "eid": "401879202",
      "team": "Chelsea",
-     "text": "8th v 9th, one point apart. Chelsea are three unbeaten (3-0 Liverpool, 3-3 at City) but leak (27 conceded, 21 after half-time); Villa are 11 unbeaten with 14 goals in five and Jackson on 9 league goals. Alonso confirms Caicedo fit and Joao Pedro back in training; Emegha, James, Hato out; Villa miss Onana, Lindelof, likely Goretzka. Squawka (BTTS 72%, O2.5 73%), Sporting Life (O2.5 & BTTS 5/6), Rotowire (2-2), Hard Tackle (2-1/2-2) all agree on an open game. Bet BTTS, or the BTTS & over 2.5 combo. Sources: 9"
+     "text": "Lineups confirmed, and the big news is Palmer on the bench. Estêvão, Rogers and Neto play behind Welbeck, Gusto starts at right-back, and João Pedro is back on the bench for the first time since October. Villa are at full strength apart from Goretzka, Lindelöf and Onana: Cash, Torres and Alysson return, with Jackson up front. This is 8th v 9th, one point apart. Chelsea concede at home (13 in 8) and Villa are unbeaten in 11, so BTTS is the main bet and Villa or Draw is the value side. In-play: if it's 0-0 at 60', expect Palmer and João Pedro on, so look at over 0.5 goals late or a Chelsea next goal. The referee is John Brooks, and Colwill and Neto are one card from bans. Sources: 11"
     },
     {
      "match": "Athletic Club v Real Betis",
      "eid": "401882765",
      "team": "Athletic Club",
-     "text": "Athletic (8th, 24 pts) are unbeaten in six with 19 goals and won 6-0 at Granada in the cup; only Yeray and Guruzeta are out, Yuri a doubt. Betis (4th race) travel without Antony, Ceballos, Lo Celso, Fornals and Valentín Gómez, but have scored in eight straight away games. Market: Athletic -110, overs -150. Previews split on result (Khel Now 1-1, RatingBet Betis X2, Football Faithful Athletic 2-1), so I take Athletic draw-no-bet plus overs rather than the outright. Referee Gil Manzano. Sources: 8"
+     "text": "Lineups confirmed. Athletic start Simón; Rincón, Vivian, Laporte, Yuri; Gerenabarrena, Galarreta; Navarro, Sancet, Nico; Iñaki. That is seven of the side that won 6-0 at Granada, plus Laporte and Sancet. Yuri starts despite a knock (he was off at half-time in Granada and missed Saturday's training), which is a weak spot Betis's Ruibal can attack. Betis are without Lo Celso, Fornals, Ceballos, Antony and Valentín Gómez, so Isco and Abde carry the creativity. Athletic draw no bet is the play. In-play: if Athletic lead at half-time, look at Athletic over 1.5 team goals, because Betis will have to open up. Sources: 7"
     },
     {
      "match": "Al Riyadh v Al Hilal",
@@ -998,6 +998,42 @@
      "minOdds": 1.85,
      "tag": "Live",
      "why": "Brownhill was booked at 40' and Al-Hanfoush already gave a penalty. With Ittihad chasing, Shabab will try to slow the game down. This fixture boiled over in May, with four bookings plus a red card late on. Expect tactical fouls on the break in the last 30 minutes."
+    },
+    {
+     "match": "Chelsea v Aston Villa",
+     "eid": "401879202",
+     "at": "21:20 Cairo · KO 22:00",
+     "bet": "Both teams to score: Yes",
+     "minOdds": 1.55,
+     "tag": "Pre-match",
+     "why": "Lineups confirmed: Palmer and João Pedro are on the bench, Estêvão starts and Welbeck leads the line. Chelsea can still create, with 19 home goals (the league's most), but they concede too: 13 in 8 at home. Villa start Jackson (9 league goals, playing his old club) and Alysson, and have scored 14 in their last five. Six straight H2Hs had 3+ goals, and Sporting Life, Squawka and 22Bet all lean BTTS."
+    },
+    {
+     "match": "Chelsea v Aston Villa",
+     "eid": "401879202",
+     "at": "21:20 Cairo · KO 22:00",
+     "bet": "Aston Villa or Draw (double chance)",
+     "minOdds": 1.8,
+     "tag": "Pre-match",
+     "why": "With Palmer (Chelsea's top shooter, 41 shots) benched and Gusto in for Palestra, this Chelsea XI is weaker than the one priced in this morning. Villa are unbeaten in 11 and have won three of their last four at Stamford Bridge. 22Bet flagged this as the value side even before Palmer's benching was known. If the price drifts below 1.80 after the team news, skip it."
+    },
+    {
+     "match": "Chelsea v Aston Villa",
+     "eid": "401879202",
+     "at": "21:20 Cairo · KO 22:00",
+     "bet": "Nicolas Jackson anytime scorer",
+     "minOdds": 2.6,
+     "tag": "Pre-match",
+     "why": "Jackson has 12 goals in all competitions, including a hat-trick at Coventry, and is facing the club that sold him. Sporting Life's main player pick is Jackson at 9/5. Chelsea's centre-back pair is Acheampong and Colwill (Lacroix is only on the bench), and Colwill is one booking from a ban, so he may hold back from tackling."
+    },
+    {
+     "match": "Athletic Club v Real Betis",
+     "eid": "401882765",
+     "at": "21:20 Cairo · KO 22:00",
+     "bet": "Athletic Club draw no bet",
+     "minOdds": 1.45,
+     "tag": "Pre-match",
+     "why": "Terzić picked his strongest XI. Laporte is back, both Williams brothers start, Sancet returns and Navarro starts after scoring twice at Granada. Betis are missing four creators (Lo Celso, Fornals, Ceballos, Antony) and start Bellerín and Firpo at full-back. Athletic have won the last two meetings, and Betis are winless in four at this fixture. Squawka, Football Faithful and scoreGPT all have Athletic winning, typically 2-1."
     }
    ]
   },
