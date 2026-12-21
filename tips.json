@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T21:14:40Z",
+ "updated": "2026-12-21T08:43:22Z",
  "days": {
   "2026-12-20": {
    "notes": "Deep research rebuild, 13:40 Cairo. Fiorentina v Bologna had kicked off, so its live tips and the two slips with Bologna stay. Strongest edges: Rayo v winless Málaga, Hoffenheim v a Union side on five straight losses, Getafe's goal drought and Forest v Everton's one-scorer pattern. Dropped from this morning: Atlético (five attackers out), Schalke goals (sources conflict: no home goal all season v market overs) and Genoa unders (previews split). Kick-offs Cairo: Rayo 15:00; Brighton, Forest, Sunderland, Torino, Venezia 16:00; Freiburg 16:30; Celta 17:15; Arsenal and Union 18:30; Genoa 19:00; Alavés and Getafe 19:30; Schalke 20:30; Atalanta 21:45; Deportivo 22:00. Check lineups an hour before for Matanović (Freiburg), Cunha and De Ligt (United), and Krstović (Atalanta).",
@@ -738,77 +738,107 @@
    ]
   },
   "2026-12-21": {
-   "notes": "Monday 21 Dec, researched Sunday. Kick-offs Cairo: Al Riyadh v Al Hilal 16:45, Al Ittihad v Al Shabab 19:00, Chelsea v Villa and Athletic v Betis 22:00. Recheck team news Monday morning.",
+   "notes": "Updated Monday morning. Kick-offs Cairo: Al Riyadh v Al Hilal 16:45, Al Ittihad v Al Shabab 19:00, Chelsea v Villa and Athletic v Betis 22:00. Skipped the 1X2 in Ittihad v Shabab (sources split) and Chelsea/Villa outright (three previews, three different winners). No long shot today: nothing priced above 20 had backing from enough sources. Check the Chelsea XI at 21:00 for Joao Pedro.",
    "slips": [
     {
-     "name": "Monday goals treble (~4.2)",
-     "why": "Three matches between attacking sides with leaky defences: Chelsea v Villa, Athletic v Betis (both in scoring form) and Al Ittihad v Al Shabab. About 24%.",
-     "legs": [
-      {
-       "team": "Chelsea",
-       "m": "BTTS-Y",
-       "odds": 1.57,
-       "why": "Chelsea have scored 30 and conceded 27 in 15 (3-3 at City, 1-4 v Leeds, 3-0 v Liverpool); Villa 27 and 23, with Jackson on 9 goals and Goretzka, Lindelöf and Onana out. Squawka has BTTS at 1/2 and predicts 2-1. Chance about 64%. Take 1.50 or better."
-      },
-      {
-       "team": "Athletic Club",
-       "m": "O2.5",
-       "odds": 1.69,
-       "why": "Athletic score 3 a game across their last five (6-0, 5-0), Betis average 2.6 scored lately and won 6-5 at Atlético. FootballPredictions.ai has over 2.5 at 1.73, market -145. Chance about 60%. Take 1.62 or better."
-      },
-      {
-       "team": "Al Ittihad",
-       "m": "BTTS-Y",
-       "odds": 1.58,
-       "why": "Al Ittihad games average 2.79 goals with BTTS in 71%; Al Shabab's average 2.85 with BTTS in 57%. Market has over 2.5 at -190. Chance about 62%. Take 1.50 or better."
-      }
-     ]
-    },
-    {
-     "name": "Monday value double (~2.4)",
-     "why": "Al Shabab's form against a slumping Ittihad, plus goals at both ends at Stamford Bridge. About 37%.",
-     "legs": [
-      {
-       "team": "Al Shabab",
-       "m": "X2",
-       "odds": 1.55,
-       "why": "Al Shabab have won five of their last six and won 3-2 in Jeddah in May; Al Ittihad are fifth and winless in three. RatingBet backs Shabab to avoid defeat at 1.94, and the market moved Shabab from +285 to +200. Chance about 58%. Take 1.50 or better."
-      },
-      {
-       "team": "Chelsea",
-       "m": "BTTS-Y",
-       "odds": 1.57,
-       "why": "Chelsea have scored 30 and conceded 27 in 15 (3-3 at City, 1-4 v Leeds, 3-0 v Liverpool); Villa 27 and 23, with Jackson on 9 goals and Goretzka, Lindelöf and Onana out. Squawka has BTTS at 1/2 and predicts 2-1. Chance about 64%. Take 1.50 or better."
-      }
-     ]
-    },
-    {
-     "name": "Monday bold (~6)",
-     "why": "Hilal by two, then Shabab unbeaten, Athletic v Betis goals and Chelsea v Villa BTTS. What has to happen: Hilal turn their 2.9-a-game attack on Riyadh's 2.3-a-game defence, and the three goal/form legs land. About 13%.",
+     "name": "Monday banker double (~2.05)",
+     "why": "The two clearest edges of the day: Hilal by two at the worst defence in the league, and an in-form Athletic at home to a Betis side missing five, with the draw refunded.",
      "legs": [
       {
        "team": "Al Hilal",
        "m": "AH2:-1.5",
        "odds": 1.45,
-       "why": "Al Hilal lead the league and average 2.86 scored and 0.86 conceded; Al Riyadh concede 2.29 a game and have lost four of six. RatingBet's pick is Hilal -2 at 1.71. Chance about 65%. Take 1.40 or better."
+       "why": "Al Riyadh are bottom of the form table (1 pt from 5: lost 0-6 to Al-Qadsiah, 2-6 to Al-Hazem) and have the worst defence in the league (34 conceded). Trezeguet is banned and Lekhal serves the last game of his suspension. Al Hilal: 13 wins in 15, fewest conceded (12), never lost to Riyadh, 16 goals in the last six meetings. ESPN/DraftKings has Hilal -2.5 at -130, so -1.5 is the cushioned version. Sports Mole goes 4-1. ~72%, take 1.40+."
+      },
+      {
+       "team": "Athletic Club",
+       "m": "DNB1",
+       "odds": 1.42,
+       "why": "Athletic are unbeaten in six (4W 2D, 19 goals) and won the last two meetings. Betis travel without five: Antony, Ceballos, Lo Celso, Fornals and Valentín Gómez (Diario de Sevilla), so they lose most of their midfield creativity. Only Yeray and Guruzeta out for Athletic; Terzic keeps his usual XI after rotating at Granada. ~68%, take 1.40+."
+      }
+     ]
+    },
+    {
+     "name": "Monday goals treble (~4.0)",
+     "why": "Three games where every source points to both ends scoring: Chelsea and Villa both leak and both create, Athletic and Betis are two of LaLiga's hottest attacks, and Ittihad v Shabab is a 71% BTTS fixture with Shabab scoring freely.",
+     "legs": [
+      {
+       "team": "Chelsea",
+       "m": "BTTS-Y",
+       "odds": 1.55,
+       "why": "Squawka's model has BTTS at 72% vs market 66%. Chelsea have conceded 27 (11 in their last five, 21 of them after half-time across all comps) and Villa have scored in a 11-game unbeaten run (14 in last five, Jackson 9 league goals). Last five H2H average 3.6 goals. Bet365 had BTTS 1/2 earlier; worth it at 1.55+. ~68%."
+      },
+      {
+       "team": "Athletic Club",
+       "m": "O2.5",
+       "odds": 1.65,
+       "why": "Athletic 3.0 goals a game over the last five, Betis have scored in eight straight away games and their matches average 3.19 goals. Athletic have conceded in each of their last five home games v Betis. Market -150 on overs, Football Faithful has 1.67. Risk: Betis' missing creators. ~60%, take 1.62+."
+      },
+      {
+       "team": "Al Ittihad",
+       "m": "BTTS-Y",
+       "odds": 1.57,
+       "why": "Al Ittihad games: BTTS in 71% (RatingBet), they are winless in three and leaking; Al Shabab scored 2.6 a game over their last five (won 5 of 6). Foresportia's model gives 57% and xG 1.55 v 1.08. Market's 3.5 line (over +120) says goals are expected. ~62%, take 1.55+."
+      }
+     ]
+    },
+    {
+     "name": "Mid-odds Monday (~5.9)",
+     "why": "Builds on the goals story with stronger angles: the Sporting Life/Squawka over-and-BTTS combo at the Bridge, Hilal's own goal total, Shabab's form and Athletic draw-no-bet. Needs Hilal to hit three, which they've done most weeks against bottom-half sides.",
+     "legs": [
+      {
+       "team": "Chelsea",
+       "m": "C:BTTS-Y&O2.5",
+       "odds": 1.8,
+       "why": "Sporting Life's 2-point bet (5/6): it landed in 5 of Chelsea's 8 home league games and 3 of Villa's last 5 away. Squawka flags Over 2.5 as its biggest value (+9 pts). Predictions cluster on 2-1, 2-2. Joao Pedro back in training, Caicedo fit (Alonso). ~57%, take 1.75+."
+      },
+      {
+       "team": "Al Hilal",
+       "m": "AO:2.5",
+       "odds": 1.5,
+       "why": "Hilal team over 2.5 goals: Riyadh ship 2.3 a game and leaked 12 in their last five; Hilal scored 39 in 15. DailySports' tip is exactly this at 1.55, Sports Mole predicts 1-4. ~64%, take 1.50+."
       },
       {
        "team": "Al Shabab",
        "m": "X2",
        "odds": 1.55,
-       "why": "Al Shabab have won five of their last six and won 3-2 in Jeddah in May; Al Ittihad are fifth and winless in three. RatingBet backs Shabab to avoid defeat at 1.94, and the market moved Shabab from +285 to +200. Chance about 58%. Take 1.50 or better."
+       "why": "Shabab won five of six and beat Ittihad 3-2 in May; Ittihad have failed to win in three. RatingBet's pick is Shabab not to lose. Foresportia leans Ittihad slightly but calls the signal weak, so this stays in the bigger slips only. ~60%, take 1.55+."
       },
       {
        "team": "Athletic Club",
-       "m": "O2.5",
-       "odds": 1.69,
-       "why": "Athletic score 3 a game across their last five (6-0, 5-0), Betis average 2.6 scored lately and won 6-5 at Atlético. FootballPredictions.ai has over 2.5 at 1.73, market -145. Chance about 60%. Take 1.62 or better."
+       "m": "DNB1",
+       "odds": 1.42,
+       "why": "Athletic are unbeaten in six (4W 2D, 19 goals) and won the last two meetings. Betis travel without five: Antony, Ceballos, Lo Celso, Fornals and Valentín Gómez (Diario de Sevilla), so they lose most of their midfield creativity. Only Yeray and Guruzeta out for Athletic; Terzic keeps his usual XI after rotating at Granada. ~68%, take 1.40+."
+      }
+     ]
+    },
+    {
+     "name": "Bold Monday (~17)",
+     "why": "What has to happen: Hilal beat Riyadh by three or more (market already rates it ~57%), Chelsea v Villa is the open 2-1/2-2 game every preview expects, Ittihad v Shabab sees both score, and Athletic edge a Betis side that keeps scoring away. Every leg is backed by at least three sources; the price comes from stacking, not from fragile legs.",
+     "legs": [
+      {
+       "team": "Al Hilal",
+       "m": "AH2:-2.5",
+       "odds": 1.75,
+       "why": "Same case, bolder line: market itself prices Hilal -2.5 at -130 (about 57%). Riyadh conceded 6 twice in their last five. ~58%, take 1.70+."
       },
       {
        "team": "Chelsea",
+       "m": "C:BTTS-Y&O2.5",
+       "odds": 1.8,
+       "why": "Sporting Life's 2-point bet (5/6): it landed in 5 of Chelsea's 8 home league games and 3 of Villa's last 5 away. Squawka flags Over 2.5 as its biggest value (+9 pts). Predictions cluster on 2-1, 2-2. Joao Pedro back in training, Caicedo fit (Alonso). ~57%, take 1.75+."
+      },
+      {
+       "team": "Al Ittihad",
        "m": "BTTS-Y",
        "odds": 1.57,
-       "why": "Chelsea have scored 30 and conceded 27 in 15 (3-3 at City, 1-4 v Leeds, 3-0 v Liverpool); Villa 27 and 23, with Jackson on 9 goals and Goretzka, Lindelöf and Onana out. Squawka has BTTS at 1/2 and predicts 2-1. Chance about 64%. Take 1.50 or better."
+       "why": "Al Ittihad games: BTTS in 71% (RatingBet), they are winless in three and leaking; Al Shabab scored 2.6 a game over their last five (won 5 of 6). Foresportia's model gives 57% and xG 1.55 v 1.08. Market's 3.5 line (over +120) says goals are expected. ~62%, take 1.55+."
+      },
+      {
+       "team": "Athletic Club",
+       "m": "C:1&BTTS-Y",
+       "odds": 3.4,
+       "why": "The bold read: Athletic win (unbeaten six, Betis depleted) but Betis still score (8 straight away games, Athletic conceded in last 5 home H2H). Football Faithful predicts 2-1. ~30%, take 3.30+."
       }
      ]
     }
@@ -816,60 +846,82 @@
    "singles": [
     {
      "team": "Al Hilal",
-     "m": "AH2:-1.5",
-     "odds": 1.45,
-     "label": "Al Hilal -1.5 at Al Riyadh",
-     "why": "Al Hilal lead the league and average 2.86 scored and 0.86 conceded; Al Riyadh concede 2.29 a game and have lost four of six. RatingBet's pick is Hilal -2 at 1.71. Chance about 65%. Take 1.40 or better."
-    },
-    {
-     "team": "Al Shabab",
-     "m": "X2",
-     "odds": 1.55,
-     "label": "Al Shabab or draw at Al Ittihad",
-     "why": "Al Shabab have won five of their last six and won 3-2 in Jeddah in May; Al Ittihad are fifth and winless in three. RatingBet backs Shabab to avoid defeat at 1.94, and the market moved Shabab from +285 to +200. Chance about 58%. Take 1.50 or better."
-    },
-    {
-     "team": "Athletic Club",
-     "m": "O2.5",
-     "odds": 1.69,
-     "label": "Athletic v Betis over 2.5",
-     "why": "Athletic score 3 a game across their last five (6-0, 5-0), Betis average 2.6 scored lately and won 6-5 at Atlético. FootballPredictions.ai has over 2.5 at 1.73, market -145. Chance about 60%. Take 1.62 or better."
+     "m": "AO:2.5",
+     "odds": 1.5,
+     "why": "Hilal team over 2.5 goals: Riyadh ship 2.3 a game and leaked 12 in their last five; Hilal scored 39 in 15. DailySports' tip is exactly this at 1.55, Sports Mole predicts 1-4. ~64%, take 1.50+.",
+     "label": "Al Hilal over 2.5 team goals"
     },
     {
      "team": "Chelsea",
      "m": "BTTS-Y",
+     "odds": 1.55,
+     "why": "Squawka's model has BTTS at 72% vs market 66%. Chelsea have conceded 27 (11 in their last five, 21 of them after half-time across all comps) and Villa have scored in a 11-game unbeaten run (14 in last five, Jackson 9 league goals). Last five H2H average 3.6 goals. Bet365 had BTTS 1/2 earlier; worth it at 1.55+. ~68%.",
+     "label": "Chelsea v Villa both score"
+    },
+    {
+     "team": "Athletic Club",
+     "m": "DNB1",
+     "odds": 1.42,
+     "why": "Athletic are unbeaten in six (4W 2D, 19 goals) and won the last two meetings. Betis travel without five: Antony, Ceballos, Lo Celso, Fornals and Valentín Gómez (Diario de Sevilla), so they lose most of their midfield creativity. Only Yeray and Guruzeta out for Athletic; Terzic keeps his usual XI after rotating at Granada. ~68%, take 1.40+.",
+     "label": "Athletic draw no bet"
+    },
+    {
+     "team": "Al Ittihad",
+     "m": "BTTS-Y",
      "odds": 1.57,
-     "label": "Chelsea v Villa both score",
-     "why": "Chelsea have scored 30 and conceded 27 in 15 (3-3 at City, 1-4 v Leeds, 3-0 v Liverpool); Villa 27 and 23, with Jackson on 9 goals and Goretzka, Lindelöf and Onana out. Squawka has BTTS at 1/2 and predicts 2-1. Chance about 64%. Take 1.50 or better."
+     "why": "Al Ittihad games: BTTS in 71% (RatingBet), they are winless in three and leaking; Al Shabab scored 2.6 a game over their last five (won 5 of 6). Foresportia's model gives 57% and xG 1.55 v 1.08. Market's 3.5 line (over +120) says goals are expected. ~62%, take 1.55+.",
+     "label": "Ittihad v Shabab both score"
     }
    ],
-   "live": [],
    "analysis": [
-    {
-     "match": "Chelsea v Aston Villa",
-     "eid": "401879202",
-     "team": "Chelsea",
-     "text": "8th v 9th, a point apart. Chelsea are wild (3-0 v Liverpool, 1-4 v Leeds, 3-3 at City) and miss James, Hato, Anselmino and Emegha; Villa just won 6-0 at Coventry but drew three before that, and miss Goretzka, Lindelöf and Onana. Squawka: BTTS 1/2, over 2.5 4/7, Chelsea 2-1. Bet BTTS; skip the result. Recheck Monday. Sources: 2 read in full + 18 previews scanned."
-    },
-    {
-     "match": "Athletic Club v Real Betis",
-     "eid": "401882765",
-     "team": "Athletic Club",
-     "text": "Betis are 4th (31 pts) and Athletic 8th (24), both unbeaten in five with heavy scoring (Athletic 6-0 and 5-0, Betis 6-5 at Atlético). FootballPredictions.ai leans Athletic or draw at 1.30 and over 2.5 at 1.73; DocSports' pick is muddled. Bet over 2.5, skip the result; the earlier Athletic DNB is dropped. Sources: 2 read in full + 16 previews scanned."
-    },
     {
      "match": "Al Riyadh v Al Hilal",
      "eid": "401900900",
      "team": "Al Riyadh",
-     "text": "Hilal lead the league, average 2.86 scored and 0.86 conceded, with Martinelli, Watkins, Neves and Milinković-Savić in the expected XI. Riyadh concede 2.29 a game and have lost four of six. RatingBet: Hilal -2 at 1.71. Bet Hilal -1.5. Sources: 2 read in full + 16 previews scanned."
+     "text": "Al Hilal (40 pts, game in hand, 13 wins in 15, fewest conceded) visit a Riyadh side with one point from five, beaten 6-0 and 6-2 in that run and with the league's worst defence (34 conceded). Riyadh lose Trezeguet (red) and Lekhal (ban); Hilal are only missing Bouabre, with Summerville and Tambakti back. DraftKings has Hilal -1200 and -2.5 at -130; Sports Mole predicts 1-4 and DailySports backs Hilal over 2.5 team goals. I bet Hilal -1.5 for the slips and Hilal over 2.5 team goals as a single. Sources: 5"
     },
     {
      "match": "Al Ittihad v Al Shabab",
      "eid": "401900903",
      "team": "Al Ittihad",
-     "text": "Ittihad are fifth and winless in three; Shabab have won five of six and the market has moved their way (+285 to +200). Ittihad games: 2.79 goals, BTTS 71%. RatingBet backs Shabab to avoid defeat at 1.94. Bet Shabab or draw and BTTS. Sources: 2 read in full + 16 previews scanned."
+     "text": "Ittihad are fifth and winless in three (draws with Al-Khaleej and Al-Ahli, ACL loss to Al-Wasl); Shabab are sixth and have won five of six, scoring 2.6 a game, and beat Ittihad 3-2 in May. Market makes Ittihad slight favourites (+110 / +290 / +200) with the 3.5 line in play. RatingBet backs Shabab not to lose, Foresportia leans Ittihad on a weak signal: that split is why I use BTTS (71% of Ittihad games) as the main bet and Shabab X2 only in bigger slips. Sources: 4"
+    },
+    {
+     "match": "Chelsea v Aston Villa",
+     "eid": "401879202",
+     "team": "Chelsea",
+     "text": "8th v 9th, one point apart. Chelsea are three unbeaten (3-0 Liverpool, 3-3 at City) but leak (27 conceded, 21 after half-time); Villa are 11 unbeaten with 14 goals in five and Jackson on 9 league goals. Alonso confirms Caicedo fit and Joao Pedro back in training; Emegha, James, Hato out; Villa miss Onana, Lindelof, likely Goretzka. Squawka (BTTS 72%, O2.5 73%), Sporting Life (O2.5 & BTTS 5/6), Rotowire (2-2), Hard Tackle (2-1/2-2) all agree on an open game. Bet BTTS, or the BTTS & over 2.5 combo. Sources: 9"
+    },
+    {
+     "match": "Athletic Club v Real Betis",
+     "eid": "401882765",
+     "team": "Athletic Club",
+     "text": "Athletic (8th, 24 pts) are unbeaten in six with 19 goals and won 6-0 at Granada in the cup; only Yeray and Guruzeta are out, Yuri a doubt. Betis (4th race) travel without Antony, Ceballos, Lo Celso, Fornals and Valentín Gómez, but have scored in eight straight away games. Market: Athletic -110, overs -150. Previews split on result (Khel Now 1-1, RatingBet Betis X2, Football Faithful Athletic 2-1), so I take Athletic draw-no-bet plus overs rather than the outright. Referee Gil Manzano. Sources: 8"
     }
-   ]
+   ],
+   "live": []
+  },
+  "2026-12-22": {
+   "notes": "Supercoppa final, one match at San Siro 22:00 Cairo; bets settle on 90 minutes (extra time and pens don't count). Skipped Inter to win: league leaders Lazio are unbeaten and 1X2 sources disagree.",
+   "slips": [],
+   "singles": [
+    {
+     "team": "Internazionale",
+     "m": "BTTS-Y",
+     "odds": 1.55,
+     "label": "Inter v Lazio both score",
+     "why": "Inter create about 2.6 xG a league game but concede 1.17; Lazio, unbeaten league leaders, create 1.5 a game and have Zaccagni fit. Forza Football's main tip is BTTS at 1.56. Inter likely without Calhanoglu. ~60%, take 1.55+."
+    }
+   ],
+   "analysis": [
+    {
+     "match": "Internazionale v Lazio",
+     "eid": "401928184",
+     "team": "Internazionale",
+     "text": "One-off Supercoppa final at San Siro: Lazio top Serie A unbeaten under Gattuso, Inter (Chivu) are second, five points back, and beat Lazio 2-0 in May's Coppa Italia final. Inter are without Calhanoglu (recovering), Bastoni is back; Lazio miss Sutalo and Furlanetto. DraftKings: Inter -135, draw +310, Lazio +330, under 3.5 -180. Forza Football backs BTTS and over 3.5; I take BTTS only and skip the winner. Recheck lineups Tuesday. Sources: 4"
+    }
+   ],
+   "live": []
   }
  }
 }
