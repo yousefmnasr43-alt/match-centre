@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T20:14:56Z",
+ "updated": "2026-12-21T21:14:18Z",
  "days": {
   "2026-12-20": {
    "notes": "Deep research rebuild, 13:40 Cairo. Fiorentina v Bologna had kicked off, so its live tips and the two slips with Bologna stay. Strongest edges: Rayo v winless Málaga, Hoffenheim v a Union side on five straight losses, Getafe's goal drought and Forest v Everton's one-scorer pattern. Dropped from this morning: Atlético (five attackers out), Schalke goals (sources conflict: no home goal all season v market overs) and Genoa unders (previews split). Kick-offs Cairo: Rayo 15:00; Brighton, Forest, Sunderland, Torino, Venezia 16:00; Freiburg 16:30; Celta 17:15; Arsenal and Union 18:30; Genoa 19:00; Alavés and Getafe 19:30; Schalke 20:30; Atalanta 21:45; Deportivo 22:00. Check lineups an hour before for Matanović (Freiburg), Cunha and De Ligt (United), and Krstović (Atalanta).",
@@ -878,13 +878,13 @@
      "match": "Chelsea v Aston Villa",
      "eid": "401879202",
      "team": "Chelsea",
-     "text": "At 14' Villa lead 1-0 through Alysson's header on 9 minutes, set up by Manzambi. FotMob has Chelsea on 63% possession but behind on xG (0.06 v 0.56) and shots (1 v 3), so they have the ball without creating much. The key detail is the bench: Palmer had a cold this week and Alonso said he can be ready for the second half, and João Pedro is back too. Bet Chelsea to score (BTTS) or Villa draw no bet now. If it is still 0-1 around the hour and Palmer comes on, look at Chelsea to score next. Sources: 13"
+     "text": "At 55' Villa lead 2-0 through two Alysson goals (9' and 37'), and Welbeck had one ruled out for offside on 48 minutes. Chelsea have 63% of the ball and lead shots 8 v 6, but Villa are well ahead on xG (1.19 v 0.31), so the lead is deserved. The key detail is the bench: Palmer had a cold, and Alonso said he can be ready for the second half. Villa draw no bet from earlier is in great shape, so hold it. New money goes on Chelsea to score at 1.85 or better, or over 5.5 cards with four yellows already shown. Sources: 6"
     },
     {
      "match": "Athletic Club v Real Betis",
      "eid": "401882765",
      "team": "Athletic Club",
-     "text": "At 12' Betis lead 1-0 through Deossa's goal on 10 minutes, set up by Ruibal. FotMob has Betis on 62% possession and ahead on xG (0.44 v 0.08), with one shot each, so Athletic have barely started. The pre-match Athletic draw no bet is behind; don't add to it until they start creating chances. Both teams have scored in the last six league meetings, so BTTS is the way to back an Athletic response, and Betis draw no bet is the cover. Sources: 14"
+     "text": "It is 1-1 at 50': Deossa scored on 10 minutes and Robert Navarro equalised on 49. Iñaki Williams was sent off in first-half stoppage time and Laporte was booked for protesting, so Athletic must play the whole second half with ten men. Athletic lead xG 1.21 v 0.90 and shots 13 v 4, but most of that came at eleven against eleven. Both teams to score has already landed. The bet now is Betis draw no bet at 1.60 or better, which also covers you if you hold the pre-match Athletic draw no bet. Sources: 8"
     },
     {
      "match": "Al Riyadh v Al Hilal",
@@ -1079,6 +1079,42 @@
      "minOdds": 1.45,
      "tag": "Live",
      "why": "Both teams have scored in each of the last six league meetings, and Betis have conceded 13 in eight away games. Athletic start both Williams brothers, Sancet and Navarro and have about 80 minutes to find one. Squawka, Scores24 and Telecomasia all picked this before kick-off. Athletic have been slow so far (one shot), so don't go under 1.45."
+    },
+    {
+     "match": "Athletic Club v Real Betis",
+     "eid": "401882765",
+     "at": "23:14 Cairo · 50'",
+     "bet": "Real Betis draw no bet (1-1, Athletic down to 10 men)",
+     "minOdds": 1.6,
+     "tag": "Live",
+     "why": "Iñaki Williams was sent off for serious foul play in first-half stoppage time, so Betis have an extra man for the whole second half. Navarro still equalised on 49 minutes and Athletic lead xG 1.21 v 0.90, but most of that came with eleven men. Fourth-placed Betis have Isco, Abde and Cucho Hernández on the pitch, and a draw returns your stake."
+    },
+    {
+     "match": "Athletic Club v Real Betis",
+     "eid": "401882765",
+     "at": "23:14 Cairo · 50'",
+     "bet": "Real Betis over 1.5 team goals (they have 1, need one more)",
+     "minOdds": 1.85,
+     "tag": "Live",
+     "why": "Ten-man Athletic have to cover the pitch without their centre-forward, and Yuri started at left-back after going off at half-time in Granada with discomfort. Betis have made 0.90 xG from only four shots, so the few chances they get are good ones. This leans on the same idea as Betis draw no bet, so pick whichever price is better."
+    },
+    {
+     "match": "Chelsea v Aston Villa",
+     "eid": "401879202",
+     "at": "23:14 Cairo · 55'",
+     "bet": "Chelsea to score (BTTS Yes, 0-2 now)",
+     "minOdds": 1.85,
+     "tag": "Live",
+     "why": "Welbeck had the ball in the net on 48 minutes before VAR ruled it offside, so Chelsea have started the half with more threat. Palmer had not come on by 55 minutes, and Alonso told reporters he can be ready for the second half. Chelsea have made only 0.31 xG from eight shots, so the price has to be 1.85 or bigger."
+    },
+    {
+     "match": "Chelsea v Aston Villa",
+     "eid": "401879202",
+     "at": "23:14 Cairo · 55'",
+     "bet": "Over 5.5 total cards (4 yellows so far)",
+     "minOdds": 1.65,
+     "tag": "Live",
+     "why": "McGinn, Suzuki, João Gomes and Colwill were all booked between 21 and 42 minutes, two of them for protesting. Villa are protecting a two-goal lead away from home with two midfielders on yellows, which points to tactical fouls and time-wasting. Two more cards in 35 minutes plus stoppage time wins it."
     }
    ]
   },
