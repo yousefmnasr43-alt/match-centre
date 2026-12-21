@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T17:14:02Z",
+ "updated": "2026-12-21T18:14:48Z",
  "days": {
   "2026-12-20": {
    "notes": "Deep research rebuild, 13:40 Cairo. Fiorentina v Bologna had kicked off, so its live tips and the two slips with Bologna stay. Strongest edges: Rayo v winless Málaga, Hoffenheim v a Union side on five straight losses, Getafe's goal drought and Forest v Everton's one-scorer pattern. Dropped from this morning: Atlético (five attackers out), Schalke goals (sources conflict: no home goal all season v market overs) and Genoa unders (previews split). Kick-offs Cairo: Rayo 15:00; Brighton, Forest, Sunderland, Torino, Venezia 16:00; Freiburg 16:30; Celta 17:15; Arsenal and Union 18:30; Genoa 19:00; Alavés and Getafe 19:30; Schalke 20:30; Atalanta 21:45; Deportivo 22:00. Check lineups an hour before for Matanović (Freiburg), Cunha and De Ligt (United), and Krstović (Atalanta).",
@@ -896,7 +896,7 @@
      "match": "Al Ittihad v Al Shabab",
      "eid": "401900903",
      "team": "Al Ittihad",
-     "text": "LIVE 13': Ittihad 0-1 Shabab. Josh Brownhill scored in the 4th minute and Shabab lead the shots 5-1 (1-0 on target), with possession level, per Korabia and Ajel's live blog. Ittihad started as expected: Rios in for the suspended Lopy and the full attack of Bergwijn, Aouar, Al-Sahafi and En-Nesyri. Shabab lined up 4-4-2 with Carrasco, Podence, Adli and Roger Martinez. Before kick-off money moved towards Shabab (Ittihad drifted from about 1.74 to 2.05 at DraftKings) and the main total was 3 to 3.5 goals, so the early goal confirms the read. Back goals now (over 2.5, Ittihad to score), and only back Shabab on the result if they're still ahead after 60' with Ittihad creating little. Sources: 13"
+     "text": "Shabab lead 3-2 around the hour: Brownhill 4', Bergwijn 13', Carrasco pen 29', En-Nesyri 32', Martínez 44'+. By 50' FotMob had Shabab well on top on chances, with xG 2.86 v 1.16 and 27 box touches v 12, so the scoreline flatters Ittihad, if anything. Ittihad were unbeaten at home and must now chase, which keeps the game open at both ends. Bet more goals (over 5.5) and Ittihad to score again. Cards are a side angle, since Shabab will want to waste time. Sources: 12"
     }
    ],
    "live": [
@@ -971,6 +971,33 @@
      "minOdds": 1.45,
      "tag": "Live",
      "why": "Ittihad are unbeaten at home and have scored 27 in 15 games. En-Nesyri has 12 goals and starts with the full attack of Bergwijn, Aouar and Al-Sahafi behind him. Shabab have conceded 19 and now sit deep on a lead, which suits Ittihad's crossing game. The pre-match models had BTTS at 62% before Shabab's early goal forced Ittihad to chase."
+    },
+    {
+     "match": "Al Ittihad v Al Shabab",
+     "eid": "401900903",
+     "at": "20:15 Cairo · 60'",
+     "bet": "Over 5.5 total goals (2-3 now, one more goal wins)",
+     "minOdds": 1.45,
+     "tag": "Live",
+     "why": "Five goals by half-time and FotMob had xG at 1.16 v 2.86 by 50', with Shabab on 27 touches in Ittihad's box. Ittihad are losing at home for the first time this season and have to throw bodies forward, which leaves the same gaps Carrasco and Martínez have already hit. Ajel, Youm7, Sports-Leb and 365Scores all describe an open, end-to-end game with no sign of either side shutting it down."
+    },
+    {
+     "match": "Al Ittihad v Al Shabab",
+     "eid": "401900903",
+     "at": "20:15 Cairo · 60'",
+     "bet": "Al Ittihad to score again (Ittihad over 2.5 team goals)",
+     "minOdds": 1.8,
+     "tag": "Live",
+     "why": "Ittihad have scored in every home game. En-Nesyri (12 league goals) and Bergwijn have both scored already. Shabab have conceded 19 in 15 and leaked twice in the first half. Chasing at home, Ittihad will push Aouar and Al-Sahafi higher and cross more, so expect them to score. In the last eight meetings neither side kept it tight (Shabab won 3-2 in May)."
+    },
+    {
+     "match": "Al Ittihad v Al Shabab",
+     "eid": "401900903",
+     "at": "20:15 Cairo · 60'",
+     "bet": "Over 4.5 total cards",
+     "minOdds": 1.85,
+     "tag": "Live",
+     "why": "Brownhill was booked at 40' and Al-Hanfoush already gave a penalty. With Ittihad chasing, Shabab will try to slow the game down. This fixture boiled over in May, with four bookings plus a red card late on. Expect tactical fouls on the break in the last 30 minutes."
     }
    ]
   },
