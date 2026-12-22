@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T08:44:51Z",
+ "updated": "2026-12-22T18:43:38Z",
  "days": {
   "2026-12-20": {
    "notes": "Deep research rebuild, 13:40 Cairo. Fiorentina v Bologna had kicked off, so its live tips and the two slips with Bologna stay. Strongest edges: Rayo v winless Málaga, Hoffenheim v a Union side on five straight losses, Getafe's goal drought and Forest v Everton's one-scorer pattern. Dropped from this morning: Atlético (five attackers out), Schalke goals (sources conflict: no home goal all season v market overs) and Genoa unders (previews split). Kick-offs Cairo: Rayo 15:00; Brighton, Forest, Sunderland, Torino, Venezia 16:00; Freiburg 16:30; Celta 17:15; Arsenal and Union 18:30; Genoa 19:00; Alavés and Getafe 19:30; Schalke 20:30; Atalanta 21:45; Deportivo 22:00. Check lineups an hour before for Matanović (Freiburg), Cunha and De Ligt (United), and Krstović (Atalanta).",
@@ -1158,10 +1158,38 @@
      "match": "Internazionale v Lazio",
      "eid": "401928184",
      "team": "Internazionale",
-     "text": "First against second for the first trophy of the season: Gattuso's Lazio are top and unbeaten (13 wins, 3 draws), and Chivu's double winners Inter are five points back after a 5-1 win at Lecce. Inter miss Carlos Augusto, Calhanoglu is back but most outlets have him on the bench, and Thuram leads Pio Esposito for the start next to Lautaro. Lazio are without Sutalo, and Doekhi (calf) is a major doubt. The stats favour Inter: about 41 xG scored and 18 allowed, against Lazio's 26 and 23, so Lazio have been living on finishing and Mandas's saves. The market makes Inter slight favourites at just over 50%, though one tracker showed money coming for Lazio since 7 December. Opinion is split: a TV panel went 4-4, Adani says Inter 55-45, while CBS, Ladbrokes and Scores24 pick Lazio. Most tipsters want goals; two prefer under 3. San Siro's pitch is poor (Lautaro complained about it) and evening fog is forecast. The bet is Inter over 1.5 goals, and I skip the outright winner. Sources: 39"
+     "text": "Kick-off is 22:00 Cairo and the confirmed teams were not out when this was written. Sportmediaset says Provedel has won the Inter goalkeeper spot, though Virgilio's early line-up has Josep Martinez. Lautaro and Thuram are expected up front with Calhanoglu on the bench, while Lazio are without Sutalo and probably Doekhi, so Leite and Provstgaard start. Bookmakers have Inter around 1.70 to 1.80, and one US book cut Lazio from +440 to +325 since 7 December, so the outright winner is not the bet. Most tipsters want goals and both teams to score, while RG and BetItalia prefer under 3. The new angle is cards: Guida averages under three yellows a game this season, so under 4.5 cards leads, with Inter over 1.5 goals next. Sources: 33"
     }
    ],
-   "live": []
+   "live": [
+    {
+     "match": "Internazionale v Lazio",
+     "eid": "401928184",
+     "at": "20:43 Cairo",
+     "bet": "Under 4.5 total cards",
+     "minOdds": 1.45,
+     "tag": "Pre-match",
+     "why": "About 72%. Referee Marco Guida has shown 17 yellows and no reds in six Serie A games this season, under three a game. Tips.gg has both teams low on bookings too: Inter about 1.2 yellows a match and Lazio 1.6. A tight final could add one or two, and 4.5 leaves room for that."
+    },
+    {
+     "match": "Internazionale v Lazio",
+     "eid": "401928184",
+     "at": "20:43 Cairo",
+     "bet": "Inter over 1.5 goals",
+     "minOdds": 1.8,
+     "tag": "Pre-match",
+     "why": "About 58%. Lautaro and Thuram are expected to start together against Lazio's back-up centre-backs, Leite and Provstgaard, with Sutalo out and Doekhi struggling with a calf problem. Inter average three league goals a game and Lazio have conceded in each of their last four. This morning's 65% was too high next to a market that makes Inter only slight favourites."
+    },
+    {
+     "match": "Internazionale v Lazio",
+     "eid": "401928184",
+     "at": "20:43 Cairo",
+     "bet": "Second half over 1.5 goals",
+     "minOdds": 2.05,
+     "tag": "Pre-match",
+     "why": "About 50%. PronosticiSportivi expects a cautious first half, and Calcio.com sees an open game settled late. Pio Esposito, and probably Calhanoglu, are there to come off Inter's bench. Bookmakers' totals point to about three goals, and slightly more than half of goals usually come after the break."
+    }
+   ]
   },
   "2026-12-23": {
    "live": [],
