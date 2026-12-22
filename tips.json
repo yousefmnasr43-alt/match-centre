@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T19:15:02Z",
+ "updated": "2026-12-22T20:21:43Z",
  "days": {
   "2026-12-20": {
    "notes": "Deep research rebuild, 13:40 Cairo. Fiorentina v Bologna had kicked off, so its live tips and the two slips with Bologna stay. Strongest edges: Rayo v winless Málaga, Hoffenheim v a Union side on five straight losses, Getafe's goal drought and Forest v Everton's one-scorer pattern. Dropped from this morning: Atlético (five attackers out), Schalke goals (sources conflict: no home goal all season v market overs) and Genoa unders (previews split). Kick-offs Cairo: Rayo 15:00; Brighton, Forest, Sunderland, Torino, Venezia 16:00; Freiburg 16:30; Celta 17:15; Arsenal and Union 18:30; Genoa 19:00; Alavés and Getafe 19:30; Schalke 20:30; Atalanta 21:45; Deportivo 22:00. Check lineups an hour before for Matanović (Freiburg), Cunha and De Ligt (United), and Krstović (Atalanta).",
@@ -1158,7 +1158,7 @@
      "match": "Internazionale v Lazio",
      "eid": "401928184",
      "team": "Internazionale",
-     "text": "Kick-off is 22:00 Cairo and the official teams are unchanged from the last check, with no late injury reported. Inter (3-5-2): Provedel; Pavard, Akanji, Bastoni; Spence, Barella, Zielinski, Sucic, Dimarco; Thuram, Lautaro. Lazio (4-3-3): Mandas; Floriani, Leite, Provstgaard, Tavares; Frattesi, Belahyane, Taylor; Isaksen, Noslin, Zaccagni. Lazio lead Serie A by five points and are unbeaten in the league, but haven't beaten Inter in ten meetings, and Sutalo is out while Doekhi isn't on the bench either. Most previews want goals and both teams scoring; they split on the winner (Khel Now and GoalOracle say 2-1 Inter, Ladbrokes says 2-1 Lazio), so skip the outright. The key detail is timing: their last ten games each produced 30 first-half goals and 28 after the break, which backs first half over 0.5 and makes second half over 1.5 only a coin flip. In play, Lazio have scored 12 goals between minutes 46 and 75 in that run, so Lazio to score is the one to watch if they trail at half-time. Sources: 24"
+     "text": "It is 0-0 after 18 minutes at San Siro, with no cards or injuries reported. FotMob has Lazio on 56% of the ball, but Inter ahead 3-2 on shots and 0.10 to 0.02 on expected goals, so neither goalkeeper has been under real pressure. Inter's one good spell came around minute 9, when Dimarco, Lautaro and Zielinski all had efforts blocked or off target; Lazio have mostly offered long shots and crosses from Tavares. The key detail is Diogo Leite, a stand-in centre-back who has already stopped both Lautaro and Thuram. Most previews wanted over 2.5 and both teams to score, and the opening doesn't support them yet, so the live side is the draw at half-time or under 2.5, with Inter draw no bet if you want a team. If Inter start getting Thuram behind Leite, drop the unders. Sources: 23"
     }
    ],
    "live": [
@@ -1215,6 +1215,33 @@
      "minOdds": 2.2,
      "tag": "Pre-match",
      "why": "About 46%. He starts, he scored in all three meetings with Lazio last season, and Oddschecker says he has scored in each of the last four Supercoppas. One more makes him the competition's outright record scorer. Calhanoglu starts on the bench, and Oddschecker lists Lautaro as Inter's first-choice penalty taker."
+    },
+    {
+     "match": "Internazionale v Lazio",
+     "eid": "401928184",
+     "at": "22:21 Cairo · 18'",
+     "bet": "Draw at half-time",
+     "minOdds": 1.95,
+     "tag": "Live",
+     "why": "About 53%. It is 0-0 after 18 minutes with only 0.12 expected goals between the two sides (FotMob: Inter 0.10, Lazio 0.02). VAVEL calls it choppy and stop-start, and the two Lazio-side chances of note were long shots from Tavares and one corner. Inter's best spell, around minute 9, ended in blocked shots. If you already hold first half over 0.5, this is the opposite side, so pick one."
+    },
+    {
+     "match": "Internazionale v Lazio",
+     "eid": "401928184",
+     "at": "22:21 Cairo · 18'",
+     "bet": "Under 2.5 goals",
+     "minOdds": 1.75,
+     "tag": "Live",
+     "why": "About 60%. Before kick-off the market leaned the other way (over 2.5 was around 1.55), but 18 goalless minutes with five shots and five touches in the two boxes combined changes that. RG.org's preview wanted the low-scoring draw, and Leite has already cut out two Inter attacks. It works against the earlier Inter over 1.5 tip, so take it instead of adding to that one."
+    },
+    {
+     "match": "Internazionale v Lazio",
+     "eid": "401928184",
+     "at": "22:21 Cairo · 18'",
+     "bet": "Inter draw no bet",
+     "minOdds": 1.6,
+     "tag": "Live",
+     "why": "About 65% once the draw is taken out. Lazio have 56% of the ball but only 0.02 expected goals, while Inter have had the better moments: Dimarco, Lautaro and Zielinski all shot in one spell around minute 9. Inter are unbeaten in ten against Lazio, and a level score after 90 minutes returns the stake."
     }
    ]
   },
