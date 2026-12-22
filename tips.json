@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T20:21:43Z",
+ "updated": "2026-12-22T21:14:30Z",
  "days": {
   "2026-12-20": {
    "notes": "Deep research rebuild, 13:40 Cairo. Fiorentina v Bologna had kicked off, so its live tips and the two slips with Bologna stay. Strongest edges: Rayo v winless Málaga, Hoffenheim v a Union side on five straight losses, Getafe's goal drought and Forest v Everton's one-scorer pattern. Dropped from this morning: Atlético (five attackers out), Schalke goals (sources conflict: no home goal all season v market overs) and Genoa unders (previews split). Kick-offs Cairo: Rayo 15:00; Brighton, Forest, Sunderland, Torino, Venezia 16:00; Freiburg 16:30; Celta 17:15; Arsenal and Union 18:30; Genoa 19:00; Alavés and Getafe 19:30; Schalke 20:30; Atalanta 21:45; Deportivo 22:00. Check lineups an hour before for Matanović (Freiburg), Cunha and De Ligt (United), and Krstović (Atalanta).",
@@ -1158,7 +1158,7 @@
      "match": "Internazionale v Lazio",
      "eid": "401928184",
      "team": "Internazionale",
-     "text": "It is 0-0 after 18 minutes at San Siro, with no cards or injuries reported. FotMob has Lazio on 56% of the ball, but Inter ahead 3-2 on shots and 0.10 to 0.02 on expected goals, so neither goalkeeper has been under real pressure. Inter's one good spell came around minute 9, when Dimarco, Lautaro and Zielinski all had efforts blocked or off target; Lazio have mostly offered long shots and crosses from Tavares. The key detail is Diogo Leite, a stand-in centre-back who has already stopped both Lautaro and Thuram. Most previews wanted over 2.5 and both teams to score, and the opening doesn't support them yet, so the live side is the draw at half-time or under 2.5, with Inter draw no bet if you want a team. If Inter start getting Thuram behind Leite, drop the unders. Sources: 23"
+     "text": "Lazio lead 1-0 after 52 minutes: Isaksen scored on 29 after Sucic lost the ball and Frattesi set him up. FotMob has Inter with 56% of the ball but behind on shots (8-9) and expected goals (0.28 to 0.58), and L'Interista calls the Lazio lead deserved. Inter's best moments were Lautaro's header against the post and Diouf's miss with the goal open on 52. The key detail is Dimarco going off at half-time with a thigh problem, because he was Inter's main delivery from set pieces. Bet on at least one more goal, or Lazio to win in 90 minutes; don't add to Inter draw no bet, since Inter now need two goals for it to win. Sources: 10."
     }
    ],
    "live": [
@@ -1242,6 +1242,24 @@
      "minOdds": 1.6,
      "tag": "Live",
      "why": "About 65% once the draw is taken out. Lazio have 56% of the ball but only 0.02 expected goals, while Inter have had the better moments: Dimarco, Lautaro and Zielinski all shot in one spell around minute 9. Inter are unbeaten in ten against Lazio, and a level score after 90 minutes returns the stake."
+    },
+    {
+     "match": "Internazionale v Lazio",
+     "eid": "401928184",
+     "at": "23:14 Cairo · 52'",
+     "bet": "Over 1.5 goals",
+     "minOdds": 1.38,
+     "tag": "Live",
+     "why": "About 75%, and it needs just one more goal from either side. It is 0-1 and has opened up since the break: Noslin shot wide for Lazio, then Diouf missed an open goal for Inter within the same minute (Football Italia). Inter have come from behind to take points in six league games this season, so they will keep pushing and leave space for Isaksen."
+    },
+    {
+     "match": "Internazionale v Lazio",
+     "eid": "401928184",
+     "at": "23:14 Cairo · 52'",
+     "bet": "Lazio to win in 90 minutes",
+     "minOdds": 1.7,
+     "tag": "Live",
+     "why": "About 62%. Lazio lead through Isaksen and are ahead on expected goals, 0.58 to 0.28 (FotMob), and L'Interista, an Inter site, says the lead is deserved and Inter can't build play. Dimarco, who set up Lautaro's header against the post, went off at half-time after thigh treatment. By 5 December Lazio had dropped only four league points from winning positions and conceded once after the 75th minute."
     }
    ]
   },
