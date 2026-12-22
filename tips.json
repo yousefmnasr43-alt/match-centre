@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T21:14:18Z",
+ "updated": "2026-12-22T08:44:51Z",
  "days": {
   "2026-12-20": {
    "notes": "Deep research rebuild, 13:40 Cairo. Fiorentina v Bologna had kicked off, so its live tips and the two slips with Bologna stay. Strongest edges: Rayo v winless Málaga, Hoffenheim v a Union side on five straight losses, Getafe's goal drought and Forest v Everton's one-scorer pattern. Dropped from this morning: Atlético (five attackers out), Schalke goals (sources conflict: no home goal all season v market overs) and Genoa unders (previews split). Kick-offs Cairo: Rayo 15:00; Brighton, Forest, Sunderland, Torino, Venezia 16:00; Freiburg 16:30; Celta 17:15; Arsenal and Union 18:30; Genoa 19:00; Alavés and Getafe 19:30; Schalke 20:30; Atalanta 21:45; Deportivo 22:00. Check lineups an hour before for Matanović (Freiburg), Cunha and De Ligt (United), and Krstović (Atalanta).",
@@ -1119,15 +1119,38 @@
    ]
   },
   "2026-12-22": {
-   "notes": "Supercoppa final, one match at San Siro 22:00 Cairo; bets settle on 90 minutes (extra time and pens don't count). Skipped Inter to win: league leaders Lazio are unbeaten and 1X2 sources disagree.",
+   "notes": "One match today: Supercoppa final, Inter v Lazio, San Siro 22:00 Cairo. Bets settle on 90 minutes, not extra time or penalties. Best bet is Inter over 1.5 goals. Skipped: Inter or Lazio to win outright (a TV panel split 4-4 and previews disagree) and unders (two tipsters like them, the scoring record doesn't). With one match there is no multi-match slip. Lineups land around 21:00: check Calhanoglu, Thuram and Doekhi.",
    "slips": [],
    "singles": [
     {
      "team": "Internazionale",
+     "m": "HO:1.5",
+     "label": "Inter over 1.5 goals",
+     "why": "Best bet of the day, about 65%. Inter have scored at least twice in all eight home league games and in each of their last six meetings with Lazio, and three or more in five straight league games. They lead Serie A for xG (about 41 in 16 games). Lazio's defence is flattered: 15 conceded from about 23 xG against, with Mandas saving 80%. Sutalo is out and Doekhi missed the last session with a calf problem, so Leite and Provstgaard start. It wins even if Lazio take the cup 3-2. Main risk: a cagey final and Mandas in form."
+    },
+    {
+     "team": "Internazionale",
+     "m": "C:1X&O1.5",
+     "label": "Inter or draw, and 2+ goals",
+     "why": "The steadier option, about 67%. Inter are unbeaten in ten against Lazio (8 wins, 2 draws) and unbeaten at home in the league (7 wins, 1 draw). A 1-1 after 90 minutes still wins, which covers the draw some analysts like. It loses to a Lazio win, a 1-0 or a 0-0."
+    },
+    {
+     "team": "Internazionale",
      "m": "BTTS-Y",
-     "odds": 1.55,
-     "label": "Inter v Lazio both score",
-     "why": "Inter create about 2.6 xG a league game but concede 1.17; Lazio, unbeaten league leaders, create 1.5 a game and have Zaccagni fit. Forza Football's main tip is BTTS at 1.56. Inter likely without Calhanoglu. ~60%, take 1.55+."
+     "label": "Both teams score",
+     "why": "About 63%, and the most popular tip online (Superscommesse, Stadiosport, SoccerNews, Goal.mu, Ratingbet). Lazio have scored in all 16 league games and Inter conceded 11 in their last three league draws. It ranks third because Inter won all three meetings last season without conceding (2-0, 3-0, 2-0), and the crowd is already on it. Take it only if 1xBet's price is generous for a 63% shot."
+    },
+    {
+     "team": "Internazionale",
+     "m": "C:1&BTTS-Y",
+     "label": "Bold: Inter win and both score",
+     "why": "Bold pick, about 31%. It needs a 2-1, 3-1 or 3-2. The case: Inter have the best attack in the league and a defence that ships goals (25 in 16), while Lazio score every week but are eighth for both xG created and xG allowed. Football Whispers has Inter 3-2; Stadiosport and PronosticiCalcio have 2-1. Small stake."
+    },
+    {
+     "team": "Internazionale",
+     "m": "CS:2-1",
+     "label": "Long shot: Inter 2-1",
+     "why": "Long shot, about 10%. It is the exact score named by three separate previews (Stadiosport, PronosticiSportivi, PronosticiCalcio) and it sits in the middle of our numbers: Inter around 2, Lazio around 1.3. It needs Inter to edge it in 90 minutes with Lazio still finding their usual goal. Smallest stake of the day."
     }
    ],
    "analysis": [
@@ -1135,10 +1158,30 @@
      "match": "Internazionale v Lazio",
      "eid": "401928184",
      "team": "Internazionale",
-     "text": "One-off Supercoppa final at San Siro: Lazio top Serie A unbeaten under Gattuso, Inter (Chivu) are second, five points back, and beat Lazio 2-0 in May's Coppa Italia final. Inter are without Calhanoglu (recovering), Bastoni is back; Lazio miss Sutalo and Furlanetto. DraftKings: Inter -135, draw +310, Lazio +330, under 3.5 -180. Forza Football backs BTTS and over 3.5; I take BTTS only and skip the winner. Recheck lineups Tuesday. Sources: 4"
+     "text": "First against second for the first trophy of the season: Gattuso's Lazio are top and unbeaten (13 wins, 3 draws), and Chivu's double winners Inter are five points back after a 5-1 win at Lecce. Inter miss Carlos Augusto, Calhanoglu is back but most outlets have him on the bench, and Thuram leads Pio Esposito for the start next to Lautaro. Lazio are without Sutalo, and Doekhi (calf) is a major doubt. The stats favour Inter: about 41 xG scored and 18 allowed, against Lazio's 26 and 23, so Lazio have been living on finishing and Mandas's saves. The market makes Inter slight favourites at just over 50%, though one tracker showed money coming for Lazio since 7 December. Opinion is split: a TV panel went 4-4, Adani says Inter 55-45, while CBS, Ladbrokes and Scores24 pick Lazio. Most tipsters want goals; two prefer under 3. San Siro's pitch is poor (Lautaro complained about it) and evening fog is forecast. The bet is Inter over 1.5 goals, and I skip the outright winner. Sources: 39"
     }
    ],
    "live": []
+  },
+  "2026-12-23": {
+   "live": [],
+   "notes": "Early look: Saudi Super Cup final, Al Ahli v Al Nassr, Kuwait, 18:00 Cairo (90 minutes only). Lean: both teams to score, about 62%. Skip the winner: Nassr have seven straight wins, but Ahli won the last meeting 3-1 and last year's final on penalties. Wait for news on Mendy, Coman and Boushal.",
+   "slips": [],
+   "singles": [
+    {
+     "team": "Al Nassr",
+     "m": "BTTS-Y",
+     "label": "Ahli v Nassr both score",
+     "why": "About 62%. The last two big meetings finished 3-1 and 2-2. Toney has 20 league goals in 14 games and Ronaldo has nine in his last nine. Both defences are weakened: Iñigo Martínez is out for Nassr with Boushal doubtful, and Ahli keeper Mendy missed the semi-final with a thigh injury. Ahli conceded 18 in eight away league games. The Stats Zone tips goals at both ends. Risk: both semi-finals ended 2-0."
+    }
+   ],
+   "analysis": [
+    {
+     "match": "Al Ahli v Al Nassr",
+     "team": "Al Nassr",
+     "text": "A rematch of last year's final, which Ahli won on penalties after a 2-2 draw. Nassr are on seven straight wins under Postecoglou; Ahli are unbeaten in six and beat Nassr 3-1 in the league on 20 November. Iñigo Martínez is out, Boushal faces a fitness test, Coman is being assessed, and Ronaldo felt foot pain but his coach says he is fine. For Ahli, Mendy (thigh) is still in rehab. Goal.mu goes 2-1 Nassr, while The Stats Zone wants over 2.5 and both to score. I found no readable market prices yet. The lean is both teams to score, and I skip the winner. Sources: 14"
+    }
+   ]
   }
  }
 }
