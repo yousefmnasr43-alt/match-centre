@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T09:46:17Z",
+ "updated": "2026-12-23T14:44:12Z",
  "days": {
   "2026-12-21": {
    "notes": "Updated Monday morning. Kick-offs Cairo: Al Riyadh v Al Hilal 16:45, Al Ittihad v Al Shabab 19:00, Chelsea v Villa and Athletic v Betis 22:00. Skipped the 1X2 in Ittihad v Shabab (sources split) and Chelsea/Villa outright (three previews, three different winners). No long shot today: nothing priced above 20 had backing from enough sources. Check the Chelsea XI at 21:00 for Joao Pedro.",
@@ -528,7 +528,32 @@
    ]
   },
   "2026-12-23": {
-   "live": [],
+   "live": [
+    {
+     "match": "Al Ahli v Al Nassr",
+     "at": "16:44 Cairo",
+     "bet": "Al Nassr over 4.5 corners",
+     "minOdds": 1.45,
+     "tag": "Pre-match",
+     "why": "About 72%. Nassr win around eight corners a league game, the most in the division, and passed 4.5 in nine of their last ten. They had 17, 14 and 10 in three of their last five league games. The check on it: they took six off Ahli in November, and sources disagree on whether they had four or five in the semi-final, so take 4.5 and leave the higher lines."
+    },
+    {
+     "match": "Al Ahli v Al Nassr",
+     "at": "16:44 Cairo",
+     "bet": "Al Nassr to score in the second half",
+     "minOdds": 1.65,
+     "tag": "Pre-match",
+     "why": "About 62%. Nassr have 21 second-half goals in 16 league games and won the second half in 12 of them, against 16 goals before the break. If Boushal and Coman only make the bench, there is more to bring on late. Against it: Ahli shut them out after the break in November, when Nassr made just 0.20 xG in that half."
+    },
+    {
+     "match": "Al Ahli v Al Nassr",
+     "at": "16:44 Cairo",
+     "bet": "Ivan Toney to score anytime",
+     "minOdds": 2.15,
+     "tag": "Pre-match",
+     "why": "About 48%. He has 20 league goals in 14 games, scored in the semi-final, and scored a penalty against Nassr in November. Nassr are without two centre-backs, Iñigo Martínez and Al-Amri, so Awad Aman is expected to partner Simakan. It pays whoever wins, which suits a final the previews can't split."
+    }
+   ],
    "notes": "One match today: Saudi Super Cup final, Al Ahli v Al Nassr, Kuwait, 18:00 Cairo. Bets settle on 90 minutes, not penalties. Best bet: both teams to score. Skipped: the winner (a TV panel split 2-2 and previews disagree) and Ahli or draw + both score (about 36%, too low for the price quoted in one preview). With one match there is no multi-match slip, and none of your competitions play tomorrow. Lineups around 17:00: check Mendy in the Ahli goal and Coman for Nassr.",
    "slips": [],
    "singles": [
@@ -567,7 +592,7 @@
     {
      "match": "Al Ahli v Al Nassr",
      "team": "Al Nassr",
-     "text": "A rematch of last year's final, which Ahli won on penalties after a 2-2. Nassr arrive on seven straight wins and sit second in the league; Ahli are fourth, unbeaten in six, and beat Nassr 3-1 on 20 November, though Nassr missed five big chances that night and Ronaldo hit the post with a penalty. Nassr are missing Iñigo Martínez, Al-Amri and Al-Ghannam, Boushal (hamstring) is a doubt, and Coman trained and could start; Ronaldo is fit. For Ahli it hinges on Mendy: he is back in training and two outlets expect him to start, but another today still has Al-Sanbi in goal. Prices make Nassr slight favourites, while opinion is split: a Saudi TV panel went 2-2, 101 Great Goals has Ahli 2-1 and three previews have Nassr 2-1. Most agree on goals, so the bet is both teams to score, and I skip the winner. Portuguese referee João Pinheiro averages 3.2 yellows over his last 20 games, so nothing in the cards market stands out. Sources: 40"
+     "text": "Kick-off is 18:00 Cairo and the official lineups were not out at 16:44. Ahli's goalkeeper is still the big question: Al Jazeera, 365Scores and So3ody have Al-Sanbi starting, while Asharq and Al-Wafd have Mendy back from his thigh injury. Nassr are without Iñigo Martínez, Al-Amri and Al-Ghannam, Boushal and Coman are doubts, and Ronaldo is fit. The pattern worth betting is Nassr after the break: 21 goals for and 6 against in league second halves, compared with 16 and 11 in first halves. Before kick-off take Nassr over 4.5 corners, Nassr to score in the second half and Toney to score; both teams to score is still the main bet from this morning. The winner stays a skip, with prices leaning Nassr but previews split. If it is level at half-time, look at Nassr draw no bet. Sources: 37"
     }
    ]
   }
