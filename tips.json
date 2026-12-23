@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T14:44:12Z",
+ "updated": "2026-12-23T15:15:08Z",
  "days": {
   "2026-12-21": {
    "notes": "Updated Monday morning. Kick-offs Cairo: Al Riyadh v Al Hilal 16:45, Al Ittihad v Al Shabab 19:00, Chelsea v Villa and Athletic v Betis 22:00. Skipped the 1X2 in Ittihad v Shabab (sources split) and Chelsea/Villa outright (three previews, three different winners). No long shot today: nothing priced above 20 had backing from enough sources. Check the Chelsea XI at 21:00 for Joao Pedro.",
@@ -552,6 +552,22 @@
      "minOdds": 2.15,
      "tag": "Pre-match",
      "why": "About 48%. He has 20 league goals in 14 games, scored in the semi-final, and scored a penalty against Nassr in November. Nassr are without two centre-backs, Iñigo Martínez and Al-Amri, so Awad Aman is expected to partner Simakan. It pays whoever wins, which suits a final the previews can't split."
+    },
+    {
+     "match": "Al Ahli v Al Nassr",
+     "at": "17:15 Cairo",
+     "bet": "Al Ahli or draw (double chance, 90 min)",
+     "minOdds": 1.72,
+     "tag": "Pre-match",
+     "why": "About 60%. The lineups moved this toward Ahli: Mendy is back in goal, Toney, Galeno, Trincão and Al-Buraikan all start, and they had an extra day of rest. Nassr have lost right-back Boushal as well as two centre-backs, and Coman is only on the bench. Against it: Nassr have won seven in a row and were the slight favourites before the teams came out."
+    },
+    {
+     "match": "Al Ahli v Al Nassr",
+     "at": "17:15 Cairo",
+     "bet": "Galeno to score anytime",
+     "minOdds": 3.7,
+     "tag": "Pre-match",
+     "why": "Bolder one, about 28%. He has scored in three of his last eight games, including against Nassr in November, when he also set one up. He should be running at Ayman Yahya, who covers right-back tonight after only a late substitute's run in the semi-final. FotMob has him on 3.24 xG in 943 league minutes, so the chances are there; the risk is that he starts deeper, as a wing-back."
     }
    ],
    "notes": "One match today: Saudi Super Cup final, Al Ahli v Al Nassr, Kuwait, 18:00 Cairo. Bets settle on 90 minutes, not penalties. Best bet: both teams to score. Skipped: the winner (a TV panel split 2-2 and previews disagree) and Ahli or draw + both score (about 36%, too low for the price quoted in one preview). With one match there is no multi-match slip, and none of your competitions play tomorrow. Lineups around 17:00: check Mendy in the Ahli goal and Coman for Nassr.",
@@ -592,7 +608,7 @@
     {
      "match": "Al Ahli v Al Nassr",
      "team": "Al Nassr",
-     "text": "Kick-off is 18:00 Cairo and the official lineups were not out at 16:44. Ahli's goalkeeper is still the big question: Al Jazeera, 365Scores and So3ody have Al-Sanbi starting, while Asharq and Al-Wafd have Mendy back from his thigh injury. Nassr are without Iñigo Martínez, Al-Amri and Al-Ghannam, Boushal and Coman are doubts, and Ronaldo is fit. The pattern worth betting is Nassr after the break: 21 goals for and 6 against in league second halves, compared with 16 and 11 in first halves. Before kick-off take Nassr over 4.5 corners, Nassr to score in the second half and Toney to score; both teams to score is still the main bet from this morning. The winner stays a skip, with prices leaning Nassr but previews split. If it is level at half-time, look at Nassr draw no bet. Sources: 37"
+     "text": "The teams are out for the 18:00 Cairo kick-off. Mendy starts for Ahli (So3ody, bet365 and YSscores agree; one US live blog still lists Al-Sanbi), with Toney, Galeno, Trincão and Al-Buraikan all in. Nassr go with Ayman Yahya at right-back because Boushal is out of the squad, Awad Aman next to Simakan, and Coman on the bench behind Mané, Félix, Ângelo and Ronaldo. That makes Ahli or draw the pick at 1.72 or better, keeps both teams to score as the main bet, and makes Nassr over 1.5 goals weaker than it was this morning, because that one was better with Al-Sanbi in goal. Skip the cards overs: November's meeting had ten yellows, but referee João Pinheiro averages about three cards a game this season and the two sides together average about four in the league. In play, if it is level around the hour when Coman comes on, look at Nassr to score next. Sources: 35."
     }
    ]
   }
